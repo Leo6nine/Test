@@ -237,10 +237,11 @@ app.post('/api/checkout/webhook', express.raw({ type: 'application/json' }), (re
 
   // Handle Stripe events
   switch (event.type) {
-    case 'payment_intent.succeeded':
+    case 'payment_intent.succeeded': {
       const paymentIntent = event.data.object;
       console.log(`PaymentIntent for ${paymentIntent.amount} was successful!`);
       break;
+    }
     case 'charge.refunded':
       console.log('Payment was refunded.');
       break;

@@ -58,7 +58,12 @@
       <!-- Desktop Nav -->
       <nav class="hidden md:flex items-center gap-6">
         <button id="nav-find-trainers" class="text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors">Find Coaches</button>
-        <button id="nav-how-it-works" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">How It Works</button>
+        <button id="nav-workout-hub" class="text-sm font-medium text-slate-300 hover:text-white transition-colors flex items-center gap-1.5">
+          <i data-lucide="dumbbell" class="w-4 h-4 text-emerald-400"></i> Workout Hub
+        </button>
+        <button id="nav-progress-tracker" class="text-sm font-medium text-slate-300 hover:text-white transition-colors flex items-center gap-1.5">
+          <i data-lucide="trending-up" class="w-4 h-4 text-cyan-400"></i> Progress
+        </button>
         <button id="nav-saved" class="text-sm font-medium text-slate-300 hover:text-white transition-colors flex items-center gap-1.5">
           <i data-lucide="bookmark" class="w-4 h-4"></i> Saved (<span id="saved-count">0</span>)
         </button>
@@ -101,6 +106,15 @@
             
             <button id="dropdown-link-bookings" class="w-full text-left px-3 py-2 text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 rounded-xl flex items-center gap-2 transition-colors">
               <i data-lucide="calendar" class="w-4 h-4 text-emerald-400"></i> My Scheduled Workouts
+            </button>
+            <button id="dropdown-link-workouthub" class="w-full text-left px-3 py-2 text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 rounded-xl flex items-center gap-2 transition-colors">
+              <i data-lucide="dumbbell" class="w-4 h-4 text-emerald-400"></i> Workout & Nutrition Hub
+            </button>
+            <button id="dropdown-link-progress" class="w-full text-left px-3 py-2 text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 rounded-xl flex items-center gap-2 transition-colors">
+              <i data-lucide="trending-up" class="w-4 h-4 text-cyan-400"></i> Progress & PR Tracker
+            </button>
+            <button id="dropdown-link-live-room" class="w-full text-left px-3 py-2 text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 rounded-xl flex items-center gap-2 transition-colors">
+              <i data-lucide="video" class="w-4 h-4 text-indigo-400"></i> Live Virtual Workout Room
             </button>
             <button id="dropdown-link-receipts" class="w-full text-left px-3 py-2 text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 rounded-xl flex items-center gap-2 transition-colors">
               <i data-lucide="receipt" class="w-4 h-4 text-cyan-400"></i> Payment Receipts
@@ -362,8 +376,8 @@
   <div id="modal-trainer-profile" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 overflow-y-auto modal-backdrop">
     <div class="bg-slate-900 border border-slate-700/80 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative animate-pop">
       <!-- Close button -->
-      <button class="btn-close-modal absolute top-4 right-4 z-10 p-2.5 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors">
-        <i data-lucide="x" class="w-5 h-5"></i>
+      <button type="button" class="btn-close-modal absolute top-4 right-4 z-10 p-2.5 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer" data-dismiss="modal" title="Cancel & Close">
+        <i data-lucide="x" class="w-5 h-5 pointer-events-none"></i>
       </button>
 
       <div id="modal-profile-content">
@@ -374,11 +388,11 @@
 
   <!-- 2. BOOKING MODAL -->
   <div id="modal-booking" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 overflow-y-auto modal-backdrop">
-    <div class="bg-slate-900 border border-slate-700/80 rounded-3xl max-w-xl w-full shadow-2xl relative animate-pop p-6 sm:p-8">
+    <div class="bg-slate-900 border border-slate-700/80 rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto my-auto shadow-2xl relative animate-pop p-6 sm:p-8">
       
-      <!-- Close button -->
-      <button class="btn-close-modal absolute top-5 right-5 p-2 rounded-full bg-slate-800 text-slate-300 hover:text-white transition-colors">
-        <i data-lucide="x" class="w-5 h-5"></i>
+      <!-- Close / Cancel button -->
+      <button type="button" class="btn-close-modal absolute top-5 right-5 p-2 rounded-full bg-slate-800 text-slate-300 hover:text-white transition-colors cursor-pointer z-10" data-dismiss="modal" title="Cancel & Close">
+        <i data-lucide="x" class="w-5 h-5 pointer-events-none"></i>
       </button>
 
       <div id="booking-modal-body">
@@ -400,8 +414,8 @@
           </span>
         </div>
       </div>
-      <button id="btn-close-chat" class="p-2 rounded-lg bg-slate-800 text-slate-400 hover:text-white transition-colors">
-        <i data-lucide="x" class="w-5 h-5"></i>
+      <button id="btn-close-chat" type="button" class="p-2 rounded-lg bg-slate-800 text-slate-400 hover:text-white transition-colors">
+        <i data-lucide="x" class="w-5 h-5 pointer-events-none"></i>
       </button>
     </div>
 
@@ -445,8 +459,8 @@
           <p class="text-xs text-slate-400">Upcoming workouts & consultations</p>
         </div>
       </div>
-      <button id="btn-close-bookings-drawer" class="p-2 rounded-lg bg-slate-800 text-slate-400 hover:text-white transition-colors">
-        <i data-lucide="x" class="w-5 h-5"></i>
+      <button id="btn-close-bookings-drawer" type="button" class="p-2 rounded-lg bg-slate-800 text-slate-400 hover:text-white transition-colors">
+        <i data-lucide="x" class="w-5 h-5 pointer-events-none"></i>
       </button>
     </div>
 
@@ -455,12 +469,119 @@
     </div>
   </div>
 
+  <!-- 5. BECOME A TRAINER MODAL -->
+  <div id="modal-become-trainer" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 overflow-y-auto modal-backdrop">
+    <div class="bg-slate-900 border border-slate-700/80 rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto my-auto shadow-2xl relative animate-pop p-6 sm:p-8">
+      <button type="button" class="btn-close-modal absolute top-5 right-5 p-2 rounded-full bg-slate-800 text-slate-300 hover:text-white transition-colors cursor-pointer z-10" data-dismiss="modal" title="Cancel & Close">
+        <i data-lucide="x" class="w-5 h-5 pointer-events-none"></i>
+      </button>
+
+      <div class="mb-6 pb-4 border-b border-slate-800">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Coach Application</span>
+        <h3 class="text-2xl font-black text-white mt-1">Join CoachPulse as a Trainer</h3>
+        <p class="text-xs text-slate-400 mt-1">Create your verified coach profile and start accepting 1-on-1 clients.</p>
+      </div>
+
+      <form id="form-become-trainer" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Full Name *</label>
+            <input type="text" name="name" required placeholder="e.g. Jordan Blake" class="w-full bg-slate-950 border border-slate-700 text-sm text-white rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Headline / Title *</label>
+            <input type="text" name="title" required placeholder="e.g. Strength & Mobility Coach" class="w-full bg-slate-950 border border-slate-700 text-sm text-white rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Primary Specialty *</label>
+            <select name="specialty" required class="w-full bg-slate-950 border border-slate-700 text-xs text-white rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              <option value="Strength & Hypertrophy">Strength &amp; Hypertrophy</option>
+              <option value="Weight Loss & HIIT">Weight Loss &amp; HIIT</option>
+              <option value="Calisthenics & Bodyweight">Calisthenics &amp; Bodyweight</option>
+              <option value="Yoga & Mobility">Yoga &amp; Mobility</option>
+              <option value="Boxing Conditioning">Boxing Conditioning</option>
+              <option value="Rehabilitation & Recovery">Rehabilitation &amp; Recovery</option>
+              <option value="Pre/Post-Natal Fitness">Pre/Post-Natal Fitness</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Coaching Mode *</label>
+            <select name="mode" required class="w-full bg-slate-950 border border-slate-700 text-xs text-white rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              <option value="hybrid">Hybrid (In-Person &amp; Online)</option>
+              <option value="in-person">In-Person Only</option>
+              <option value="online">Live Online 1-on-1</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Hourly Rate (USD) *</label>
+            <input type="number" name="rate" min="20" max="500" step="5" required value="75" class="w-full bg-slate-950 border border-slate-700 text-sm text-white rounded-xl px-3.5 py-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Location / Studio *</label>
+            <input type="text" name="location" required placeholder="e.g. Metro Fitness & Live Zoom" class="w-full bg-slate-950 border border-slate-700 text-sm text-white rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Certifications (comma-separated)</label>
+            <input type="text" name="certifications" placeholder="e.g. NASM-CPT, CSCS, Precision Nutrition" class="w-full bg-slate-950 border border-slate-700 text-sm text-white rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Profile Photo URL (optional)</label>
+          <input type="url" name="image" placeholder="https://images.unsplash.com/..." class="w-full bg-slate-950 border border-slate-700 text-sm text-white rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Coaching Bio *</label>
+          <textarea name="bio" rows="3" required placeholder="Tell clients about your background, training style, and results..." class="w-full bg-slate-950 border border-slate-700 text-xs text-white rounded-xl p-3 focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+        </div>
+
+        <div class="flex items-center gap-3 pt-2">
+          <button type="button" class="btn-cancel-modal flex-1 py-3 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-sm rounded-xl transition-all">
+            Cancel
+          </button>
+          <button type="submit" class="flex-1 py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm rounded-xl shadow-lg shadow-emerald-500/20 transition-all">
+            Publish Coach Profile
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 9. PAYMENT RECEIPTS DRAWER -->
+  <div id="drawer-receipts" class="fixed inset-y-0 right-0 z-50 w-full sm:max-w-md bg-slate-900 border-l border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
+      <div class="flex items-center gap-2">
+        <div class="p-2 bg-indigo-500/10 text-indigo-400 rounded-lg">
+          <i data-lucide="receipt" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-white text-base">Payment Receipts</h3>
+          <p class="text-xs text-slate-400">Stripe transaction invoices &amp; history</p>
+        </div>
+      </div>
+      <button id="btn-close-receipts-drawer" type="button" class="p-2 rounded-lg bg-slate-800 text-slate-400 hover:text-white transition-colors">
+        <i data-lucide="x" class="w-5 h-5 pointer-events-none"></i>
+      </button>
+    </div>
+
+    <div id="receipts-list" class="flex-grow p-4 overflow-y-auto space-y-4">
+      <!-- Injected list of receipts -->
+    </div>
+  </div>
+
   <!-- 6. AUTHENTICATION MODAL (SIGN IN / REGISTER) -->
   <div id="modal-auth" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 overflow-y-auto modal-backdrop">
     <div class="bg-slate-900 border border-slate-700/80 rounded-3xl max-w-md w-full shadow-2xl relative animate-pop p-6 sm:p-8">
       
-      <button class="btn-close-modal absolute top-5 right-5 p-2 rounded-full bg-slate-800 text-slate-300 hover:text-white transition-colors">
-        <i data-lucide="x" class="w-5 h-5"></i>
+      <button type="button" class="btn-close-modal absolute top-5 right-5 p-2 rounded-full bg-slate-800 text-slate-300 hover:text-white transition-colors cursor-pointer z-10" data-dismiss="modal" title="Cancel & Close">
+        <i data-lucide="x" class="w-5 h-5 pointer-events-none"></i>
       </button>
 
       <!-- Auth Tab Switches -->
@@ -543,10 +664,10 @@
 
   <!-- 7. STRIPE PAYMENT CHECKOUT MODAL -->
   <div id="modal-stripe-checkout" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 overflow-y-auto modal-backdrop">
-    <div class="bg-slate-900 border border-slate-700/80 rounded-3xl max-w-lg w-full shadow-2xl relative animate-pop p-6 sm:p-8">
+    <div class="bg-slate-900 border border-slate-700/80 rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto my-auto shadow-2xl relative animate-pop p-6 sm:p-8">
       
-      <button class="btn-close-modal absolute top-5 right-5 p-2 rounded-full bg-slate-800 text-slate-300 hover:text-white transition-colors">
-        <i data-lucide="x" class="w-5 h-5"></i>
+      <button type="button" class="btn-close-modal absolute top-5 right-5 p-2 rounded-full bg-slate-800 text-slate-300 hover:text-white transition-colors cursor-pointer z-10" data-dismiss="modal" title="Cancel & Close">
+        <i data-lucide="x" class="w-5 h-5 pointer-events-none"></i>
       </button>
 
       <!-- Stripe Header -->
@@ -627,11 +748,16 @@
           <div id="promo-status-msg" class="text-[11px] text-emerald-400 mt-1 hidden"></div>
         </div>
 
-        <!-- Pay Button with Loading state -->
-        <button type="submit" id="btn-submit-stripe" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-sm rounded-xl shadow-lg shadow-indigo-600/30 transition-all flex items-center justify-center gap-2">
-          <i data-lucide="lock" class="w-4 h-4"></i>
-          <span id="stripe-pay-button-label">Authorize & Pay with Stripe</span>
-        </button>
+        <!-- Pay Button with Loading state & Cancel Button -->
+        <div class="flex items-center gap-3">
+          <button type="button" class="btn-cancel-modal flex-1 py-3.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-sm rounded-xl transition-all">
+            Cancel
+          </button>
+          <button type="submit" id="btn-submit-stripe" class="flex-1 py-3.5 bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-sm rounded-xl shadow-lg shadow-indigo-600/30 transition-all flex items-center justify-center gap-2">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+            <span id="stripe-pay-button-label">Authorize & Pay with Stripe</span>
+          </button>
+        </div>
 
         <p class="text-[11px] text-slate-500 text-center flex items-center justify-center gap-1">
           <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-500"></i> Escrow Protected: Funds held until your workout session completes.
@@ -645,8 +771,8 @@
   <div id="modal-coach-dashboard" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 overflow-y-auto modal-backdrop">
     <div class="bg-slate-900 border border-slate-700/80 rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative animate-pop p-6 sm:p-8">
       
-      <button class="btn-close-modal absolute top-5 right-5 p-2 rounded-full bg-slate-800 text-slate-300 hover:text-white transition-colors">
-        <i data-lucide="x" class="w-5 h-5"></i>
+      <button type="button" class="btn-close-modal absolute top-5 right-5 p-2 rounded-full bg-slate-800 text-slate-300 hover:text-white transition-colors cursor-pointer z-10" data-dismiss="modal" title="Cancel & Close">
+        <i data-lucide="x" class="w-5 h-5 pointer-events-none"></i>
       </button>
 
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-slate-800">
@@ -666,6 +792,16 @@
             <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
           </label>
         </div>
+      </div>
+
+      <!-- Coach Dashboard Tabs -->
+      <div class="flex border-b border-slate-800 mb-6">
+        <button id="coach-tab-roster" class="pb-3 px-4 text-xs font-bold uppercase tracking-wider text-emerald-400 border-b-2 border-emerald-400 transition-colors">
+          Client Bookings & Roster
+        </button>
+        <button id="coach-tab-availability" class="pb-3 px-4 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white border-b-2 border-transparent transition-colors">
+          Calendar & Availability Settings
+        </button>
       </div>
 
       <!-- Coach Metrics Cards -->
@@ -694,8 +830,8 @@
         </div>
       </div>
 
-      <!-- Client Bookings Table -->
-      <div>
+      <!-- View 1: Client Bookings Table -->
+      <div id="coach-view-roster">
         <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-3 flex items-center justify-between">
           <span>Client Bookings & Consultations</span>
           <span class="text-xs font-normal text-slate-400">Auto-synced</span>
@@ -708,7 +844,8 @@
                 <th class="p-3.5">Session Format</th>
                 <th class="p-3.5">Scheduled Date & Time</th>
                 <th class="p-3.5">Goal / Focus</th>
-                <th class="p-3.5">Payment Status</th>
+                <th class="p-3.5">Payment</th>
+                <th class="p-3.5 text-right">Action</th>
               </tr>
             </thead>
             <tbody id="coach-client-sessions-tbody" class="divide-y divide-slate-800 bg-slate-900/50">
@@ -718,28 +855,548 @@
         </div>
       </div>
 
+      <!-- View 2: Availability & Calendar Manager -->
+      <div id="coach-view-availability" class="hidden space-y-6">
+        <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h4 class="text-sm font-bold text-white">Weekly Working Hours</h4>
+              <p class="text-xs text-slate-400">Select which days and hours you accept 1-on-1 private workouts</p>
+            </div>
+            <button id="btn-save-availability" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold rounded-xl transition-all shadow-md">
+              Save Schedule
+            </button>
+          </div>
+
+          <!-- Days Grid -->
+          <div class="space-y-2.5 pt-2" id="coach-days-container">
+            <!-- Dynamically populated days with checkboxes and time selects -->
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Session Defaults -->
+          <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
+            <h5 class="text-xs font-bold uppercase tracking-wider text-white">Session Duration & Buffer</h5>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Standard Session Length</label>
+              <select id="coach-slot-duration" class="w-full bg-slate-900 border border-slate-700 text-xs text-white rounded-xl px-3 py-2">
+                <option value="60">60 Minutes (Standard)</option>
+                <option value="45">45 Minutes (Express)</option>
+                <option value="30">30 Minutes (Quick)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Rest Buffer Between Clients</label>
+              <select id="coach-buffer-time" class="w-full bg-slate-900 border border-slate-700 text-xs text-white rounded-xl px-3 py-2">
+                <option value="15">15 Minutes</option>
+                <option value="10">10 Minutes</option>
+                <option value="0">No Buffer (Back-to-back)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Vacation / Blocked Dates -->
+          <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
+            <h5 class="text-xs font-bold uppercase tracking-wider text-white">Block Dates & Holidays</h5>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Block a Specific Day</label>
+              <div class="flex gap-2">
+                <input type="date" id="coach-block-date-input" class="flex-grow bg-slate-900 border border-slate-700 text-xs text-white rounded-xl px-3 py-2">
+                <button type="button" id="btn-add-block-date" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 rounded-xl transition-colors">
+                  Block
+                </button>
+              </div>
+            </div>
+            <div id="coach-blocked-dates-list" class="flex flex-wrap gap-1.5 pt-1">
+              <span class="text-[11px] text-slate-500">No blocked dates.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 
-  <!-- 9. RECEIPTS & INVOICE DRAWER -->
-  <div id="drawer-receipts" class="fixed inset-y-0 right-0 z-50 w-full sm:max-w-md bg-slate-900 border-l border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
-    <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
-      <div class="flex items-center gap-2">
-        <div class="p-2 bg-cyan-500/10 text-cyan-400 rounded-lg">
-          <i data-lucide="receipt" class="w-5 h-5"></i>
+  <!-- 10. CLIENT WORKOUT & NUTRITION HUB MODAL -->
+  <div id="modal-client-hub" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 overflow-y-auto modal-backdrop">
+    <div class="bg-slate-900 border border-slate-700/80 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative animate-pop p-6 sm:p-8">
+      
+      <button type="button" class="btn-close-modal absolute top-5 right-5 p-2 rounded-full bg-slate-800 text-slate-300 hover:text-white transition-colors cursor-pointer z-10" data-dismiss="modal" title="Cancel & Close">
+        <i data-lucide="x" class="w-5 h-5 pointer-events-none"></i>
+      </button>
+
+      <!-- Hub Header -->
+      <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-800">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
+          <i data-lucide="activity" class="w-6 h-6"></i>
         </div>
         <div>
-          <h3 class="font-bold text-white text-base">Payment Receipts</h3>
-          <p class="text-xs text-slate-400">Stripe transaction records</p>
+          <h3 class="text-xl font-bold text-white flex items-center gap-2">
+            Client Workout & Nutrition Hub
+            <span class="text-xs bg-emerald-950 text-emerald-400 border border-emerald-800 px-2 py-0.5 rounded-full font-bold">Personalized</span>
+          </h3>
+          <p class="text-xs text-slate-400" id="hub-coach-assigned-subtitle">Assigned by Coach Elena Rostova (CSCS) • Updated for this week</p>
         </div>
       </div>
-      <button id="btn-close-receipts-drawer" class="p-2 rounded-lg bg-slate-800 text-slate-400 hover:text-white transition-colors">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
-    </div>
 
-    <div id="receipts-list" class="flex-grow p-4 overflow-y-auto space-y-4">
-      <!-- Injected receipts -->
+      <!-- Hub Tabs -->
+      <div class="flex border-b border-slate-800 mb-6">
+        <button id="hub-tab-routine" class="pb-3 px-4 text-xs font-bold uppercase tracking-wider text-emerald-400 border-b-2 border-emerald-400 transition-colors">
+          Workout Routine & Logger
+        </button>
+        <button id="hub-tab-nutrition" class="pb-3 px-4 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white border-b-2 border-transparent transition-colors">
+          Daily Nutrition & Macros
+        </button>
+      </div>
+
+      <!-- Tab 1: Workout Routine & Logger -->
+      <div id="hub-view-routine" class="space-y-6">
+        
+        <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-[10px] uppercase font-bold text-emerald-400 tracking-wider">Active Training Block</span>
+            <h4 class="text-base font-extrabold text-white">Phase 1: Athletic Strength & Core Rebuild</h4>
+            <p class="text-xs text-slate-400 mt-0.5">Focus: Progressive overload on compound movements with 90s rest</p>
+          </div>
+          <button id="btn-start-interactive-workout" class="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-xl shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center gap-1.5 whitespace-nowrap">
+            <i data-lucide="play" class="w-4 h-4 fill-slate-950"></i> Start Interactive Workout
+          </button>
+        </div>
+
+        <!-- Interactive Workout Logger Overlay (Initially hidden until "Start Interactive Workout" is clicked) -->
+        <div id="interactive-logger-panel" class="hidden bg-slate-950 p-5 rounded-2xl border-2 border-emerald-500/60 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="text-xs font-bold text-white uppercase tracking-wider">Live Workout Session Active</span>
+            </div>
+            <!-- Rest Timer Display -->
+            <div class="flex items-center gap-2 bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-xl">
+              <i data-lucide="timer" class="w-4 h-4 text-emerald-400"></i>
+              <span class="text-xs text-slate-400 font-semibold">Rest:</span>
+              <span id="logger-rest-timer-display" class="font-mono text-sm font-bold text-emerald-400">00:00</span>
+              <button id="btn-trigger-rest-timer" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-2 py-0.5 rounded ml-1">
+                +60s Rest
+              </button>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300">Log your weights and check off completed sets below:</p>
+        </div>
+
+        <!-- Exercises List Container -->
+        <div class="space-y-3" id="hub-exercises-list">
+          <!-- Dynamically populated exercises -->
+        </div>
+
+        <!-- Complete Workout Button -->
+        <div class="pt-2 flex justify-end">
+          <button id="btn-complete-workout-session" class="px-6 py-2.5 bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-white font-bold text-xs rounded-xl transition-all flex items-center gap-2">
+            <i data-lucide="check-circle" class="w-4 h-4"></i> Complete & Log Workout
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Tab 2: Daily Nutrition & Macros -->
+      <div id="hub-view-nutrition" class="hidden space-y-6">
+        
+        <!-- Daily Calories Goal Bar -->
+        <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Daily Calorie Target</span>
+            <span class="text-sm font-black text-white"><span id="nutrition-calories-current">1,780</span> / 2,300 kcal</span>
+          </div>
+          <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+            <div id="bar-calories" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 rounded-full transition-all duration-500" style="width: 77%"></div>
+          </div>
+          <span class="text-[11px] text-slate-500 mt-2 block">520 kcal remaining to hit your daily deficit / maintenance goal</span>
+        </div>
+
+        <!-- Macro Breakdown Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <!-- Protein -->
+          <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+              <span>Protein</span>
+              <span class="text-emerald-400 font-bold" id="text-protein-pct">78%</span>
+            </div>
+            <h5 class="text-lg font-black text-white" id="text-protein-val">125g <span class="text-xs font-normal text-slate-500">/ 160g</span></h5>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full mt-2 overflow-hidden">
+              <div id="bar-protein" class="h-full bg-emerald-400 rounded-full" style="width: 78%"></div>
+            </div>
+          </div>
+
+          <!-- Carbs -->
+          <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+              <span>Carbs</span>
+              <span class="text-cyan-400 font-bold" id="text-carbs-pct">82%</span>
+            </div>
+            <h5 class="text-lg font-black text-white" id="text-carbs-val">180g <span class="text-xs font-normal text-slate-500">/ 220g</span></h5>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full mt-2 overflow-hidden">
+              <div id="bar-carbs" class="h-full bg-cyan-400 rounded-full" style="width: 82%"></div>
+            </div>
+          </div>
+
+          <!-- Fats -->
+          <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+              <span>Fats</span>
+              <span class="text-amber-400 font-bold" id="text-fats-pct">74%</span>
+            </div>
+            <h5 class="text-lg font-black text-white" id="text-fats-val">48g <span class="text-xs font-normal text-slate-500">/ 65g</span></h5>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full mt-2 overflow-hidden">
+              <div id="bar-fats" class="h-full bg-amber-400 rounded-full" style="width: 74%"></div>
+            </div>
+          </div>
+
+          <!-- Water -->
+          <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+              <span>Water</span>
+              <span class="text-blue-400 font-bold" id="text-water-pct">80%</span>
+            </div>
+            <h5 class="text-lg font-black text-white" id="text-water-val">2.4L <span class="text-xs font-normal text-slate-500">/ 3.0L</span></h5>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full mt-2 overflow-hidden">
+              <div id="bar-water" class="h-full bg-blue-400 rounded-full" style="width: 80%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Log Actions -->
+        <div class="p-4 bg-slate-950 rounded-2xl border border-slate-800 space-y-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-white">⚡ Quick Nutrition Logging</span>
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-quick-log-protein" class="px-3 py-2 bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-xl text-xs font-medium text-emerald-400 flex items-center gap-1.5 transition-colors">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> +25g Protein Shake
+            </button>
+            <button id="btn-quick-log-water" class="px-3 py-2 bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-xl text-xs font-medium text-blue-400 flex items-center gap-1.5 transition-colors">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> +500ml Water Glass
+            </button>
+            <button id="btn-quick-log-snack" class="px-3 py-2 bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-xl text-xs font-medium text-amber-400 flex items-center gap-1.5 transition-colors">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> +200 kcal Energy Snack
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 11. LIVE VIRTUAL COACHING ROOM MODAL -->
+  <div id="modal-virtual-room" class="fixed inset-0 z-50 hidden flex flex-col bg-slate-950 overflow-hidden modal-backdrop">
+    
+    <!-- Virtual Room Top Navigation -->
+    <header class="h-16 bg-slate-900 border-b border-slate-800 px-4 sm:px-6 flex items-center justify-between z-20">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-slate-950 font-black">
+          <i data-lucide="video" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold text-white flex items-center gap-2">
+            <span id="room-coach-title">Live 1-on-1 Coaching Session</span>
+            <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-400 bg-emerald-950 border border-emerald-800 px-2 py-0.5 rounded-full">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Encrypted HD
+            </span>
+          </h3>
+          <p class="text-[11px] text-slate-400" id="room-trainer-name-display">Elena Rostova • Strength & Biomechanics</p>
+        </div>
+      </div>
+
+      <!-- Center Countdown -->
+      <div class="hidden sm:flex items-center gap-2 bg-slate-950 px-4 py-1.5 rounded-xl border border-slate-800">
+        <i data-lucide="clock" class="w-4 h-4 text-emerald-400"></i>
+        <span class="text-xs text-slate-400">Time Remaining:</span>
+        <span id="room-session-clock" class="font-mono text-sm font-bold text-white">45:00</span>
+      </div>
+
+      <!-- Leave & Finish Controls -->
+      <div class="flex items-center gap-2">
+        <button id="btn-finish-virtual-session" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-xl shadow-lg shadow-emerald-500/20 transition-all flex items-center gap-1.5">
+          <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i> Finish & Log Session
+        </button>
+        <button id="btn-exit-virtual-room" class="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-rose-400 transition-colors" title="Leave call">
+          <i data-lucide="phone-off" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Room Body (Video Stage + Interactive HUD Sidebar) -->
+    <div class="flex-grow flex flex-col lg:flex-row overflow-hidden relative">
+      
+      <!-- Video Stage Area -->
+      <div class="flex-grow relative bg-slate-950 flex items-center justify-center overflow-hidden video-stream-container">
+        
+        <!-- Main Coach Stream Mock / Video -->
+        <div class="w-full h-full relative flex items-center justify-center p-4">
+          <div class="w-full h-full max-h-[75vh] max-w-4xl rounded-3xl overflow-hidden relative bg-slate-900 border border-slate-800 shadow-2xl flex items-center justify-center">
+            
+            <img id="virtual-coach-stream-img" src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=1200&q=80" 
+                 alt="Coach Stream" class="w-full h-full object-cover">
+            
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/40"></div>
+
+            <!-- Coach Live Badge -->
+            <div class="absolute top-4 left-4 flex items-center gap-2 bg-slate-900/90 backdrop-blur-md px-3 py-1.5 rounded-xl border border-slate-700/60">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="text-xs font-bold text-white" id="room-stream-coach-name">Coach Elena Rostova</span>
+              <span class="text-[10px] text-emerald-400 bg-emerald-950/80 px-1.5 py-0.5 rounded font-mono">1080p</span>
+            </div>
+
+            <!-- Live HUD Form Cue Overlay -->
+            <div class="absolute top-4 right-4 max-w-xs bg-slate-900/90 backdrop-blur-md p-3 rounded-2xl border border-emerald-500/40 text-xs text-slate-200 shadow-xl hidden sm:block">
+              <div class="flex items-center gap-1.5 text-emerald-400 font-bold mb-1">
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i> Form Feedback
+              </div>
+              <p id="room-live-form-cue" class="text-[11px] leading-relaxed italic text-slate-300">
+                "Keep chest upright and knees pushed out over toes. Excellent depth on that squat!"
+              </p>
+            </div>
+
+            <!-- Central Interval Timer HUD Overlay -->
+            <div class="absolute bottom-6 left-1/2 -translate-x-1/2 bg-slate-900/95 backdrop-blur-xl border-2 border-emerald-500/60 rounded-3xl px-6 py-4 shadow-2xl flex items-center gap-6 timer-active-glow">
+              <div class="text-center">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400" id="hud-timer-mode-label">WORK INTERVAL</span>
+                <div class="text-4xl font-black font-mono text-emerald-400" id="hud-timer-digits">00:45</div>
+              </div>
+
+              <div class="h-10 w-[1px] bg-slate-700"></div>
+
+              <div class="text-left text-xs space-y-0.5">
+                <div class="text-slate-400">Round: <span class="font-bold text-white" id="hud-round-label">3 / 5</span></div>
+                <div class="text-slate-400">Movement: <span class="font-bold text-emerald-400" id="hud-current-movement">Barbell Squat</span></div>
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <button id="btn-timer-toggle-play" class="p-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl font-bold transition-all" title="Play/Pause">
+                  <i data-lucide="pause" id="icon-timer-toggle" class="w-4 h-4 fill-slate-950"></i>
+                </button>
+                <button id="btn-timer-reset" class="p-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl transition-all" title="Reset interval">
+                  <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Inset Picture-in-Picture Client Camera Preview -->
+        <div class="absolute bottom-6 right-6 w-36 h-48 sm:w-44 sm:h-56 rounded-2xl overflow-hidden bg-slate-900 border-2 border-emerald-500/50 pip-camera shadow-2xl z-30">
+          <video id="client-webcam-video" autoplay playsinline muted class="w-full h-full object-cover hidden"></video>
+          <!-- Simulated client preview fallback -->
+          <div id="client-webcam-fallback" class="w-full h-full flex flex-col items-center justify-center p-3 text-center bg-slate-900 text-slate-400">
+            <i data-lucide="user" class="w-8 h-8 mb-2 text-slate-500"></i>
+            <span class="text-[10px] font-bold text-white">Your Camera</span>
+            <span class="text-[9px] text-emerald-400 mt-1">Live Feed</span>
+          </div>
+
+          <!-- Video control pills -->
+          <div class="absolute bottom-2 inset-x-2 flex justify-center gap-1.5 bg-slate-950/80 p-1 rounded-xl backdrop-blur-sm">
+            <button id="btn-toggle-client-cam" class="p-1 rounded text-slate-300 hover:text-white" title="Toggle camera">
+              <i data-lucide="video" class="w-3.5 h-3.5"></i>
+            </button>
+            <button id="btn-toggle-client-mic" class="p-1 rounded text-slate-300 hover:text-white" title="Toggle mic">
+              <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right HUD Sidebar (Routine Checklist & In-Call Chat) -->
+      <div class="w-full lg:w-96 bg-slate-900 border-l border-slate-800 flex flex-col h-72 lg:h-auto z-20">
+        
+        <!-- Sidebar Header Tabs -->
+        <div class="flex border-b border-slate-800 p-2 gap-2 bg-slate-950/40">
+          <button id="room-tab-checklist" class="flex-1 py-1.5 text-xs font-bold rounded-lg bg-slate-800 text-emerald-400 transition-colors">
+            Routine Checklist
+          </button>
+          <button id="room-tab-chat" class="flex-1 py-1.5 text-xs font-bold rounded-lg text-slate-400 hover:text-white transition-colors">
+            In-Call Chat
+          </button>
+        </div>
+
+        <!-- Tab 1: Checklist Content -->
+        <div id="room-panel-checklist" class="flex-grow p-4 overflow-y-auto space-y-2.5">
+          <span class="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Session Movement Agenda</span>
+          <div class="space-y-2" id="room-checklist-items">
+            <!-- Dynamically populated checklist -->
+          </div>
+        </div>
+
+        <!-- Tab 2: In-Call Chat Content -->
+        <div id="room-panel-chat" class="hidden flex-grow flex flex-col overflow-hidden">
+          <div class="flex-grow p-3 overflow-y-auto space-y-2 text-xs" id="room-chat-messages">
+            <div class="p-2.5 rounded-xl bg-slate-800 text-slate-200">
+              <span class="font-bold text-emerald-400 block text-[10px]">Coach Elena:</span>
+              Welcome! Let's get through dynamic warmups first. Let me know when you feel ready for barbell sets.
+            </div>
+          </div>
+          <form id="room-chat-form" class="p-2 border-t border-slate-800 bg-slate-950 flex gap-2">
+            <input type="text" id="room-chat-input" placeholder="Message coach..." class="flex-grow bg-slate-900 border border-slate-700 text-xs rounded-xl px-3 py-2 text-white focus:outline-none">
+            <button type="submit" class="p-2 bg-emerald-500 text-slate-950 rounded-xl font-bold">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 12. POST-SESSION VERIFIED REVIEW MODAL -->
+  <div id="modal-post-review" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 overflow-y-auto modal-backdrop">
+    <div class="bg-slate-900 border border-slate-700/80 rounded-3xl max-w-lg w-full shadow-2xl relative animate-pop p-6 sm:p-8">
+      
+      <button type="button" class="btn-close-modal absolute top-5 right-5 p-2 rounded-full bg-slate-800 text-slate-300 hover:text-white transition-colors cursor-pointer z-10" data-dismiss="modal" title="Cancel & Close">
+        <i data-lucide="x" class="w-5 h-5 pointer-events-none"></i>
+      </button>
+
+      <div class="text-center mb-6">
+        <div class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="award" class="w-8 h-8"></i>
+        </div>
+        <h3 class="text-2xl font-black text-white">How was your workout?</h3>
+        <p class="text-xs text-slate-400 mt-1" id="review-modal-coach-name">Leave feedback for Coach Elena Rostova</p>
+      </div>
+
+      <form id="form-submit-review" class="space-y-5">
+        <!-- Interactive 5-Star Rating -->
+        <div class="text-center">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Overall Rating</label>
+          <div class="flex items-center justify-center gap-2" id="star-rating-container">
+            <button type="button" class="star-rating-btn text-amber-400 p-1" data-val="1"><i data-lucide="star" class="w-7 h-7 fill-amber-400"></i></button>
+            <button type="button" class="star-rating-btn text-amber-400 p-1" data-val="2"><i data-lucide="star" class="w-7 h-7 fill-amber-400"></i></button>
+            <button type="button" class="star-rating-btn text-amber-400 p-1" data-val="3"><i data-lucide="star" class="w-7 h-7 fill-amber-400"></i></button>
+            <button type="button" class="star-rating-btn text-amber-400 p-1" data-val="4"><i data-lucide="star" class="w-7 h-7 fill-amber-400"></i></button>
+            <button type="button" class="star-rating-btn text-amber-400 p-1" data-val="5"><i data-lucide="star" class="w-7 h-7 fill-amber-400"></i></button>
+          </div>
+          <span class="text-xs text-emerald-400 font-bold block mt-1" id="star-rating-text">5.0 - Exceptional Experience</span>
+        </div>
+
+        <!-- Feedback Tags Selection -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">What stood out most?</label>
+          <div class="flex flex-wrap gap-2" id="review-tags-container">
+            <span class="review-tag-chip px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer border border-emerald-500 bg-emerald-950/40 text-emerald-300">
+              ✓ Form Cues & Safety
+            </span>
+            <span class="review-tag-chip px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer border border-slate-700 bg-slate-950 text-slate-300">
+              High Energy
+            </span>
+            <span class="review-tag-chip px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer border border-slate-700 bg-slate-950 text-slate-300">
+              Tailored Adjustments
+            </span>
+            <span class="review-tag-chip px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer border border-slate-700 bg-slate-950 text-slate-300">
+              Great Accountability
+            </span>
+            <span class="review-tag-chip px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer border border-slate-700 bg-slate-950 text-slate-300">
+              Challenging & Motivating
+            </span>
+          </div>
+        </div>
+
+        <!-- Detailed Comment -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Your Written Review</label>
+          <textarea id="review-comment-input" rows="3" required placeholder="Describe how the workout went, what cues helped, and your overall results..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button type="button" class="btn-cancel-modal flex-1 py-3 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs rounded-xl transition-all">
+            Cancel
+          </button>
+          <button type="submit" class="flex-1 py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-xl shadow-lg shadow-emerald-500/20 transition-all">
+            Publish Verified Review
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- 13. TRANSFORMATION & PROGRESS TRACKER MODAL -->
+  <div id="modal-progress-tracker" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 overflow-y-auto modal-backdrop">
+    <div class="bg-slate-900 border border-slate-700/80 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative animate-pop p-6 sm:p-8">
+      
+      <button type="button" class="btn-close-modal absolute top-5 right-5 p-2 rounded-full bg-slate-800 text-slate-300 hover:text-white transition-colors cursor-pointer z-10" data-dismiss="modal" title="Cancel & Close">
+        <i data-lucide="x" class="w-5 h-5 pointer-events-none"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-800">
+        <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center">
+          <i data-lucide="trending-up" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold text-white">Transformation & Progress Tracker</h3>
+          <p class="text-xs text-slate-400">Track body composition, workout streak, and strength PRs</p>
+        </div>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+          <span class="text-[10px] uppercase font-bold text-slate-400">Current Weight</span>
+          <h4 class="text-2xl font-black text-white mt-1" id="stat-current-weight">173.5 lbs</h4>
+          <span class="text-[10px] text-emerald-400 font-bold" id="stat-weight-diff">-11.5 lbs total</span>
+        </div>
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+          <span class="text-[10px] uppercase font-bold text-slate-400">Workouts Logged</span>
+          <h4 class="text-2xl font-black text-cyan-400 mt-1" id="stat-workouts-count">18</h4>
+          <span class="text-[10px] text-slate-500">Sessions done</span>
+        </div>
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+          <span class="text-[10px] uppercase font-bold text-slate-400">Active Streak</span>
+          <h4 class="text-2xl font-black text-amber-400 mt-1">4 Weeks 🔥</h4>
+          <span class="text-[10px] text-slate-500">3x per week</span>
+        </div>
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+          <span class="text-[10px] uppercase font-bold text-slate-400">Adherence</span>
+          <h4 class="text-2xl font-black text-emerald-400 mt-1">94%</h4>
+          <span class="text-[10px] text-slate-500">Plan compliance</span>
+        </div>
+      </div>
+
+      <!-- Interactive Weight Trend Chart -->
+      <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 mb-6">
+        <div class="flex items-center justify-between mb-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white">Bodyweight Progression Trend</h4>
+          <span class="text-[11px] text-slate-400">Past 8 Weeks</span>
+        </div>
+        
+        <!-- SVG Trend Chart Container -->
+        <div class="w-full h-44 relative" id="weight-trend-chart-container">
+          <!-- Injected via app.js -->
+        </div>
+      </div>
+
+      <!-- Personal Records (PR) Board -->
+      <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 mb-6">
+        <div class="flex items-center justify-between mb-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white">Personal Strength Benchmarks (PRs)</h4>
+          <button id="btn-open-log-pr" class="text-xs font-bold text-emerald-400 hover:text-emerald-300 transition-colors">
+            + Log New PR
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="pr-cards-grid">
+          <!-- PR Cards populated by app.js -->
+        </div>
+      </div>
+
+      <!-- Quick Weight Logger Form -->
+      <form id="form-log-weight" class="p-4 bg-slate-950 rounded-2xl border border-slate-800 flex flex-col sm:flex-row items-center gap-3">
+        <span class="text-xs font-bold text-slate-300 whitespace-nowrap">Log Today's Weight:</span>
+        <input type="number" step="0.1" id="input-new-weight" required placeholder="e.g. 172.8" class="bg-slate-900 border border-slate-700 text-xs text-white rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 w-full sm:w-32">
+        <span class="text-xs text-slate-400">lbs</span>
+        <button type="submit" class="w-full sm:w-auto ml-auto px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold rounded-xl transition-all shadow-md">
+          Record Weight
+        </button>
+      </form>
+
     </div>
   </div>
 

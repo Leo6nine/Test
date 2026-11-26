@@ -1,43 +1,56 @@
-# CoachPulse | Personal Trainer Marketplace & Booking Platform
+# CoachPulse | Personal Trainer Marketplace & Coaching Ecosystem
 
-CoachPulse is a full-featured fitness marketplace connecting clients with certified personal trainers for 1-on-1 private workouts (in-person at gyms/studios or live online).
+CoachPulse is a full-featured fitness marketplace and client coaching platform connecting clients with certified personal trainers for 1-on-1 private workouts (in-person at gyms/studios or live online).
 
 ---
 
-## 🌟 What's New & Included
+## 🌟 Complete Feature Set
 
-### 1. 🔐 User Authentication & Role Management
+### 1. 🏋️ Client Workout & Nutrition Hub
+- **Personalized Coaching Programs**: View routines assigned by certified trainers with exercise names, target sets, reps, target load, and coaching technique cues.
+- **Interactive Workout Logger**: Set-by-set weight and rep logger with completion checkboxes.
+- **Active Rest Timer**: Audio countdown beeps with synthesized athletic alerts via Web Audio API.
+- **Daily Nutrition & Macro Tracker**: Real-time progress bars for Calories, Protein, Carbs, Fats, and Hydration, plus 1-click quick-log buttons (+25g Protein Shake, +500ml Water Glass).
+
+### 2. 📹 Live Virtual Coaching Room (Interactive 1-on-1 Video Session)
+- **High-Definition Coaching Stream**: Split-view video room featuring a demonstration trainer stream and floating picture-in-picture client camera (with camera/mic toggle and real webcam support via `navigator.mediaDevices.getUserMedia`).
+- **HUD Interval Timer**: Configurable Work/Rest interval timer (45s Work / 15s Rest) with round counter and audio beeps on 3, 2, 1 and Go!
+- **Dynamic Form Cues**: Real-time technique pointers ("Drive through heels, brace core!").
+- **Movement Checklist & In-Room Chat**: Track exercises completed live with direct messaging.
+- **Finish & Log Session**: Instantly transitions to the verified review modal.
+
+### 3. 📅 Trainer Calendar & Availability Manager
+- **Custom Working Hours**: In the Coach Dashboard, trainers configure their working days (Monday - Sunday) with custom start and end times.
+- **Buffer & Session Durations**: Set appointment intervals (30m, 45m, 60m) and rest buffer times (0m, 10m, 15m) between clients.
+- **Holiday & Blocked Dates**: Block specific dates with one click.
+- **Dynamic Slot Generation**: Booking slots displayed to clients automatically adhere to the coach's configured working hours and blocked dates.
+
+### 4. 📈 Client Reviews & Transformation Tracker
+- **Verified Post-Session Reviews**: 1-5 glowing star rating picker with feedback tags ("Form Cues & Safety", "High Energy", "Tailored Adjustments", "Great Accountability") that dynamically update coach ratings across the marketplace.
+- **Interactive SVG Weight Trend Chart**: Smooth vector trend line plotting bodyweight progression over time with fill gradients and data nodes.
+- **Personal Records (PR) Board**: Track and update personal bests for Barbell Squat, Bench Press, Deadlift, and 5K Run Pace.
+- **Daily Weight Logger**: Log new measurements with instant chart re-rendering.
+
+### 5. 🔐 User Authentication & Role Management
 - **Role-Based Experience**:
-  - **Client Role**: Book consultations, make Stripe payments, save favorite coaches, and download receipts.
-  - **Trainer / Coach Role**: Access the **Coach Management Dashboard**, track upcoming client appointments, view revenue payouts, and toggle client intake availability.
-- **1-Click Demo Logins**:
-  - `Client Demo`: Log in instantly as *Alex Rivera* (`alex@example.com`).
-  - `Coach Demo`: Log in instantly as *Coach Elena Rostova* (`elena@coachpulse.com`).
-- **Persistent Profiles**: Real-time avatar, role badges, and user session menu in the top navigation.
+  - **Client Role**: Book free intro calls or paid sessions, make Stripe payments, manage favorite trainers, and view payment receipts.
+  - **Trainer / Coach Role**: Unlocks the **Coach Management Dashboard** to review client workout requests, track earnings, and toggle client intake availability.
+- **1-Click Instant Demo Logins**:
+  - `Client Demo`: Log in instantly as **Alex Rivera** (`alex@example.com`).
+  - `Coach Demo`: Log in instantly as **Coach Elena Rostova** (`elena@coachpulse.com`).
 
-### 2. 💳 Stripe Payment Processing
-- **Integrated Stripe Checkout Flow**:
-  - Free discovery calls: 1-click confirmation ($0).
-  - Paid workouts & packages: Seamless transition to the **Stripe Payment Sheet**.
-  - **Test Card Support**: Includes an "Autofill Test Card" button that pre-populates `4242 4242 4242 4242` (Stripe standard test card).
-  - **Promo Codes**: Enter `FIT2026` or `COACH15` to apply a real \$15 discount.
-  - **Transaction Records & Receipts**: Generates unique transaction IDs (`pi_3M...`, `ch_...`), card brand badges (Visa, Mastercard, Amex), and invoices stored in the "Payment Receipts" drawer.
-
-### 3. 🏋️ Coach Management Dashboard
-- Dedicated portal for certified trainers to:
-  - Track **Total Payouts** and upcoming earnings via Stripe Express Connect.
-  - View real-time **Client Rosters** with session format, date/time, and client goals.
-  - Toggle **Accepting New Clients** availability switch.
-
-### 4. ⚡ Hybrid Architecture (Client Mode + Dedicated Backend API)
-- **Local-First / Standalone**: Works right out of the box in the browser without any setup.
-- **Auto-Detecting REST API**: When you start the dedicated backend on port `5000`, the frontend automatically detects the server, switches the live status pill to **`Server API: Online`**, and syncs authentication, bookings, and payments with the server.
+### 6. 💳 Stripe Payment Processing Integration
+- Free discovery calls remain \$0 with instant 1-click confirmation.
+- Paid 1-on-1 sessions & multi-session packages transition to the **Stripe Payment Modal**.
+- **Test Card Autofill**: One-click button fills standard test card details (`4242 4242 4242 4242`, `12/28`, `CVC 982`).
+- **Promo Codes**: Enter `FIT2026` or `COACH15` to apply an automatic \$15 discount.
+- **Payment Receipts & Invoices**: Generates unique transaction IDs (`pi_3M...`, `ch_...`), card brand badges, and records stored in the "Payment Receipts" drawer.
 
 ---
 
 ## 🚀 How to Run the App
 
-### Option A: Open Directly in Your Browser (No Installation Needed)
+### Option A: Open Directly in Your Browser (No Setup Required)
 Double-click `index.html` or launch it via terminal:
 ```powershell
 start chrome "c:\Users\kelso\Documents\Bob\Vibe C\Test\index.html"
@@ -69,31 +82,14 @@ Then visit: `http://localhost:5000`
 ## 📁 Project Structure
 
 ```text
-├── index.html          # Semantic HTML5, Tailwind CSS, Lucide Icons, Auth & Stripe Modals
-├── app.js              # State manager, Auth, Stripe processor, Booking engine & API sync
-├── styles.css           # Modern sports styling, Stripe card formatting, animations
+├── index.html          # Semantic HTML5, Tailwind CSS, Lucide Icons, Modals for All Features
+├── app.js              # State manager, Virtual Room, Interval Timer, Hub & Tracker Logic
+├── styles.css           # Modern sports styling, video room effects, timer glow, SVG chart styling
 ├── server.js           # Production Node.js & Express REST API with Stripe SDK & Webhooks
-├── server.py           # Alternative FastAPI + Python backend
+├── server.py           # Alternative FastAPI & Python backend
 ├── package.json        # Node.js dependencies (express, stripe, cors, dotenv)
 ├── requirements.txt    # Python dependencies (fastapi, uvicorn, stripe, pydantic)
 ├── data.json           # Local JSON database for persistent records
 ├── .env.example        # Environment variable template for Stripe keys & JWT
 └── README.md           # Documentation and guides
 ```
-
----
-
-## 🔑 Stripe Configuration for Production
-
-To connect to your live or test Stripe account:
-1. Copy `.env.example` to `.env`:
-   ```bash
-   cp .env.example .env
-   ```
-2. Enter your keys from [Stripe Dashboard](https://dashboard.stripe.com/apikeys):
-   ```env
-   STRIPE_PUBLISHABLE_KEY=pk_test_...
-   STRIPE_SECRET_KEY=sk_test_...
-   STRIPE_WEBHOOK_SECRET=whsec_...
-   ```
-3. Run `npm start` and all payments will flow directly through Stripe Payment Intents!

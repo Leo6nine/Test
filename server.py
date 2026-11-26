@@ -39,7 +39,7 @@ def write_db(data):
 
 # Models
 class UserAuthRequest(BaseModel):
-    name: Optional[str] = "User"
+    name: Optional[str] = None
     email: str
     password: Optional[str] = None
     role: Optional[str] = "client"
@@ -107,6 +107,21 @@ def login_user(req: UserAuthRequest):
         write_db(db)
     return {"user": user, "token": f"token_{user['id']}"}
 
+@app.get("/api/trainers")
+def get_trainers():
+    db = read_db()
+    return {"trainers": db.get("trainers", [])}
+
+@app.post("/api/trainers", status_code=201)
+async def create_trainer(request: Request):
+    trainer_data = await request.json()
+    if not trainer_data.get("name") or not trainer_data.get("rate"):
+        raise HTTPException(status_code=400, detail="Name and hourly rate are required")
+    db = read_db()
+    db.setdefault("trainers", []).insert(0, trainer_data)
+    write_db(db)
+    return {"message": "Trainer added successfully", "trainer": trainer_data}
+
 @app.get("/api/bookings")
 def get_bookings():
     db = read_db()
@@ -115,7 +130,7 @@ def get_bookings():
 @app.post("/api/bookings")
 def create_booking(booking: BookingRequest):
     db = read_db()
-    item = booking.dict()
+    item = booking.model_dump() if hasattr(booking, "model_dump") else booking.dict()
     item["id"] = f"book-{len(db.get('bookings', [])) + 1}"
     db.setdefault("bookings", []).insert(0, item)
     write_db(db)
@@ -123,6 +138,8 @@ def create_booking(booking: BookingRequest):
 
 @app.post("/api/checkout/create-payment-intent")
 def create_payment_intent(req: PaymentIntentRequest):
+    if req.amount <= 0:
+        raise HTTPException(status_code=400, detail="Valid amount in cents is required")
     # Simulated Stripe clientSecret / PaymentIntent response
     return {
         "clientSecret": f"pi_secret_{req.amount}",
