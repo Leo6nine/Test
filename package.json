@@ -1,0 +1,26 @@
+{
+  "name": "coachpulse-backend",
+  "version": "1.0.0",
+  "description": "CoachPulse Personal Trainer Marketplace Backend with Authentication & Stripe Checkout",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "fitness",
+    "personal-trainer",
+    "marketplace",
+    "stripe",
+    "auth",
+    "express"
+  ],
+  "author": "CoachPulse",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "stripe": "^16.2.0"
+  }
+}
