@@ -10,6 +10,9 @@ import hmac
 import base64
 import hashlib
 import secrets
+import urllib.request
+import urllib.parse
+import urllib.error
 from typing import Optional
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -25,6 +28,15 @@ except ImportError:
 JWT_SECRET = os.getenv("JWT_SECRET", "coachpulse_dev_secret_change_in_prod")
 STRIPE_SECRET_KEY = os.getenv("STRIPE_SECRET_KEY", "")
 STRIPE_PUBLISHABLE_KEY = os.getenv("STRIPE_PUBLISHABLE_KEY", "pk_test_sample")
+GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "").strip()
+
+
+def is_google_configured() -> bool:
+    return bool(
+        GOOGLE_CLIENT_ID
+        and "your_google_client_id" not in GOOGLE_CLIENT_ID
+        and ".apps.googleusercontent.com" in GOOGLE_CLIENT_ID
+    )
 
 app = FastAPI(title="CoachPulse REST API", version="2.0.0")
 
@@ -120,6 +132,12 @@ class UserAuthRequest(BaseModel):
     isDemo: Optional[bool] = False
 
 
+class GoogleAuthRequest(BaseModel):
+    credential: Optional[str] = None
+    accessToken: Optional[str] = None
+    role: Optional[str] = "client"
+
+
 class BookingRequest(BaseModel):
     id: Optional[str] = None
     trainerId: str
@@ -153,12 +171,65 @@ def health_check():
     stripe_live = bool(
         STRIPE_SECRET_KEY and STRIPE_SECRET_KEY.startswith("sk_") and "your_stripe" not in STRIPE_SECRET_KEY
     )
+    google_live = is_google_configured()
     return {
         "status": "healthy",
         "service": "CoachPulse FastAPI Backend",
         "version": "2.0.0",
-        "stripeConfigured": stripe_live
+        "stripeConfigured": stripe_live,
+        "googleConfigured": google_live,
+        "googleClientId": GOOGLE_CLIENT_ID if google_live else None,
     }
+
+
+def _fetch_json_url(url: str, headers: Optional[dict] = None) -> dict:
+    req = urllib.request.Request(url, headers=headers or {})
+    try:
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        raise HTTPException(status_code=401, detail="Google token verification failed") from exc
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail="Unable to verify Google credentials") from exc
+
+
+def verify_google_credentials(credential: Optional[str], access_token: Optional[str]) -> dict:
+    if credential:
+        data = _fetch_json_url(
+            f"https://oauth2.googleapis.com/tokeninfo?id_token={urllib.parse.quote(credential)}"
+        )
+        if not data.get("email") or data.get("aud") != GOOGLE_CLIENT_ID:
+            raise HTTPException(status_code=401, detail="Google Client ID mismatch or invalid token")
+        if str(data.get("email_verified")).lower() != "true":
+            raise HTTPException(status_code=401, detail="Google email is not verified")
+        return {
+            "sub": data.get("sub"),
+            "email": data["email"],
+            "name": data.get("name") or data["email"].split("@")[0],
+            "picture": data.get("picture", ""),
+        }
+
+    if access_token:
+        info = _fetch_json_url(
+            f"https://oauth2.googleapis.com/tokeninfo?access_token={urllib.parse.quote(access_token)}"
+        )
+        token_aud = info.get("aud") or info.get("azp")
+        if token_aud != GOOGLE_CLIENT_ID:
+            raise HTTPException(status_code=401, detail="Invalid Google access token")
+        user_info = _fetch_json_url(
+            "https://www.googleapis.com/oauth2/v3/userinfo",
+            headers={"Authorization": f"Bearer {access_token}"},
+        )
+        if not user_info.get("email") or not user_info.get("email_verified"):
+            raise HTTPException(status_code=401, detail="Unable to verify Google account profile")
+        return {
+            "sub": user_info.get("sub"),
+            "email": user_info["email"],
+            "name": user_info.get("name") or user_info["email"].split("@")[0],
+            "picture": user_info.get("picture", ""),
+        }
+
+    raise HTTPException(status_code=400, detail="Missing Google credential or access token")
 
 
 @app.post("/api/auth/register", status_code=201)
@@ -199,6 +270,8 @@ def login_user(req: UserAuthRequest):
         return {"user": sanitize_user(user), "token": token}
 
     if not user.get("passwordHash"):
+        if user.get("authProvider") == "google":
+            raise HTTPException(status_code=401, detail="This account uses Google Sign-In. Please click Continue with Google.")
         if not req.password or len(req.password) < 4:
             raise HTTPException(status_code=401, detail="Invalid email or password")
         user["passwordHash"] = hash_password(req.password)
@@ -206,6 +279,54 @@ def login_user(req: UserAuthRequest):
     elif not req.password or not verify_password(req.password, user["passwordHash"]):
         raise HTTPException(status_code=401, detail="Invalid email or password")
 
+    token = sign_jwt({"id": user["id"], "email": user["email"], "role": user["role"]})
+    return {"user": sanitize_user(user), "token": token}
+
+
+@app.post("/api/auth/google")
+def google_login(req: GoogleAuthRequest):
+    if not is_google_configured():
+        raise HTTPException(
+            status_code=503,
+            detail="Google Sign-In is not configured on this server. Set GOOGLE_CLIENT_ID in .env.",
+        )
+
+    profile = verify_google_credentials(req.credential, req.accessToken)
+    db = read_db()
+    email_norm = profile["email"].lower().strip()
+    user = next(
+        (
+            u
+            for u in db["users"]
+            if (profile.get("sub") and u.get("googleSub") == profile["sub"])
+            or u.get("email", "").lower() == email_norm
+        ),
+        None,
+    )
+
+    if user:
+        user["googleSub"] = profile.get("sub") or user.get("googleSub")
+        user["authProvider"] = user.get("authProvider") or "google"
+        user["emailVerified"] = True
+        if profile.get("picture") and (not user.get("avatar") or "unsplash.com" in user["avatar"]):
+            user["avatar"] = profile["picture"]
+        if profile.get("name") and not user.get("name"):
+            user["name"] = profile["name"]
+    else:
+        user = {
+            "id": f"user-{int(time.time() * 1000)}",
+            "name": profile["name"],
+            "email": email_norm,
+            "role": "trainer" if req.role == "trainer" else "client",
+            "avatar": profile.get("picture")
+            or "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80",
+            "authProvider": "google",
+            "googleSub": profile.get("sub"),
+            "emailVerified": True,
+        }
+        db["users"].append(user)
+
+    write_db(db)
     token = sign_jwt({"id": user["id"], "email": user["email"], "role": user["role"]})
     return {"user": sanitize_user(user), "token": token}
 

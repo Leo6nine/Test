@@ -216,6 +216,7 @@ const DEFAULT_ROUTINES = [
   {
     id: "ex-1",
     name: "Barbell Back Squat",
+    image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=640&q=80",
     targetSets: 4,
     targetReps: "8 reps",
     targetWeight: "185 lbs",
@@ -231,6 +232,7 @@ const DEFAULT_ROUTINES = [
   {
     id: "ex-2",
     name: "Romanian Deadlift (RDL)",
+    image: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=640&q=80",
     targetSets: 3,
     targetReps: "10 reps",
     targetWeight: "165 lbs",
@@ -245,6 +247,7 @@ const DEFAULT_ROUTINES = [
   {
     id: "ex-3",
     name: "Dumbbell Overhead Shoulder Press",
+    image: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=640&q=80",
     targetSets: 3,
     targetReps: "8-10 reps",
     targetWeight: "50 lbs/hand",
@@ -259,6 +262,7 @@ const DEFAULT_ROUTINES = [
   {
     id: "ex-4",
     name: "Hanging Knee / Leg Raises",
+    image: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=640&q=80",
     targetSets: 3,
     targetReps: "12-15 reps",
     targetWeight: "Bodyweight",
@@ -477,6 +481,9 @@ class CoachPulseApp {
       : "http://localhost:5000/api";
     this.isBackendOnline = false;
     this.stripeConfigured = false;
+    this.googleConfigured = false;
+    this.googleClientId = this.loadData("coachpulse_google_client_id", null);
+    this.googleTokenClient = null;
     this.authToken = this.loadData("coachpulse_auth_token", null);
 
     // Load persisted state
@@ -527,9 +534,19 @@ class CoachPulseApp {
     this.clientMediaStream = null;
     this.audioCtx = null;
 
-    // Workout Logger rest timer
+    // Workout Logger rest timer & guided simulation player
     this.loggerRestTimerInterval = null;
     this.loggerRestSeconds = 0;
+    this.workoutPlayer = {
+      exIdx: 0,
+      setIdx: 0,
+      phase: "READY", // "READY" | "ACTIVE" | "REST"
+      seconds: 10,
+      totalSeconds: 10,
+      isPaused: false,
+      viewMode: "sim", // "sim" | "photo"
+      timerInterval: null
+    };
 
     // Review modal active trainer
     this.activeReviewTrainer = null;
@@ -639,6 +656,11 @@ class CoachPulseApp {
         const health = await res.json().catch(() => ({}));
         this.isBackendOnline = true;
         this.stripeConfigured = Boolean(health.stripeConfigured);
+        this.googleConfigured = Boolean(health.googleConfigured);
+        if (health.googleClientId) {
+          this.googleClientId = health.googleClientId;
+        }
+        this.initGoogleAuth();
         dot.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse";
         text.textContent = "Server API: Online";
         text.className = "text-emerald-600 font-semibold";
@@ -649,6 +671,7 @@ class CoachPulseApp {
     } catch (e) {}
 
     this.isBackendOnline = false;
+    if (this.googleClientId) this.initGoogleAuth();
     dot.className = "w-2 h-2 rounded-full bg-[#5B5FEF]";
     text.textContent = "Client Mode";
     text.className = "text-slate-600 font-medium";
@@ -774,6 +797,12 @@ class CoachPulseApp {
     this.elAuthTabSignup = document.getElementById("auth-tab-signup");
     this.elFormSignin = document.getElementById("form-auth-signin");
     this.elFormSignup = document.getElementById("form-auth-signup");
+    this.elBtnGoogleSignin = document.getElementById("btn-google-signin");
+    this.elGoogleSigninLabel = document.getElementById("google-signin-label");
+    this.elGoogleGsiButtonContainer = document.getElementById("google-gsi-button-container");
+    this.elGoogleAuthSetupPanel = document.getElementById("google-auth-setup-panel");
+    this.elInputGoogleClientId = document.getElementById("input-google-client-id");
+    this.elFormGoogleSandbox = document.getElementById("form-google-sandbox");
 
     // Stripe Checkout Modal
     this.elModalStripe = document.getElementById("modal-stripe-checkout");
@@ -806,9 +835,26 @@ class CoachPulseApp {
     this.elHubTabNutrition = document.getElementById("hub-tab-nutrition");
     this.elHubViewRoutine = document.getElementById("hub-view-routine");
     this.elHubViewNutrition = document.getElementById("hub-view-nutrition");
+    this.elHubRoutineSummaryMeta = document.getElementById("hub-routine-summary-meta");
     this.elHubExercisesList = document.getElementById("hub-exercises-list");
     this.elInteractiveLoggerPanel = document.getElementById("interactive-logger-panel");
     this.elLoggerRestTimerDisplay = document.getElementById("logger-rest-timer-display");
+    this.elPlayerPhaseBadge = document.getElementById("player-phase-badge");
+    this.elPlayerStepCounter = document.getElementById("player-step-counter");
+    this.elPlayerVisualStage = document.getElementById("player-visual-stage");
+    this.elPlayerExerciseName = document.getElementById("player-exercise-name");
+    this.elPlayerExerciseSpecs = document.getElementById("player-exercise-specs");
+    this.elPlayerExerciseCue = document.getElementById("player-exercise-cue");
+    this.elPlayerRingCircle = document.getElementById("player-ring-circle");
+    this.elPlayerRingDigits = document.getElementById("player-ring-digits");
+    this.elPlayerRingSublabel = document.getElementById("player-ring-sublabel");
+    this.elBtnPlayerPrimaryAction = document.getElementById("btn-player-primary-action");
+    this.elPlayerPrimaryActionLabel = document.getElementById("player-primary-action-label");
+    this.elBtnPlayerModeSim = document.getElementById("btn-player-mode-sim");
+    this.elBtnPlayerModePhoto = document.getElementById("btn-player-mode-photo");
+    this.elBtnPlayerPause = document.getElementById("btn-player-pause");
+    this.elBtnPlayerPrev = document.getElementById("btn-player-prev");
+    this.elBtnPlayerNext = document.getElementById("btn-player-next");
 
     // 11. Live Virtual Room Modal
     this.elModalVirtualRoom = document.getElementById("modal-virtual-room");
@@ -931,10 +977,19 @@ class CoachPulseApp {
       ["nav-home", "nav-find-trainers", "nav-community"].forEach((id) => {
         const el = document.getElementById(id);
         if (!el) return;
+        const icon = el.querySelector("svg, i");
         if (id === activeId) {
-          el.className = "px-4 py-1.5 rounded-full text-xs font-semibold bg-[#5B5FEF] text-white shadow-sm transition-all";
+          el.className = "px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#5B5FEF] text-white shadow-sm transition-all inline-flex items-center gap-1.5 whitespace-nowrap flex-shrink-0";
+          if (icon) {
+            icon.classList.remove("text-[#5B5FEF]");
+            icon.classList.add("text-white");
+          }
         } else {
-          el.className = "px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-[#11131C] transition-all flex items-center gap-1.5";
+          el.className = "px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-[#11131C] transition-all inline-flex items-center gap-1.5 whitespace-nowrap flex-shrink-0";
+          if (icon) {
+            icon.classList.remove("text-white");
+            icon.classList.add("text-[#5B5FEF]");
+          }
         }
       });
     };
@@ -1284,6 +1339,7 @@ class CoachPulseApp {
 
     // Auth Open & Toggles
     this.bindEvent(this.elBtnOpenAuth, "click", () => {
+      if (this.elGoogleAuthSetupPanel) this.elGoogleAuthSetupPanel.classList.add("hidden");
       this.openModal(this.elModalAuth);
     });
 
@@ -1318,6 +1374,55 @@ class CoachPulseApp {
     });
     this.bindEvent("demo-login-coach", "click", () => {
       this.loginUser({ ...DEMO_USERS.coach, isDemo: true });
+    });
+
+    // Sign in with Google Controls
+    this.bindEvent(this.elBtnGoogleSignin, "click", () => {
+      this.handleGoogleSignInClick();
+    });
+
+    this.bindEvent("btn-close-google-setup", "click", () => {
+      if (this.elGoogleAuthSetupPanel) this.elGoogleAuthSetupPanel.classList.add("hidden");
+    });
+
+    document.querySelectorAll(".google-quick-account-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const name = btn.dataset.name || "Google User";
+        const email = btn.dataset.email || "user@gmail.com";
+        const isSignupVisible = this.elFormSignup && !this.elFormSignup.classList.contains("hidden");
+        const role = isSignupVisible ? this.getSelectedAuthRole() : (btn.dataset.role || "client");
+        const avatar = btn.dataset.avatar || "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80";
+        if (this.elGoogleAuthSetupPanel) this.elGoogleAuthSetupPanel.classList.add("hidden");
+        this.loginUser({
+          id: "google-" + email.replace(/[^a-z0-9]/gi, "-"),
+          name,
+          email,
+          role,
+          avatar,
+          authProvider: "google",
+          isDemo: true
+        }, true);
+      });
+    });
+
+    this.bindEvent("btn-save-google-client-id", "click", () => {
+      const val = this.elInputGoogleClientId ? this.elInputGoogleClientId.value.trim() : "";
+      if (!val || !val.includes(".apps.googleusercontent.com")) {
+        this.showToast("Enter a valid Google Web Client ID ending in .apps.googleusercontent.com", "info");
+        return;
+      }
+      this.googleClientId = val;
+      this.saveData("coachpulse_google_client_id", val);
+      this.googleTokenClient = null;
+      this.initGoogleAuth();
+      if (this.elGoogleAuthSetupPanel) this.elGoogleAuthSetupPanel.classList.add("hidden");
+      this.showToast("Google Client ID saved! Opening Google Sign-In...", "success");
+      setTimeout(() => this.handleGoogleSignInClick(), 250);
+    });
+
+    this.bindEvent(this.elFormGoogleSandbox, "submit", (e) => {
+      e.preventDefault();
+      this.completeGoogleSandboxLogin();
     });
 
     this.bindEvent(this.elFormSignin, "submit", async (e) => {
@@ -1457,11 +1562,58 @@ class CoachPulseApp {
     });
 
     this.bindEvent("btn-start-interactive-workout", "click", () => {
-      this.startInteractiveWorkout();
+      this.startInteractiveWorkout(0, 0);
     });
 
     this.bindEvent("btn-trigger-rest-timer", "click", () => {
-      this.startRestTimer(60);
+      const currentEx = this.routines[this.workoutPlayer.exIdx];
+      this.startRestTimer((currentEx && currentEx.restSeconds) || 60);
+    });
+
+    this.bindEvent("btn-player-mode-sim", "click", () => {
+      this.workoutPlayer.viewMode = "sim";
+      this.renderInteractivePlayerVisual();
+    });
+
+    this.bindEvent("btn-player-mode-photo", "click", () => {
+      this.workoutPlayer.viewMode = "photo";
+      this.renderInteractivePlayerVisual();
+    });
+
+    this.bindEvent("btn-close-interactive-player", "click", () => {
+      this.stopWorkoutPlayerTimers();
+      if (this.elInteractiveLoggerPanel) this.elInteractiveLoggerPanel.classList.add("hidden");
+    });
+
+    this.bindEvent("btn-player-primary-action", "click", () => {
+      if (this.workoutPlayer.phase === "READY") {
+        this.setWorkoutPlayerPhase("ACTIVE");
+      } else if (this.workoutPlayer.phase === "ACTIVE") {
+        this.completeActivePlayerSet();
+      } else {
+        this.advanceWorkoutPlayer(1);
+      }
+    });
+
+    this.bindEvent("btn-player-prev", "click", () => {
+      this.advanceWorkoutPlayer(-1);
+    });
+
+    this.bindEvent("btn-player-next", "click", () => {
+      this.advanceWorkoutPlayer(1);
+    });
+
+    this.bindEvent("btn-player-add-time", "click", () => {
+      this.workoutPlayer.seconds += 20;
+      this.workoutPlayer.totalSeconds = Math.max(this.workoutPlayer.totalSeconds, this.workoutPlayer.seconds);
+      this.updateWorkoutPlayerRing();
+      this.showToast("Added +20s to timer", "info");
+    });
+
+    this.bindEvent("btn-player-pause", "click", () => {
+      this.workoutPlayer.isPaused = !this.workoutPlayer.isPaused;
+      this.renderInteractivePlayerControls();
+      this.playBeep(this.workoutPlayer.isPaused ? 420 : 660, 0.08);
     });
 
     this.bindEvent("btn-complete-workout-session", "click", () => {
@@ -1938,6 +2090,166 @@ class CoachPulseApp {
   // ===================================================================
   // FEATURE 1: CLIENT WORKOUT & NUTRITION HUB
   // ===================================================================
+  getExerciseMedia(exerciseOrName) {
+    const name = typeof exerciseOrName === "string"
+      ? exerciseOrName
+      : (exerciseOrName && exerciseOrName.name) || "";
+    const customImage = typeof exerciseOrName === "object" && exerciseOrName && exerciseOrName.image
+      ? exerciseOrName.image
+      : null;
+    const lower = name.toLowerCase();
+
+    if (/squat|lunge|split|goblet|leg press/.test(lower)) {
+      return {
+        type: "squat",
+        badge: "Lower Strength",
+        photo: customImage || "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=640&q=80"
+      };
+    }
+    if (/rdl|deadlift|hinge|good morning|kettlebell swing/.test(lower)) {
+      return {
+        type: "rdl",
+        badge: "Posterior Hinge",
+        photo: customImage || "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=640&q=80"
+      };
+    }
+    if (/shoulder|overhead|ohp|arnold|lateral|curl|press/.test(lower) && !/push|bench|chest/.test(lower)) {
+      return {
+        type: "press",
+        badge: "Overhead Power",
+        photo: customImage || "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=640&q=80"
+      };
+    }
+    if (/raise|hanging|plank|crunch|core|ab|sit-up/.test(lower)) {
+      return {
+        type: "legraise",
+        badge: "Core Control",
+        photo: customImage || "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=640&q=80"
+      };
+    }
+    if (/push-up|pushup|bench|chest|dip/.test(lower)) {
+      return {
+        type: "pushup",
+        badge: "Upper Push",
+        photo: customImage || "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?auto=format&fit=crop&w=640&q=80"
+      };
+    }
+    if (/jack|jump|burpee|cardio|hiit|sprint/.test(lower)) {
+      return {
+        type: "jacks",
+        badge: "HIIT Conditioning",
+        photo: customImage || "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=640&q=80"
+      };
+    }
+    return {
+      type: "generic",
+      badge: "Strength Movement",
+      photo: customImage || "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=640&q=80"
+    };
+  }
+
+  renderExerciseSimulationSvg(exerciseOrName, sizeClass = "w-full h-full") {
+    const { type } = this.getExerciseMedia(exerciseOrName);
+    let inner = "";
+
+    if (type === "squat") {
+      inner = `
+        <ellipse cx="60" cy="106" rx="28" ry="4" fill="#CBD5E1" opacity="0.65"/>
+        <line x1="47" y1="74" x2="42" y2="104" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="73" y1="74" x2="78" y2="104" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round"/>
+        <g class="sim-squat-body">
+          <path d="M46 72 L60 72 L74 72 L71 84 L49 84 Z" fill="#1E293B"/>
+          <path d="M48 44 L72 44 L69 72 L51 72 Z" fill="#5B5FEF"/>
+          <line x1="34" y1="43" x2="86" y2="43" stroke="#11131C" stroke-width="3.2" stroke-linecap="round"/>
+          <rect x="27" y="34" width="6" height="18" rx="2" fill="#5B5FEF"/>
+          <rect x="87" y="34" width="6" height="18" rx="2" fill="#5B5FEF"/>
+          <line x1="48" y1="47" x2="36" y2="43" stroke="#F5B895" stroke-width="4" stroke-linecap="round"/>
+          <line x1="72" y1="47" x2="84" y2="43" stroke="#F5B895" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="60" cy="30" r="8" fill="#F5B895"/>
+          <path d="M53 27 Q60 20 67 27" stroke="#1E293B" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+        <path d="M98 46 L98 76 M94 72 L98 78 L102 72" stroke="#5B5FEF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+      `;
+    } else if (type === "rdl") {
+      inner = `
+        <ellipse cx="60" cy="106" rx="26" ry="4" fill="#CBD5E1" opacity="0.65"/>
+        <line x1="54" y1="68" x2="54" y2="104" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="65" y1="68" x2="66" y2="104" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round"/>
+        <g class="sim-rdl-torso">
+          <rect x="52" y="36" width="16" height="32" rx="6" fill="#5B5FEF"/>
+          <circle cx="60" cy="24" r="7.5" fill="#F5B895"/>
+          <line x1="60" y1="42" x2="66" y2="66" stroke="#F5B895" stroke-width="4.2" stroke-linecap="round"/>
+        </g>
+        <g class="sim-rdl-bar">
+          <line x1="36" y1="72" x2="86" y2="72" stroke="#11131C" stroke-width="3" stroke-linecap="round"/>
+          <rect x="31" y="64" width="6" height="16" rx="2" fill="#5B5FEF"/>
+          <rect x="85" y="64" width="6" height="16" rx="2" fill="#5B5FEF"/>
+        </g>
+        <path d="M88 42 Q98 56 88 70" stroke="#5B5FEF" stroke-width="1.8" fill="none" stroke-dasharray="3 2" opacity="0.7"/>
+      `;
+    } else if (type === "press") {
+      inner = `
+        <ellipse cx="60" cy="106" rx="24" ry="4" fill="#CBD5E1" opacity="0.65"/>
+        <line x1="51" y1="74" x2="49" y2="104" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+        <line x1="69" y1="74" x2="71" y2="104" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+        <path d="M48 70 L72 70 L70 84 L50 84 Z" fill="#1E293B"/>
+        <path d="M48 42 L72 42 L70 71 L50 71 Z" fill="#5B5FEF"/>
+        <circle cx="60" cy="30" r="7.5" fill="#F5B895"/>
+        <g class="sim-press-arms">
+          <polyline points="48,45 36,44 36,28" fill="none" stroke="#F5B895" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="72,45 84,44 84,28" fill="none" stroke="#F5B895" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="29" y="23" width="14" height="5.5" rx="2" fill="#11131C"/>
+          <rect x="77" y="23" width="14" height="5.5" rx="2" fill="#11131C"/>
+        </g>
+        <path d="M22 46 L22 22 M18 26 L22 20 L26 26" stroke="#5B5FEF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+      `;
+    } else if (type === "legraise") {
+      inner = `
+        <line x1="26" y1="16" x2="94" y2="16" stroke="#11131C" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="48" y1="16" x2="51" y2="38" stroke="#F5B895" stroke-width="4" stroke-linecap="round"/>
+        <line x1="72" y1="16" x2="69" y2="38" stroke="#F5B895" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="60" cy="28" r="7" fill="#F5B895"/>
+        <rect x="51" y="36" width="18" height="28" rx="6" fill="#5B5FEF"/>
+        <g class="sim-leg-raise">
+          <rect x="51" y="61" width="18" height="12" rx="3" fill="#1E293B"/>
+          <line x1="55" y1="71" x2="55" y2="101" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+          <line x1="65" y1="71" x2="65" y2="101" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <path d="M74 92 Q90 80 88 58" stroke="#5B5FEF" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.7"/>
+      `;
+    } else if (type === "pushup") {
+      inner = `
+        <ellipse cx="60" cy="96" rx="40" ry="4" fill="#CBD5E1" opacity="0.65"/>
+        <line x1="34" y1="68" x2="34" y2="94" stroke="#F5B895" stroke-width="4.5" stroke-linecap="round"/>
+        <g class="sim-pushup-body">
+          <line x1="36" y1="64" x2="88" y2="88" stroke="#5B5FEF" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="28" cy="56" r="7" fill="#F5B895"/>
+          <line x1="64" y1="77" x2="92" y2="92" stroke="#1E293B" stroke-width="7" stroke-linecap="round"/>
+        </g>
+      `;
+    } else {
+      inner = `
+        <ellipse cx="60" cy="106" rx="26" ry="4" fill="#CBD5E1" opacity="0.65"/>
+        <rect x="51" y="40" width="18" height="28" rx="6" fill="#5B5FEF"/>
+        <circle cx="60" cy="28" r="7.5" fill="#F5B895"/>
+        <g class="sim-jack-arm-l">
+          <line x1="51" y1="44" x2="34" y2="62" stroke="#F5B895" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <g class="sim-jack-arm-r">
+          <line x1="69" y1="44" x2="86" y2="62" stroke="#F5B895" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <g class="sim-jack-leg-l">
+          <line x1="55" y1="68" x2="48" y2="103" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <g class="sim-jack-leg-r">
+          <line x1="65" y1="68" x2="72" y2="103" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+        </g>
+      `;
+    }
+
+    return `<svg viewBox="0 0 120 120" class="${sizeClass}" aria-hidden="true">${inner}</svg>`;
+  }
+
   openClientHub(tab = "routine") {
     if (tab === "routine") {
       this.elHubTabRoutine.click();
@@ -1951,30 +2263,61 @@ class CoachPulseApp {
   }
 
   renderClientRoutines() {
-    this.elHubExercisesList.innerHTML = this.routines.map((ex, exIdx) => `
-      <div class="p-4 bg-[#F6F7FB] rounded-3xl border border-slate-200/80 space-y-3">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <div class="flex items-center gap-2.5">
-              <span class="w-6 h-6 rounded-full bg-[#EEF0FF] text-[#5B5FEF] font-bold text-xs flex items-center justify-center tabular-nums">
-                ${exIdx + 1}
+    const totalSets = this.routines.reduce((acc, ex) => acc + (ex.sets ? ex.sets.length : 0), 0);
+    const doneSets = this.routines.reduce(
+      (acc, ex) => acc + (ex.sets ? ex.sets.filter(s => s.completed).length : 0),
+      0
+    );
+    if (this.elHubRoutineSummaryMeta) {
+      this.elHubRoutineSummaryMeta.textContent = `${this.routines.length} exercises • ${doneSets}/${totalSets} sets complete`;
+    }
+
+    this.elHubExercisesList.innerHTML = this.routines.map((ex, exIdx) => {
+      const media = this.getExerciseMedia(ex);
+      const exDone = ex.sets.filter(s => s.completed).length;
+      const isCurrentlyActive = !this.elInteractiveLoggerPanel?.classList.contains("hidden") && this.workoutPlayer.exIdx === exIdx;
+
+      return `
+      <div class="p-4 bg-[#F6F7FB] rounded-3xl border ${isCurrentlyActive ? 'border-[#5B5FEF] ring-2 ring-[#5B5FEF]/15' : 'border-slate-200/80'} space-y-3 transition-all">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <button type="button" class="btn-preview-exercise-sim relative group w-20 h-20 rounded-2xl bg-white border border-slate-200 flex-shrink-0 overflow-hidden shadow-sm hover:border-[#5B5FEF] transition-all cursor-pointer" data-ex-idx="${exIdx}" title="Click to preview & start guided simulation">
+              <div class="w-full h-full p-1 bg-[radial-gradient(#E2E8F0_1px,transparent_1px)] [background-size:8px_8px]">
+                ${this.renderExerciseSimulationSvg(ex)}
+              </div>
+              <img src="${this.escapeHtml(media.photo)}" alt="${this.escapeHtml(ex.name)}" class="w-7 h-7 rounded-lg object-cover border-2 border-white shadow absolute bottom-1 right-1" onerror="this.style.display='none'">
+              <span class="absolute top-1 left-1 w-4 h-4 rounded-full bg-[#EEF0FF] text-[#5B5FEF] text-[9px] font-bold flex items-center justify-center opacity-90 group-hover:bg-[#5B5FEF] group-hover:text-white transition-colors">
+                ▶
               </span>
-              <h5 class="text-sm font-bold text-[#11131C]">${ex.name}</h5>
+            </button>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="w-6 h-6 rounded-full bg-[#EEF0FF] text-[#5B5FEF] font-bold text-xs flex items-center justify-center tabular-nums flex-shrink-0">
+                  ${exIdx + 1}
+                </span>
+                <h5 class="text-sm font-bold text-[#11131C] truncate">${this.escapeHtml(ex.name)}</h5>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600">${media.badge}</span>
+              </div>
+              <p class="text-xs text-slate-500 italic mt-1 line-clamp-2">"${this.escapeHtml(ex.cues)}"</p>
+              <div class="flex items-center gap-2 mt-1.5 text-[11px] font-semibold text-slate-500">
+                <span>${exDone}/${ex.sets.length} sets logged</span>
+                <span>•</span>
+                <button type="button" class="btn-preview-exercise-sim text-[#5B5FEF] hover:underline font-bold cursor-pointer" data-ex-idx="${exIdx}">Simulate &amp; Guide →</button>
+              </div>
             </div>
-            <p class="text-xs text-slate-500 italic mt-0.5 ml-8">"${ex.cues}"</p>
           </div>
-          <div class="flex items-center gap-2 self-start sm:self-auto ml-8 sm:ml-0 text-xs">
+          <div class="flex items-center gap-2 self-start sm:self-center text-xs flex-shrink-0">
             <span class="bg-white border border-slate-200 px-3 py-1 rounded-full text-slate-700 font-semibold tabular-nums">
-              ${ex.targetSets} sets × ${ex.targetReps}
+              ${ex.targetSets} sets × ${this.escapeHtml(ex.targetReps)}
             </span>
             <span class="bg-[#EEF0FF] border border-[#D8DCFE] px-3 py-1 rounded-full text-[#5B5FEF] font-bold tabular-nums">
-              ${ex.targetWeight}
+              ${this.escapeHtml(ex.targetWeight)}
             </span>
           </div>
         </div>
 
         <!-- Sets logger table (editable weight & reps) -->
-        <div class="ml-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-1">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-1">
           ${ex.sets.map((s, sIdx) => `
             <div class="p-2.5 rounded-2xl border ${s.completed ? 'border-[#5B5FEF] bg-[#EEF0FF]' : 'border-slate-200 bg-white'} flex items-center justify-between gap-2 transition-colors">
               <div class="min-w-0">
@@ -1991,7 +2334,20 @@ class CoachPulseApp {
           `).join('')}
         </div>
       </div>
-    `).join("");
+    `}).join("");
+
+    // Bind interactive simulation launchers on each exercise card
+    this.elHubExercisesList.querySelectorAll(".btn-preview-exercise-sim").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const exIdx = parseInt(btn.dataset.exIdx, 10) || 0;
+        const ex = this.routines[exIdx];
+        const firstIncomplete = ex ? ex.sets.findIndex(s => !s.completed) : 0;
+        this.startInteractiveWorkout(exIdx, firstIncomplete >= 0 ? firstIncomplete : 0);
+        if (this.elInteractiveLoggerPanel) {
+          this.elInteractiveLoggerPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    });
 
     // Bind editable weight & reps inputs
     this.elHubExercisesList.querySelectorAll(".set-weight-input").forEach(inp => {
@@ -2066,22 +2422,281 @@ class CoachPulseApp {
     document.getElementById("bar-water").style.width = wPct + "%";
   }
 
-  startInteractiveWorkout() {
+  startInteractiveWorkout(startExIdx = 0, startSetIdx = 0) {
+    if (!this.routines || this.routines.length === 0) return;
+    const exIdx = Math.max(0, Math.min(startExIdx, this.routines.length - 1));
+    const ex = this.routines[exIdx];
+    const setIdx = Math.max(0, Math.min(startSetIdx, (ex.sets ? ex.sets.length - 1 : 0)));
+
+    this.workoutPlayer.exIdx = exIdx;
+    this.workoutPlayer.setIdx = setIdx;
+    this.workoutPlayer.isPaused = false;
     this.elInteractiveLoggerPanel.classList.remove("hidden");
-    this.playBeep(650, 0.2);
-    this.showToast("Interactive workout session started!", "success");
-    this.startRestTimer(60);
+
+    this.setWorkoutPlayerPhase("READY");
+    this.renderClientRoutines();
+    this.playBeep(650, 0.16);
+    this.showToast(`Guided workout ready: ${ex.name}`, "success");
+  }
+
+  setWorkoutPlayerPhase(phase) {
+    const ex = this.routines[this.workoutPlayer.exIdx] || this.routines[0];
+    if (!ex) return;
+
+    this.workoutPlayer.phase = phase;
+    this.workoutPlayer.isPaused = false;
+
+    if (phase === "READY") {
+      this.workoutPlayer.seconds = 10;
+      this.workoutPlayer.totalSeconds = 10;
+    } else if (phase === "ACTIVE") {
+      this.workoutPlayer.seconds = 45;
+      this.workoutPlayer.totalSeconds = 45;
+    } else {
+      const restSec = ex.restSeconds || 60;
+      this.workoutPlayer.seconds = restSec;
+      this.workoutPlayer.totalSeconds = restSec;
+    }
+
+    clearInterval(this.workoutPlayer.timerInterval);
+    this.workoutPlayer.timerInterval = setInterval(() => this.tickWorkoutPlayer(), 1000);
+    this.renderInteractivePlayer();
+  }
+
+  renderInteractivePlayer() {
+    const ex = this.routines[this.workoutPlayer.exIdx];
+    if (!ex) return;
+    const totalSets = ex.sets ? ex.sets.length : 1;
+    const currentSet = (ex.sets && ex.sets[this.workoutPlayer.setIdx]) || { setNumber: 1, weight: 0, reps: 10 };
+
+    if (this.elPlayerStepCounter) {
+      this.elPlayerStepCounter.textContent = `Exercise ${this.workoutPlayer.exIdx + 1}/${this.routines.length} • Set ${this.workoutPlayer.setIdx + 1}/${totalSets}`;
+    }
+    if (this.elPlayerExerciseName) {
+      this.elPlayerExerciseName.textContent = ex.name;
+    }
+    if (this.elPlayerExerciseSpecs) {
+      const weightLabel = currentSet.weight > 0 ? `${currentSet.weight} lbs` : "Bodyweight";
+      this.elPlayerExerciseSpecs.textContent = `Set ${this.workoutPlayer.setIdx + 1} of ${totalSets} • ${weightLabel} × ${currentSet.reps} reps`;
+    }
+    if (this.elPlayerExerciseCue) {
+      this.elPlayerExerciseCue.textContent = `"${ex.cues}"`;
+    }
+
+    this.renderInteractivePlayerVisual();
+    this.renderInteractivePlayerControls();
+    this.updateWorkoutPlayerRing();
+    if (window.lucide) lucide.createIcons();
+  }
+
+  renderInteractivePlayerVisual() {
+    const ex = this.routines[this.workoutPlayer.exIdx];
+    if (!ex || !this.elPlayerVisualStage) return;
+    const media = this.getExerciseMedia(ex);
+
+    if (this.elBtnPlayerModeSim && this.elBtnPlayerModePhoto) {
+      if (this.workoutPlayer.viewMode === "sim") {
+        this.elBtnPlayerModeSim.className = "px-2.5 py-1 rounded-full bg-[#5B5FEF] text-white transition-all cursor-pointer";
+        this.elBtnPlayerModePhoto.className = "px-2.5 py-1 rounded-full text-slate-600 hover:text-[#11131C] transition-all cursor-pointer";
+      } else {
+        this.elBtnPlayerModePhoto.className = "px-2.5 py-1 rounded-full bg-[#5B5FEF] text-white transition-all cursor-pointer";
+        this.elBtnPlayerModeSim.className = "px-2.5 py-1 rounded-full text-slate-600 hover:text-[#11131C] transition-all cursor-pointer";
+      }
+    }
+
+    if (this.workoutPlayer.viewMode === "photo") {
+      this.elPlayerVisualStage.innerHTML = `
+        <img src="${this.escapeHtml(media.photo)}" alt="${this.escapeHtml(ex.name)}" class="w-full h-full object-cover" onerror="this.style.display='none'">
+        <div class="absolute bottom-2 left-2 px-2.5 py-1 rounded-full bg-[#11131C]/80 backdrop-blur-sm text-white text-[10px] font-bold">
+          Form Reference Photo
+        </div>
+        <div class="w-12 h-12 rounded-xl bg-white/95 border border-slate-200 p-1 shadow-md absolute bottom-2 right-2">
+          ${this.renderExerciseSimulationSvg(ex)}
+        </div>
+      `;
+    } else {
+      this.elPlayerVisualStage.innerHTML = `
+        <div class="w-40 h-40">
+          ${this.renderExerciseSimulationSvg(ex)}
+        </div>
+        <img src="${this.escapeHtml(media.photo)}" alt="${this.escapeHtml(ex.name)}" class="w-12 h-12 rounded-2xl object-cover border-2 border-white shadow-md absolute bottom-2.5 right-2.5" onerror="this.style.display='none'" title="Live photo guide">
+        <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/90 border border-slate-200 text-[10px] font-bold text-[#5B5FEF]">
+          ${media.badge}
+        </span>
+      `;
+    }
+  }
+
+  renderInteractivePlayerControls() {
+    const phase = this.workoutPlayer.phase;
+    if (this.elPlayerPhaseBadge) {
+      if (phase === "READY") {
+        this.elPlayerPhaseBadge.textContent = "Ready to go!";
+        this.elPlayerPhaseBadge.className = "text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EEF0FF] text-[#5B5FEF]";
+      } else if (phase === "ACTIVE") {
+        this.elPlayerPhaseBadge.textContent = "Live Set Active";
+        this.elPlayerPhaseBadge.className = "text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700";
+      } else {
+        this.elPlayerPhaseBadge.textContent = "Rest Recovery";
+        this.elPlayerPhaseBadge.className = "text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700";
+      }
+    }
+
+    if (this.elPlayerRingSublabel) {
+      this.elPlayerRingSublabel.textContent = this.workoutPlayer.isPaused
+        ? "PAUSED"
+        : (phase === "READY" ? "GET READY" : phase === "ACTIVE" ? "SET ACTIVE" : "REST");
+    }
+
+    if (this.elPlayerPrimaryActionLabel) {
+      this.elPlayerPrimaryActionLabel.textContent = phase === "READY"
+        ? "Start Set Now"
+        : phase === "ACTIVE"
+          ? "Complete Set & Rest"
+          : "Next Set Now";
+    }
+
+    if (this.elBtnPlayerPause) {
+      this.elBtnPlayerPause.innerHTML = this.workoutPlayer.isPaused
+        ? '<i data-lucide="play" class="w-3.5 h-3.5"></i>'
+        : '<i data-lucide="pause" class="w-3.5 h-3.5"></i>';
+    }
+  }
+
+  updateWorkoutPlayerRing() {
+    const total = Math.max(1, this.workoutPlayer.totalSeconds);
+    const secs = Math.max(0, this.workoutPlayer.seconds);
+    const circumference = 282.74;
+    const progress = secs / total;
+    const offset = circumference * (1 - progress);
+
+    if (this.elPlayerRingCircle) {
+      this.elPlayerRingCircle.style.strokeDashoffset = offset.toFixed(2);
+      this.elPlayerRingCircle.style.stroke = this.workoutPlayer.phase === "REST"
+        ? "#F59E0B"
+        : this.workoutPlayer.phase === "ACTIVE"
+          ? "#10B981"
+          : "#5B5FEF";
+    }
+    if (this.elPlayerRingDigits) {
+      this.elPlayerRingDigits.textContent = secs;
+    }
+    if (this.elLoggerRestTimerDisplay) {
+      const mins = Math.floor(secs / 60);
+      const rem = secs % 60;
+      this.elLoggerRestTimerDisplay.textContent = `${mins.toString().padStart(2, '0')}:${rem.toString().padStart(2, '0')}`;
+    }
+  }
+
+  tickWorkoutPlayer() {
+    if (this.workoutPlayer.isPaused) return;
+    if (this.elInteractiveLoggerPanel && this.elInteractiveLoggerPanel.classList.contains("hidden")) {
+      clearInterval(this.workoutPlayer.timerInterval);
+      return;
+    }
+
+    this.workoutPlayer.seconds = Math.max(0, this.workoutPlayer.seconds - 1);
+    this.updateWorkoutPlayerRing();
+
+    if (this.workoutPlayer.seconds <= 3 && this.workoutPlayer.seconds > 0) {
+      this.playBeep(520, 0.08);
+    }
+
+    if (this.workoutPlayer.seconds <= 0) {
+      if (this.workoutPlayer.phase === "READY") {
+        this.playBeep(820, 0.22);
+        this.setWorkoutPlayerPhase("ACTIVE");
+      } else if (this.workoutPlayer.phase === "ACTIVE") {
+        this.completeActivePlayerSet();
+      } else {
+        this.playBeep(880, 0.25);
+        this.advanceWorkoutPlayer(1);
+      }
+    }
+  }
+
+  completeActivePlayerSet() {
+    const ex = this.routines[this.workoutPlayer.exIdx];
+    if (ex && ex.sets && ex.sets[this.workoutPlayer.setIdx]) {
+      ex.sets[this.workoutPlayer.setIdx].completed = true;
+      this.saveData("coachpulse_routines", this.routines);
+      this.renderClientRoutines();
+    }
+    this.playBeep(840, 0.18, "sine");
+
+    const hasMoreSets = ex && ex.sets && this.workoutPlayer.setIdx < ex.sets.length - 1;
+    const hasMoreExercises = this.workoutPlayer.exIdx < this.routines.length - 1;
+    if (!hasMoreSets && !hasMoreExercises) {
+      this.showToast("Final set logged! Click Complete & Log Workout to finish.", "success");
+      this.setWorkoutPlayerPhase("REST");
+      return;
+    }
+
+    this.showToast("Set logged! Rest recovery countdown started.", "info");
+    this.setWorkoutPlayerPhase("REST");
+  }
+
+  advanceWorkoutPlayer(direction = 1) {
+    if (!this.routines || this.routines.length === 0) return;
+    let exIdx = this.workoutPlayer.exIdx;
+    let setIdx = this.workoutPlayer.setIdx;
+
+    if (direction >= 0) {
+      const curEx = this.routines[exIdx];
+      if (curEx && curEx.sets && setIdx < curEx.sets.length - 1) {
+        setIdx += 1;
+      } else if (exIdx < this.routines.length - 1) {
+        exIdx += 1;
+        setIdx = 0;
+      } else {
+        exIdx = 0;
+        setIdx = 0;
+        this.showToast("Reached end of routine — looping back to Exercise 1.", "info");
+      }
+    } else {
+      if (setIdx > 0) {
+        setIdx -= 1;
+      } else if (exIdx > 0) {
+        exIdx -= 1;
+        const prevEx = this.routines[exIdx];
+        setIdx = prevEx && prevEx.sets ? Math.max(0, prevEx.sets.length - 1) : 0;
+      }
+    }
+
+    this.workoutPlayer.exIdx = exIdx;
+    this.workoutPlayer.setIdx = setIdx;
+    this.renderClientRoutines();
+    this.setWorkoutPlayerPhase("READY");
+    this.playBeep(640, 0.12);
+  }
+
+  stopWorkoutPlayerTimers() {
+    clearInterval(this.workoutPlayer.timerInterval);
+    clearInterval(this.loggerRestTimerInterval);
   }
 
   startRestTimer(seconds = 60) {
     clearInterval(this.loggerRestTimerInterval);
+    clearInterval(this.workoutPlayer.timerInterval);
     this.loggerRestSeconds = seconds;
+
+    if (this.elInteractiveLoggerPanel && !this.elInteractiveLoggerPanel.classList.contains("hidden")) {
+      this.workoutPlayer.phase = "REST";
+      this.workoutPlayer.seconds = seconds;
+      this.workoutPlayer.totalSeconds = seconds;
+      this.workoutPlayer.isPaused = false;
+      this.workoutPlayer.timerInterval = setInterval(() => this.tickWorkoutPlayer(), 1000);
+      this.renderInteractivePlayer();
+      return;
+    }
 
     const updateDisplay = () => {
       const mins = Math.floor(this.loggerRestSeconds / 60);
       const secs = this.loggerRestSeconds % 60;
-      this.elLoggerRestTimerDisplay.textContent = 
-        `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+      if (this.elLoggerRestTimerDisplay) {
+        this.elLoggerRestTimerDisplay.textContent = 
+          `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+      }
     };
 
     updateDisplay();
@@ -2100,7 +2715,7 @@ class CoachPulseApp {
   }
 
   completeWorkoutSession() {
-    clearInterval(this.loggerRestTimerInterval);
+    this.stopWorkoutPlayerTimers();
     this.elInteractiveLoggerPanel.classList.add("hidden");
     this.playBeep(880, 0.4);
 
@@ -2670,6 +3285,196 @@ class CoachPulseApp {
 
   // ===================================================================
   // AUTHENTICATION & STRIPE
+  getSelectedAuthRole() {
+    const isSignupVisible = this.elFormSignup && !this.elFormSignup.classList.contains("hidden");
+    if (!isSignupVisible) return "client";
+    const roleRadio = document.querySelector("input[name='signup-role']:checked");
+    return roleRadio ? roleRadio.value : "client";
+  }
+
+  initGoogleAuth(retryCount = 0) {
+    if (!this.googleClientId || window.location.protocol === "file:") return;
+    const gsi = window.google && window.google.accounts;
+    if (!gsi) {
+      if (retryCount < 6) {
+        setTimeout(() => this.initGoogleAuth(retryCount + 1), 600);
+      }
+      return;
+    }
+
+    try {
+      if (gsi.id) {
+        gsi.id.initialize({
+          client_id: this.googleClientId,
+          callback: (response) => this.handleGoogleCredentialResponse(response)
+        });
+      }
+      if (gsi.oauth2) {
+        this.googleTokenClient = gsi.oauth2.initTokenClient({
+          client_id: this.googleClientId,
+          scope: "openid email profile",
+          callback: (tokenResponse) => this.handleGoogleAccessTokenResponse(tokenResponse),
+          error_callback: (err) => {
+            console.warn("Google OAuth popup error:", err);
+            this.showToast("Google popup blocked or origin not authorized. Choose an account below instead.", "info");
+            if (this.elGoogleAuthSetupPanel) {
+              this.elGoogleAuthSetupPanel.classList.remove("hidden");
+            }
+          }
+        });
+      }
+      if (this.elGoogleSigninLabel) {
+        this.elGoogleSigninLabel.textContent = "Continue with Google";
+      }
+    } catch (err) {
+      console.warn("Google Identity init notice:", err);
+    }
+  }
+
+  handleGoogleSignInClick() {
+    const canUseLiveOAuth =
+      Boolean(this.googleClientId) &&
+      window.location.protocol !== "file:";
+
+    if (canUseLiveOAuth && this.googleTokenClient) {
+      this.googleTokenClient.requestAccessToken({ prompt: "select_account" });
+      return;
+    }
+
+    if (canUseLiveOAuth && window.google && window.google.accounts && window.google.accounts.id) {
+      window.google.accounts.id.prompt();
+      return;
+    }
+
+    if (this.elGoogleAuthSetupPanel) {
+      const opening = this.elGoogleAuthSetupPanel.classList.contains("hidden");
+      this.elGoogleAuthSetupPanel.classList.toggle("hidden");
+      if (opening) {
+        this.elGoogleAuthSetupPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+  }
+
+  async handleGoogleCredentialResponse(response) {
+    if (!response || !response.credential) {
+      this.showToast("Google Sign-In did not return a credential.", "info");
+      return;
+    }
+
+    const role = this.getSelectedAuthRole();
+    if (this.isBackendOnline && this.googleConfigured) {
+      try {
+        const res = await this.apiFetch("/auth/google", {
+          method: "POST",
+          body: JSON.stringify({ credential: response.credential, role })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          this.showToast(data.error || data.detail || "Google authentication failed", "info");
+          return;
+        }
+        if (data.token) {
+          this.authToken = data.token;
+          this.saveData("coachpulse_auth_token", data.token);
+        }
+        this.loginUser(data.user, true);
+        return;
+      } catch (err) {
+        console.warn("Backend Google login error:", err);
+      }
+    }
+
+    // Client-side ID token decode when backend is offline or Client ID was added only in UI
+    try {
+      const payloadSegment = response.credential.split(".")[1] || "";
+      const padded = payloadSegment.replace(/-/g, "+").replace(/_/g, "/");
+      const bytes = Uint8Array.from(atob(padded), c => c.charCodeAt(0));
+      const profile = JSON.parse(new TextDecoder().decode(bytes));
+      this.loginUser({
+        id: "google-" + (profile.sub || Date.now()),
+        name: profile.name || profile.email.split("@")[0],
+        email: profile.email,
+        role,
+        avatar: profile.picture || "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80",
+        authProvider: "google"
+      }, true);
+    } catch (err) {
+      this.showToast("Could not parse Google credential token.", "info");
+    }
+  }
+
+  async handleGoogleAccessTokenResponse(tokenResponse) {
+    if (!tokenResponse || tokenResponse.error || !tokenResponse.access_token) {
+      if (tokenResponse && tokenResponse.error !== "popup_closed_by_user") {
+        this.showToast("Google sign-in was cancelled or failed.", "info");
+      }
+      return;
+    }
+
+    const role = this.getSelectedAuthRole();
+    if (this.isBackendOnline && this.googleConfigured) {
+      try {
+        const res = await this.apiFetch("/auth/google", {
+          method: "POST",
+          body: JSON.stringify({ accessToken: tokenResponse.access_token, role })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          this.showToast(data.error || data.detail || "Google verification failed", "info");
+          return;
+        }
+        if (data.token) {
+          this.authToken = data.token;
+          this.saveData("coachpulse_auth_token", data.token);
+        }
+        this.loginUser(data.user, true);
+        return;
+      } catch (err) {
+        console.warn("Backend Google token verification notice:", err);
+      }
+    }
+
+    try {
+      const userRes = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
+        headers: { Authorization: `Bearer ${tokenResponse.access_token}` }
+      });
+      if (!userRes.ok) throw new Error("Failed to fetch Google userinfo");
+      const profile = await userRes.json();
+      this.loginUser({
+        id: "google-" + (profile.sub || Date.now()),
+        name: profile.name || profile.email.split("@")[0],
+        email: profile.email,
+        role,
+        avatar: profile.picture || "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80",
+        authProvider: "google"
+      }, true);
+    } catch (err) {
+      this.showToast("Unable to retrieve Google profile details.", "info");
+    }
+  }
+
+  completeGoogleSandboxLogin() {
+    const nameInput = document.getElementById("google-sandbox-name");
+    const emailInput = document.getElementById("google-sandbox-email");
+    const name = (nameInput ? nameInput.value.trim() : "") || "Alex Google";
+    const email = (emailInput ? emailInput.value.trim() : "") || "alex.fit@gmail.com";
+    const role = this.getSelectedAuthRole();
+
+    if (this.elGoogleAuthSetupPanel) {
+      this.elGoogleAuthSetupPanel.classList.add("hidden");
+    }
+
+    this.loginUser({
+      id: "google-preview-" + Date.now(),
+      name,
+      email,
+      role,
+      avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80",
+      authProvider: "google",
+      isDemo: true
+    }, true);
+  }
+
   // ===================================================================
   async loginUser(user, alreadySynced = false) {
     const { isDemo, ...cleanUser } = user;
@@ -4055,6 +4860,9 @@ class CoachPulseApp {
     if (modal === this.elModalVirtualRoom) {
       this.stopVirtualRoomMedia();
     }
+    if (modal === this.elModalClientHub) {
+      this.stopWorkoutPlayerTimers();
+    }
     modal.classList.add("hidden");
     const anyOpen = document.querySelectorAll(".modal-backdrop:not(.hidden)").length > 0;
     if (!anyOpen) document.body.classList.remove("overflow-hidden");
@@ -4062,6 +4870,7 @@ class CoachPulseApp {
 
   closeAllModalsAndDrawers() {
     this.stopVirtualRoomMedia();
+    this.stopWorkoutPlayerTimers();
     document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.add("hidden"));
     if (this.elDrawerChat) this.elDrawerChat.classList.add("translate-x-full");
     if (this.elDrawerBookings) this.elDrawerBookings.classList.add("translate-x-full");

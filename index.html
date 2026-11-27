@@ -11,6 +11,8 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <!-- Stripe.js (Optional for live publishable key checkout) -->
   <script src="https://js.stripe.com/v3/" async></script>
+  <!-- Google Identity Services (Optional for live Google OAuth 2.0 Sign-In) -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="styles.css">
   <script>
@@ -47,62 +49,62 @@
 
   <!-- Navigation Bar -->
   <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
       <!-- Logo -->
-      <a href="#" class="flex items-center gap-3 group">
+      <a href="#" class="flex items-center gap-3 group flex-shrink-0">
         <div class="w-11 h-11 rounded-2xl bg-[#5B5FEF] flex items-center justify-center text-white shadow-md shadow-[#5B5FEF]/25 group-hover:scale-105 transition-transform">
           <i data-lucide="dumbbell" class="w-5 h-5 stroke-[2.25]"></i>
         </div>
         <div>
-          <span class="text-xl font-bold tracking-tight text-[#11131C] flex items-center gap-0.5">
+          <span class="text-xl font-bold tracking-tight text-[#11131C] flex items-center gap-0.5 whitespace-nowrap">
             Coach<span class="text-[#5B5FEF]">Pulse</span>
           </span>
-          <span class="text-[10px] tracking-[0.08em] uppercase font-bold text-[#5B5FEF] block -mt-0.5">Trainer Marketplace</span>
+          <span class="text-[10px] tracking-[0.08em] uppercase font-bold text-[#5B5FEF] block -mt-0.5 whitespace-nowrap">Trainer Marketplace</span>
         </div>
       </a>
 
       <!-- Desktop Segmented Pill Nav -->
-      <nav class="hidden md:flex items-center gap-1 bg-[#F1F3F8] p-1 rounded-full border border-slate-200/60">
-        <button id="nav-home" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#5B5FEF] text-white shadow-sm transition-all">Today</button>
-        <button id="nav-find-trainers" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-[#11131C] transition-all">Find Coaches</button>
-        <button id="nav-workout-hub" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-[#11131C] transition-all flex items-center gap-1.5">
-          <i data-lucide="dumbbell" class="w-3.5 h-3.5 text-[#5B5FEF]"></i> Workout Hub
+      <nav class="hidden md:flex items-center gap-0.5 xl:gap-1 bg-[#F1F3F8] p-1 rounded-full border border-slate-200/60 min-w-0 overflow-x-auto no-scrollbar">
+        <button id="nav-home" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#5B5FEF] text-white shadow-sm transition-all inline-flex items-center gap-1.5 whitespace-nowrap flex-shrink-0">Today</button>
+        <button id="nav-find-trainers" class="px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-[#11131C] transition-all inline-flex items-center gap-1.5 whitespace-nowrap flex-shrink-0">Find Coaches</button>
+        <button id="nav-workout-hub" class="px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-[#11131C] transition-all inline-flex items-center gap-1.5 whitespace-nowrap flex-shrink-0">
+          <i data-lucide="dumbbell" class="w-3.5 h-3.5 text-[#5B5FEF] flex-shrink-0"></i><span>Workout Hub</span>
         </button>
-        <button id="nav-community" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-[#11131C] transition-all flex items-center gap-1.5">
-          <i data-lucide="users" class="w-3.5 h-3.5 text-[#5B5FEF]"></i> Community
+        <button id="nav-community" class="px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-[#11131C] transition-all inline-flex items-center gap-1.5 whitespace-nowrap flex-shrink-0">
+          <i data-lucide="users" class="w-3.5 h-3.5 text-[#5B5FEF] flex-shrink-0"></i><span>Community</span>
         </button>
-        <button id="nav-progress-tracker" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-[#11131C] transition-all flex items-center gap-1.5">
-          <i data-lucide="trending-up" class="w-3.5 h-3.5 text-[#5B5FEF]"></i> Progress
+        <button id="nav-progress-tracker" class="px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-[#11131C] transition-all inline-flex items-center gap-1.5 whitespace-nowrap flex-shrink-0">
+          <i data-lucide="trending-up" class="w-3.5 h-3.5 text-[#5B5FEF] flex-shrink-0"></i><span>Progress</span>
         </button>
-        <button id="nav-saved" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-[#11131C] transition-all flex items-center gap-1.5">
-          <i data-lucide="bookmark" class="w-3.5 h-3.5"></i> Saved (<span id="saved-count" class="tabular-nums">0</span>)
+        <button id="nav-saved" class="px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-[#11131C] transition-all inline-flex items-center gap-1.5 whitespace-nowrap flex-shrink-0">
+          <i data-lucide="bookmark" class="w-3.5 h-3.5 flex-shrink-0"></i><span>Saved (<span id="saved-count" class="tabular-nums">0</span>)</span>
         </button>
-        <button id="nav-my-bookings" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-[#11131C] transition-all flex items-center gap-1.5">
-          <i data-lucide="calendar" class="w-3.5 h-3.5"></i> Bookings (<span id="booking-badge-count" class="tabular-nums">0</span>)
+        <button id="nav-my-bookings" class="px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-[#11131C] transition-all inline-flex items-center gap-1.5 whitespace-nowrap flex-shrink-0">
+          <i data-lucide="calendar" class="w-3.5 h-3.5 flex-shrink-0"></i><span>Bookings (<span id="booking-badge-count" class="tabular-nums">0</span>)</span>
         </button>
       </nav>
 
       <!-- Action Buttons -->
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2.5 flex-shrink-0">
         <!-- Backend Status Indicator -->
-        <div id="backend-status-pill" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-medium bg-[#F1F3F8] border border-slate-200/80 rounded-full text-slate-600" title="API Status">
+        <div id="backend-status-pill" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-medium bg-[#F1F3F8] border border-slate-200/80 rounded-full text-slate-600 whitespace-nowrap flex-shrink-0" title="API Status">
           <span id="backend-status-dot" class="w-2 h-2 rounded-full bg-[#5B5FEF]"></span>
           <span id="backend-status-text">Client Mode</span>
         </div>
 
         <!-- Notification Bell -->
-        <button id="btn-notifications" type="button" class="relative p-2.5 rounded-full bg-white border border-slate-200 hover:border-[#5B5FEF]/40 text-slate-700 hover:text-[#11131C] shadow-sm transition-all" title="Notifications">
+        <button id="btn-notifications" type="button" class="relative p-2.5 rounded-full bg-white border border-slate-200 hover:border-[#5B5FEF]/40 text-slate-700 hover:text-[#11131C] shadow-sm transition-all flex-shrink-0" title="Notifications">
           <i data-lucide="bell" class="w-4 h-4"></i>
           <span id="notification-badge-dot" class="absolute top-1.5 right-1.5 w-2 h-2 bg-[#5B5FEF] rounded-full ring-2 ring-white"></span>
         </button>
 
-        <button id="btn-become-trainer" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#5B5FEF] bg-white border border-[#5B5FEF]/35 rounded-full hover:bg-[#EEF0FF] transition-all">
-          <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Join as Coach
+        <button id="btn-become-trainer" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#5B5FEF] bg-white border border-[#5B5FEF]/35 rounded-full hover:bg-[#EEF0FF] transition-all whitespace-nowrap flex-shrink-0">
+          <i data-lucide="plus-circle" class="w-3.5 h-3.5 flex-shrink-0"></i><span>Join as Coach</span>
         </button>
 
         <!-- Auth Button (When logged out) -->
-        <button id="btn-open-auth" class="px-4 py-2 text-xs font-semibold bg-[#5B5FEF] hover:bg-[#4A4EE0] text-white rounded-full shadow-md shadow-[#5B5FEF]/20 transition-all flex items-center gap-1.5">
-          <i data-lucide="user" class="w-3.5 h-3.5 stroke-[2.25]"></i> Sign In
+        <button id="btn-open-auth" class="px-4 py-2 text-xs font-semibold bg-[#5B5FEF] hover:bg-[#4A4EE0] text-white rounded-full shadow-md shadow-[#5B5FEF]/20 transition-all inline-flex items-center gap-1.5 whitespace-nowrap flex-shrink-0">
+          <i data-lucide="user" class="w-3.5 h-3.5 stroke-[2.25] flex-shrink-0"></i><span>Sign In</span>
         </button>
 
         <!-- User Profile Dropdown (When logged in) -->
@@ -800,7 +802,7 @@
       </div>
 
       <!-- Quick Demo Login Presets -->
-      <div class="mb-6 p-3.5 bg-[#F6F7FB] border border-slate-200/80 rounded-2xl">
+      <div class="mb-5 p-3.5 bg-[#F6F7FB] border border-slate-200/80 rounded-2xl">
         <span class="block text-[11px] font-bold uppercase tracking-[0.06em] text-[#5B5FEF] mb-2">⚡ Instant 1-Click Demo Accounts</span>
         <div class="grid grid-cols-2 gap-2">
           <button id="demo-login-client" class="px-3 py-2 bg-white hover:bg-[#EEF0FF] border border-slate-200 text-[#11131C] text-xs font-semibold rounded-full flex items-center justify-center gap-1.5 transition-colors shadow-sm">
@@ -810,6 +812,94 @@
             <i data-lucide="dumbbell" class="w-3.5 h-3.5 text-[#5B5FEF]"></i> Coach Demo
           </button>
         </div>
+      </div>
+
+      <!-- Sign in with Google -->
+      <div class="space-y-2.5 mb-5">
+        <button type="button" id="btn-google-signin" class="w-full py-2.5 px-4 bg-white hover:bg-[#F7F8FC] border border-slate-200 hover:border-slate-300 text-[#11131C] text-sm font-semibold rounded-full shadow-sm flex items-center justify-center gap-2.5 transition-all cursor-pointer">
+          <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+          </svg>
+          <span id="google-signin-label">Continue with Google</span>
+        </button>
+        <div id="google-gsi-button-container" class="hidden justify-center"></div>
+
+        <!-- Google Account Chooser / Live OAuth Config -->
+        <div id="google-auth-setup-panel" class="hidden p-4 bg-white border border-slate-200 rounded-2xl shadow-lg space-y-3 text-xs animate-pop">
+          <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+              </svg>
+              <div>
+                <p class="font-bold text-[#11131C] leading-tight">Choose a Google Account</p>
+                <p class="text-[10px] text-slate-500">to continue to CoachPulse</p>
+              </div>
+            </div>
+            <button type="button" id="btn-close-google-setup" class="text-slate-400 hover:text-[#11131C] text-xs font-bold px-1.5 py-0.5 rounded-full hover:bg-slate-100 cursor-pointer" title="Close">✕</button>
+          </div>
+
+          <!-- 1-Click Google Accounts -->
+          <div class="space-y-1.5">
+            <button type="button" class="google-quick-account-btn w-full p-2.5 rounded-xl border border-slate-200 hover:border-[#5B5FEF] hover:bg-[#EEF0FF]/50 flex items-center justify-between gap-2.5 text-left transition-all cursor-pointer" data-name="Alex Rivera" data-email="alex.rivera@gmail.com" data-role="client" data-avatar="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&q=80" alt="Alex Rivera" class="w-8 h-8 rounded-full object-cover border border-slate-200 flex-shrink-0">
+                <div class="min-w-0">
+                  <p class="font-bold text-[#11131C] text-xs truncate">Alex Rivera</p>
+                  <p class="text-[11px] text-slate-500 truncate">alex.rivera@gmail.com</p>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-[#EEF0FF] text-[#5B5FEF] text-[10px] font-bold flex-shrink-0">Client</span>
+            </button>
+
+            <button type="button" class="google-quick-account-btn w-full p-2.5 rounded-xl border border-slate-200 hover:border-[#5B5FEF] hover:bg-[#EEF0FF]/50 flex items-center justify-between gap-2.5 text-left transition-all cursor-pointer" data-name="Elena Rostova" data-email="elena.rostova@gmail.com" data-role="trainer" data-avatar="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=150&q=80">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=100&q=80" alt="Elena Rostova" class="w-8 h-8 rounded-full object-cover border border-slate-200 flex-shrink-0">
+                <div class="min-w-0">
+                  <p class="font-bold text-[#11131C] text-xs truncate">Elena Rostova</p>
+                  <p class="text-[11px] text-slate-500 truncate">elena.rostova@gmail.com</p>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-[#11131C] text-white text-[10px] font-bold flex-shrink-0">Coach</span>
+            </button>
+          </div>
+
+          <!-- Use Another Google Account -->
+          <form id="form-google-sandbox" class="pt-2 border-t border-slate-100 space-y-2">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Use another Google account</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" id="google-sandbox-name" required placeholder="Your Name" class="bg-[#F6F7FB] border border-slate-200 rounded-xl px-2.5 py-1.5 text-[11px] text-[#11131C] focus:outline-none focus:ring-1 focus:ring-[#5B5FEF]">
+              <input type="email" id="google-sandbox-email" required placeholder="you@gmail.com" class="bg-[#F6F7FB] border border-slate-200 rounded-xl px-2.5 py-1.5 text-[11px] text-[#11131C] focus:outline-none focus:ring-1 focus:ring-[#5B5FEF]">
+            </div>
+            <button type="submit" class="w-full py-2 bg-[#5B5FEF] hover:bg-[#4A4EE0] text-white font-semibold text-xs rounded-full transition-colors cursor-pointer">
+              Sign In with This Google Account
+            </button>
+          </form>
+
+          <!-- Optional Live OAuth Client ID Setup -->
+          <details class="pt-2 border-t border-slate-100 text-[11px] text-slate-500">
+            <summary class="cursor-pointer font-semibold text-slate-600 hover:text-[#5B5FEF]">Connect Live Google Cloud OAuth Client ID</summary>
+            <div class="mt-2 space-y-2">
+              <p>Run on <code class="px-1 py-0.5 bg-[#F6F7FB] rounded border border-slate-200">http://localhost:5000</code> and set <code class="px-1 py-0.5 bg-[#F6F7FB] rounded border border-slate-200 text-[#5B5FEF]">GOOGLE_CLIENT_ID</code> in <code class="px-1 py-0.5 bg-[#F6F7FB] rounded border border-slate-200">.env</code>, or paste it below:</p>
+              <div class="flex gap-2">
+                <input type="text" id="input-google-client-id" placeholder="xxxx.apps.googleusercontent.com" class="flex-1 bg-[#F6F7FB] border border-slate-200 rounded-xl px-2.5 py-1.5 text-[11px] text-[#11131C] focus:outline-none focus:ring-1 focus:ring-[#5B5FEF]">
+                <button type="button" id="btn-save-google-client-id" class="px-3 py-1.5 bg-[#11131C] hover:bg-slate-800 text-white rounded-xl text-[11px] font-semibold flex-shrink-0 cursor-pointer">Save &amp; Connect</button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="relative flex items-center justify-center mb-5">
+        <div class="border-t border-slate-200 w-full"></div>
+        <span class="bg-white px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400 whitespace-nowrap">or continue with email</span>
+        <div class="border-t border-slate-200 w-full"></div>
       </div>
 
       <!-- Sign In Form -->
@@ -1225,35 +1315,103 @@
       <!-- Tab 1: Workout Routine & Logger -->
       <div id="hub-view-routine" class="space-y-5">
         
-        <div class="bg-[#F6F7FB] p-5 rounded-3xl border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <span class="text-[11px] uppercase font-bold text-[#5B5FEF] tracking-[0.08em]">Active Training Block</span>
-            <h4 class="text-lg font-bold text-[#11131C] mt-0.5">Phase 1: Athletic Strength &amp; Core Rebuild</h4>
-            <p class="text-xs text-slate-500 mt-0.5">Focus: Progressive overload on compound movements with 90s rest</p>
+        <!-- Photo-backed Training Block Banner (Matching Reference Banner) -->
+        <div class="relative rounded-3xl overflow-hidden bg-[#11131C] text-white p-5 sm:p-6 shadow-md">
+          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80" alt="Active Training Block" class="absolute inset-0 w-full h-full object-cover opacity-55">
+          <div class="absolute inset-0 bg-gradient-to-r from-[#11131C]/95 via-[#11131C]/75 to-[#11131C]/40"></div>
+          <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] uppercase font-bold text-[#C7CCFE] tracking-[0.08em]">Active Training Block • Full Body</span>
+              <h4 class="text-lg sm:text-xl font-bold text-white mt-0.5 tracking-tight">Phase 1: Athletic Strength &amp; Core Rebuild</h4>
+              <p class="text-xs text-white/80 mt-0.5" id="hub-routine-summary-meta">4 exercises • ~35 min • Progressive overload with guided rest</p>
+            </div>
+            <button id="btn-start-interactive-workout" class="px-5 py-2.5 bg-[#5B5FEF] hover:bg-[#4A4EE0] text-white font-semibold text-xs rounded-full shadow-lg shadow-[#5B5FEF]/30 transition-all flex items-center justify-center gap-1.5 whitespace-nowrap">
+              <i data-lucide="play" class="w-3.5 h-3.5 fill-white"></i> Start Interactive Workout
+            </button>
           </div>
-          <button id="btn-start-interactive-workout" class="px-5 py-2.5 bg-[#5B5FEF] hover:bg-[#4A4EE0] text-white font-semibold text-xs rounded-full shadow-md shadow-[#5B5FEF]/25 transition-all flex items-center justify-center gap-1.5 whitespace-nowrap">
-            <i data-lucide="play" class="w-3.5 h-3.5 fill-white"></i> Start Interactive Workout
-          </button>
         </div>
 
-        <!-- Interactive Workout Logger Overlay (Initially hidden until "Start Interactive Workout" is clicked) -->
-        <div id="interactive-logger-panel" class="hidden bg-[#EEF0FF] p-5 rounded-3xl border border-[#C7CCFE] space-y-3">
-          <div class="flex items-center justify-between flex-wrap gap-2">
-            <div class="flex items-center gap-2">
+        <!-- Guided Interactive Workout Simulation Player (Hidden until started or previewed) -->
+        <div id="interactive-logger-panel" class="hidden bg-white rounded-3xl border-2 border-[#5B5FEF]/40 shadow-[0_12px_36px_rgba(91,95,239,0.12)] overflow-hidden">
+          <!-- Player Header -->
+          <div class="px-5 py-3.5 bg-[#EEF0FF] border-b border-[#D8DCFE] flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2.5">
               <span class="w-2.5 h-2.5 rounded-full bg-[#5B5FEF] animate-pulse"></span>
-              <span class="text-xs font-bold text-[#11131C] uppercase tracking-wider">Live Workout Session Active</span>
+              <span id="player-phase-badge" class="text-[11px] font-bold text-[#5B5FEF] uppercase tracking-[0.08em]">READY TO GO!</span>
+              <span id="player-step-counter" class="text-xs font-semibold text-[#11131C] tabular-nums">Exercise 1 of 4 • Set 1 of 4</span>
             </div>
-            <!-- Rest Timer Display -->
-            <div class="flex items-center gap-2 bg-white border border-slate-200 px-3.5 py-1.5 rounded-full shadow-sm">
-              <i data-lucide="timer" class="w-4 h-4 text-[#5B5FEF]"></i>
-              <span class="text-xs text-slate-500 font-semibold">Rest:</span>
-              <span id="logger-rest-timer-display" class="font-mono text-sm font-bold text-[#5B5FEF] tabular-nums">00:00</span>
-              <button id="btn-trigger-rest-timer" class="text-[11px] bg-[#EEF0FF] hover:bg-[#5B5FEF] hover:text-white text-[#5B5FEF] font-semibold px-2.5 py-0.5 rounded-full ml-1 transition-colors">
-                +60s Rest
+
+            <div class="flex items-center gap-2">
+              <!-- Simulation | Photo Guide Toggle -->
+              <div class="flex bg-white p-0.5 rounded-full border border-[#D8DCFE] text-[11px]">
+                <button type="button" id="btn-player-mode-sim" class="px-3 py-1 rounded-full font-semibold bg-[#5B5FEF] text-white transition-all">Simulation</button>
+                <button type="button" id="btn-player-mode-photo" class="px-3 py-1 rounded-full font-semibold text-slate-600 hover:text-[#11131C] transition-all">Photo Guide</button>
+              </div>
+
+              <!-- Quick Rest Clock -->
+              <div class="hidden sm:flex items-center gap-1.5 bg-white border border-slate-200 px-3 py-1 rounded-full">
+                <i data-lucide="timer" class="w-3.5 h-3.5 text-[#5B5FEF]"></i>
+                <span id="logger-rest-timer-display" class="font-mono text-xs font-bold text-[#5B5FEF] tabular-nums">00:00</span>
+                <button type="button" id="btn-trigger-rest-timer" class="text-[10px] bg-[#EEF0FF] hover:bg-[#5B5FEF] hover:text-white text-[#5B5FEF] font-semibold px-2 py-0.5 rounded-full transition-colors">
+                  +60s Rest
+                </button>
+              </div>
+
+              <button type="button" id="btn-close-interactive-player" class="p-1.5 rounded-full bg-white hover:bg-slate-100 text-slate-500 hover:text-[#11131C] transition-colors" title="Close player">
+                <i data-lucide="x" class="w-4 h-4 pointer-events-none"></i>
               </button>
             </div>
           </div>
-          <p class="text-xs text-slate-600">Log your weights and check off completed sets below:</p>
+
+          <!-- Player Body: Visual Simulation Stage + Circular Progress Ring Controls -->
+          <div class="p-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-[#F7F8FC]">
+            <!-- Left: Animated Simulation / Photo Stage -->
+            <div class="md:col-span-7 bg-white border border-slate-200/80 rounded-3xl p-4 sm:p-5 flex flex-col items-center text-center shadow-sm">
+              <div id="player-visual-stage" class="w-full h-48 sm:h-52 rounded-2xl bg-[#F7F8FC] border border-slate-100 flex items-center justify-center overflow-hidden relative">
+                <!-- Dynamically injected SVG simulation or Exercise Photo -->
+              </div>
+              <h4 id="player-exercise-name" class="text-lg font-bold text-[#11131C] mt-3 tracking-tight">Barbell Back Squat</h4>
+              <div id="player-exercise-specs" class="text-xs font-semibold text-[#5B5FEF] mt-0.5 tabular-nums">Target: 8 reps • 185 lbs</div>
+              <p id="player-exercise-cue" class="text-xs text-slate-500 italic mt-1.5 line-clamp-2">"Chest proud, knees track over 2nd toe, drive out of the hole."</p>
+            </div>
+
+            <!-- Right: Circular Countdown Ring & Guided Controls -->
+            <div class="md:col-span-5 flex flex-col items-center justify-center space-y-4">
+              <!-- Circular SVG Progress Ring -->
+              <div class="relative w-36 h-36 flex items-center justify-center">
+                <svg class="w-36 h-36" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="45" fill="none" stroke="#E5E7EB" stroke-width="7" />
+                  <circle id="player-ring-circle" class="progress-ring-circle" cx="50" cy="50" r="45" fill="none" stroke="#5B5FEF" stroke-width="7" stroke-linecap="round" stroke-dasharray="282.74" stroke-dashoffset="0" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="player-ring-digits" class="text-3xl font-bold text-[#11131C] tabular-nums">10</span>
+                  <span id="player-ring-sublabel" class="text-[10px] font-bold uppercase tracking-[0.08em] text-[#5B5FEF] mt-0.5">GET READY</span>
+                </div>
+              </div>
+
+              <!-- Primary Phase Action Button -->
+              <button type="button" id="btn-player-primary-action" class="w-full py-3 px-5 bg-[#5B5FEF] hover:bg-[#4A4EE0] text-white font-semibold text-sm rounded-full shadow-md shadow-[#5B5FEF]/25 transition-all flex items-center justify-center gap-2">
+                <i data-lucide="play" class="w-4 h-4 fill-white"></i>
+                <span id="player-primary-action-label">Start Set Now</span>
+              </button>
+
+              <!-- Secondary Player Controls (Prev / +20s / Pause / Skip) -->
+              <div class="flex items-center justify-center gap-2 w-full">
+                <button type="button" id="btn-player-prev" class="px-3 py-2 bg-white border border-slate-200 hover:border-[#5B5FEF]/40 text-slate-700 text-xs font-semibold rounded-full transition-colors">
+                  ← Prev
+                </button>
+                <button type="button" id="btn-player-add-time" class="px-3 py-2 bg-white border border-slate-200 hover:border-[#5B5FEF]/40 text-[#5B5FEF] text-xs font-semibold rounded-full transition-colors tabular-nums">
+                  +20s
+                </button>
+                <button type="button" id="btn-player-pause" class="p-2 bg-white border border-slate-200 hover:border-[#5B5FEF]/40 text-[#11131C] rounded-full transition-colors" title="Pause/Resume">
+                  <i data-lucide="pause" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" id="btn-player-next" class="px-3 py-2 bg-white border border-slate-200 hover:border-[#5B5FEF]/40 text-slate-700 text-xs font-semibold rounded-full transition-colors">
+                  Skip →
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- Exercises List Container -->

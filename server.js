@@ -9,6 +9,7 @@
 const express = require('express');
 const cors = require('cors');
 const crypto = require('crypto');
+const https = require('https');
 const fs = require('fs');
 const path = require('path');
 require('dotenv').config();
@@ -16,7 +17,16 @@ require('dotenv').config();
 const STRIPE_SECRET = process.env.STRIPE_SECRET_KEY || 'sk_test_51MockKeyForDevelopmentOnly000000000000';
 const STRIPE_PUBLISHABLE = process.env.STRIPE_PUBLISHABLE_KEY || 'pk_test_sample';
 const JWT_SECRET = process.env.JWT_SECRET || 'coachpulse_dev_secret_change_in_prod';
+const GOOGLE_CLIENT_ID = (process.env.GOOGLE_CLIENT_ID || '').trim();
 const stripe = require('stripe')(STRIPE_SECRET);
+
+function isGoogleConfigured() {
+  return Boolean(
+    GOOGLE_CLIENT_ID &&
+    !GOOGLE_CLIENT_ID.includes('your_google_client_id') &&
+    GOOGLE_CLIENT_ID.includes('.apps.googleusercontent.com')
+  );
+}
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -152,14 +162,84 @@ app.get('/api/health', (req, res) => {
     !STRIPE_SECRET.includes('MockKey') &&
     !STRIPE_SECRET.includes('your_stripe')
   );
+  const googleLive = isGoogleConfigured();
   res.json({
     status: 'healthy',
     service: 'CoachPulse REST API',
     time: new Date().toISOString(),
     version: '2.0.0',
-    stripeConfigured: stripeLive
+    stripeConfigured: stripeLive,
+    googleConfigured: googleLive,
+    googleClientId: googleLive ? GOOGLE_CLIENT_ID : null
   });
 });
+
+function fetchJsonHttps(url, headers = {}) {
+  return new Promise((resolve, reject) => {
+    const req = https.get(url, { headers }, (res) => {
+      let body = '';
+      res.on('data', (chunk) => { body += chunk; });
+      res.on('end', () => {
+        try {
+          const parsed = JSON.parse(body || '{}');
+          resolve({ status: res.statusCode || 500, data: parsed });
+        } catch (err) {
+          reject(err);
+        }
+      });
+    });
+    req.on('error', reject);
+  });
+}
+
+async function verifyGoogleCredentials({ credential, accessToken }) {
+  if (credential) {
+    const { status, data } = await fetchJsonHttps(
+      `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`
+    );
+    if (status !== 200 || !data.email) {
+      throw new Error('Invalid Google ID token');
+    }
+    if (data.aud !== GOOGLE_CLIENT_ID) {
+      throw new Error('Google Client ID mismatch');
+    }
+    if (data.email_verified !== 'true' && data.email_verified !== true) {
+      throw new Error('Google email is not verified');
+    }
+    return {
+      sub: data.sub,
+      email: data.email,
+      name: data.name || data.email.split('@')[0],
+      picture: data.picture || ''
+    };
+  }
+
+  if (accessToken) {
+    const infoRes = await fetchJsonHttps(
+      `https://oauth2.googleapis.com/tokeninfo?access_token=${encodeURIComponent(accessToken)}`
+    );
+    const tokenAud = infoRes.data && (infoRes.data.aud || infoRes.data.azp);
+    if (infoRes.status !== 200 || tokenAud !== GOOGLE_CLIENT_ID) {
+      throw new Error('Invalid Google access token');
+    }
+
+    const userRes = await fetchJsonHttps(
+      'https://www.googleapis.com/oauth2/v3/userinfo',
+      { Authorization: `Bearer ${accessToken}` }
+    );
+    if (userRes.status !== 200 || !userRes.data.email || !userRes.data.email_verified) {
+      throw new Error('Unable to read verified Google user profile');
+    }
+    return {
+      sub: userRes.data.sub,
+      email: userRes.data.email,
+      name: userRes.data.name || userRes.data.email.split('@')[0],
+      picture: userRes.data.picture || ''
+    };
+  }
+
+  throw new Error('Missing Google credential or access token');
+}
 
 // -------------------------------------------------------------------
 // 2. AUTHENTICATION (Register, Login, Me)
@@ -215,6 +295,9 @@ app.post('/api/auth/login', (req, res) => {
   }
 
   if (!user.passwordHash) {
+    if (user.authProvider === 'google') {
+      return res.status(401).json({ error: 'This account uses Google Sign-In. Please click Continue with Google.' });
+    }
     if (!password || String(password).length < 4) {
       return res.status(401).json({ error: 'Invalid email or password' });
     }
@@ -226,6 +309,56 @@ app.post('/api/auth/login', (req, res) => {
 
   const token = signJwt({ id: user.id, email: user.email, role: user.role });
   res.json({ user: sanitizeUser(user), token });
+});
+
+app.post('/api/auth/google', async (req, res) => {
+  if (!isGoogleConfigured()) {
+    return res.status(503).json({
+      error: 'Google Sign-In is not configured on this server. Set GOOGLE_CLIENT_ID in .env.'
+    });
+  }
+
+  try {
+    const { credential, accessToken, role } = req.body || {};
+    const profile = await verifyGoogleCredentials({ credential, accessToken });
+
+    const db = readDb();
+    const normalizedEmail = profile.email.toLowerCase().trim();
+    let user = db.users.find(
+      u => (profile.sub && u.googleSub === profile.sub) || u.email.toLowerCase() === normalizedEmail
+    );
+
+    if (user) {
+      user.googleSub = profile.sub || user.googleSub;
+      user.authProvider = user.authProvider || 'google';
+      user.emailVerified = true;
+      if (profile.picture && (!user.avatar || user.avatar.includes('unsplash.com'))) {
+        user.avatar = profile.picture;
+      }
+      if (profile.name && !user.name) {
+        user.name = profile.name;
+      }
+    } else {
+      user = {
+        id: 'user-' + Date.now(),
+        name: profile.name,
+        email: normalizedEmail,
+        role: role === 'trainer' ? 'trainer' : 'client',
+        avatar: profile.picture || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80',
+        authProvider: 'google',
+        googleSub: profile.sub,
+        emailVerified: true,
+        createdAt: new Date().toISOString()
+      };
+      db.users.push(user);
+    }
+
+    writeDb(db);
+    const token = signJwt({ id: user.id, email: user.email, role: user.role });
+    res.json({ user: sanitizeUser(user), token });
+  } catch (err) {
+    res.status(401).json({ error: err.message || 'Google authentication failed' });
+  }
 });
 
 app.get('/api/auth/me', (req, res) => {

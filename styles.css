@@ -45,6 +45,14 @@ body {
   background: #94A3B8;
 }
 
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Elevation & Glow effects */
 .accent-glow {
   box-shadow: 0 10px 30px -5px rgba(91, 95, 239, 0.25);
@@ -178,7 +186,75 @@ body {
 
 /* Custom progress ring */
 .progress-ring-circle {
-  transition: stroke-dashoffset 0.35s;
+  transition: stroke-dashoffset 0.35s linear;
   transform: rotate(-90deg);
   transform-origin: 50% 50%;
 }
+
+/* ==================== EXERCISE BIOMECHANICS SIMULATIONS ==================== */
+@keyframes simSquatBody {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(15px); }
+}
+
+@keyframes simRdlTorso {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(42deg); }
+}
+
+@keyframes simRdlBar {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(11px, 18px); }
+}
+
+@keyframes simPressArms {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+@keyframes simLegRaise {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-68deg); }
+}
+
+@keyframes simPushupBody {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(9px); }
+}
+
+@keyframes simJackArmL {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(125deg); }
+}
+
+@keyframes simJackArmR {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-125deg); }
+}
+
+@keyframes simJackLegL {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(18deg); }
+}
+
+@keyframes simJackLegR {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-18deg); }
+}
+
+@keyframes simPulseRep {
+  0%, 100% { transform: scale(1) translateY(0); }
+  50% { transform: scale(1.04) translateY(-4px); }
+}
+
+.sim-squat-body { animation: simSquatBody 2s ease-in-out infinite; }
+.sim-rdl-torso { transform-origin: 50px 58px; animation: simRdlTorso 2.2s ease-in-out infinite; }
+.sim-rdl-bar { animation: simRdlBar 2.2s ease-in-out infinite; }
+.sim-press-arms { animation: simPressArms 1.8s ease-in-out infinite; }
+.sim-leg-raise { transform-origin: 52px 52px; animation: simLegRaise 2.1s ease-in-out infinite; }
+.sim-pushup-body { animation: simPushupBody 1.7s ease-in-out infinite; }
+.sim-jack-arm-l { transform-origin: 43px 34px; animation: simJackArmL 0.9s ease-in-out infinite; }
+.sim-jack-arm-r { transform-origin: 57px 34px; animation: simJackArmR 0.9s ease-in-out infinite; }
+.sim-jack-leg-l { transform-origin: 46px 58px; animation: simJackLegL 0.9s ease-in-out infinite; }
+.sim-jack-leg-r { transform-origin: 54px 58px; animation: simJackLegR 0.9s ease-in-out infinite; }
+.sim-pulse-rep { transform-origin: center; animation: simPulseRep 1.8s ease-in-out infinite; }
