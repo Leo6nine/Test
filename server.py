@@ -5,15 +5,29 @@ Run with: uvicorn server:app --reload --port 5000
 
 import os
 import json
-from typing import Optional, List
+import time
+import hmac
+import base64
+import hashlib
+import secrets
+from typing import Optional
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-app = FastAPI(title="CoachPulse REST API", version="1.0.0")
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
 
-# CORS middleware
+JWT_SECRET = os.getenv("JWT_SECRET", "coachpulse_dev_secret_change_in_prod")
+STRIPE_SECRET_KEY = os.getenv("STRIPE_SECRET_KEY", "")
+STRIPE_PUBLISHABLE_KEY = os.getenv("STRIPE_PUBLISHABLE_KEY", "pk_test_sample")
+
+app = FastAPI(title="CoachPulse REST API", version="2.0.0")
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -24,18 +38,78 @@ app.add_middleware(
 
 DB_FILE = os.path.join(os.path.dirname(__file__), "data.json")
 
+
 def read_db():
     if os.path.exists(DB_FILE):
         try:
             with open(DB_FILE, "r", encoding="utf-8") as f:
-                return json.load(f)
+                data = json.load(f)
+                data.setdefault("users", [])
+                data.setdefault("trainers", [])
+                data.setdefault("bookings", [])
+                data.setdefault("receipts", [])
+                data.setdefault("community", [])
+                data.setdefault("chats", {})
+                return data
         except Exception:
             pass
-    return {"users": [], "bookings": [], "receipts": []}
+    return {"users": [], "trainers": [], "bookings": [], "receipts": [], "community": [], "chats": {}}
+
 
 def write_db(data):
     with open(DB_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
+
+
+# -------------------------------------------------------------------
+# CRYPTO & JWT HELPERS
+# -------------------------------------------------------------------
+def hash_password(password: str) -> str:
+    salt = secrets.token_hex(16)
+    derived = hashlib.scrypt(password.encode("utf-8"), salt=salt.encode("utf-8"), n=16384, r=8, p=1, dklen=64)
+    return f"{salt}:{derived.hex()}"
+
+
+def verify_password(password: str, stored_hash: str) -> bool:
+    if not stored_hash or ":" not in stored_hash:
+        return False
+    salt, key_hex = stored_hash.split(":", 1)
+    derived = hashlib.scrypt(password.encode("utf-8"), salt=salt.encode("utf-8"), n=16384, r=8, p=1, dklen=64)
+    return hmac.compare_digest(derived.hex(), key_hex)
+
+
+def _b64url(data: bytes) -> str:
+    return base64.urlsafe_b64encode(data).rstrip(b"=").decode("ascii")
+
+
+def sign_jwt(payload: dict, expires_in_sec: int = 60 * 60 * 24 * 7) -> str:
+    header = _b64url(json.dumps({"alg": "HS256", "typ": "JWT"}).encode("utf-8"))
+    body_obj = {**payload, "exp": int(time.time()) + expires_in_sec}
+    body = _b64url(json.dumps(body_obj).encode("utf-8"))
+    sig = hmac.new(JWT_SECRET.encode("utf-8"), f"{header}.{body}".encode("utf-8"), hashlib.sha256).digest()
+    return f"{header}.{body}.{_b64url(sig)}"
+
+
+def verify_jwt(token: str) -> Optional[dict]:
+    if not token or token.count(".") != 2:
+        return None
+    header, body, sig = token.split(".")
+    expected = _b64url(hmac.new(JWT_SECRET.encode("utf-8"), f"{header}.{body}".encode("utf-8"), hashlib.sha256).digest())
+    if not hmac.compare_digest(sig, expected):
+        return None
+    try:
+        padded = body + "=" * (-len(body) % 4)
+        decoded = json.loads(base64.urlsafe_b64decode(padded.encode("ascii")).decode("utf-8"))
+        if decoded.get("exp", 0) < int(time.time()):
+            return None
+        return decoded
+    except Exception:
+        return None
+
+
+def sanitize_user(user: dict) -> dict:
+    return {k: v for k, v in user.items() if k != "passwordHash"}
+
 
 # Models
 class UserAuthRequest(BaseModel):
@@ -43,10 +117,15 @@ class UserAuthRequest(BaseModel):
     email: str
     password: Optional[str] = None
     role: Optional[str] = "client"
+    isDemo: Optional[bool] = False
+
 
 class BookingRequest(BaseModel):
+    id: Optional[str] = None
     trainerId: str
     trainerName: str
+    trainerTitle: Optional[str] = None
+    trainerImage: Optional[str] = None
     sessionType: str
     price: float
     date: str
@@ -55,6 +134,11 @@ class BookingRequest(BaseModel):
     clientEmail: str
     clientGoal: Optional[str] = "Fitness"
     paymentStatus: Optional[str] = "Confirmed"
+    transactionId: Optional[str] = None
+    amountPaid: Optional[float] = None
+    receiptId: Optional[str] = None
+    createdAt: Optional[str] = None
+
 
 class PaymentIntentRequest(BaseModel):
     amount: int  # in cents
@@ -63,54 +147,89 @@ class PaymentIntentRequest(BaseModel):
     sessionType: Optional[str] = None
     clientEmail: Optional[str] = None
 
+
 @app.get("/api/health")
 def health_check():
+    stripe_live = bool(
+        STRIPE_SECRET_KEY and STRIPE_SECRET_KEY.startswith("sk_") and "your_stripe" not in STRIPE_SECRET_KEY
+    )
     return {
         "status": "healthy",
         "service": "CoachPulse FastAPI Backend",
-        "version": "1.0.0"
+        "version": "2.0.0",
+        "stripeConfigured": stripe_live
     }
 
-@app.post("/api/auth/register")
+
+@app.post("/api/auth/register", status_code=201)
 def register_user(req: UserAuthRequest):
+    if not req.name or not req.password or len(req.password) < 6:
+        raise HTTPException(status_code=400, detail="Name, email, and password (min 6 characters) are required")
     db = read_db()
-    for u in db.get("users", []):
-        if u.get("email", "").lower() == req.email.lower():
-            raise HTTPException(status_code=400, detail="User already registered")
+    email_norm = req.email.lower().strip()
+    for u in db["users"]:
+        if u.get("email", "").lower() == email_norm:
+            raise HTTPException(status_code=409, detail="User already exists with this email")
 
     new_user = {
-        "id": f"user-{len(db.get('users', [])) + 1}",
-        "name": req.name,
-        "email": req.email.lower(),
-        "role": req.role or "client",
-        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80"
+        "id": f"user-{int(time.time() * 1000)}",
+        "name": req.name.strip(),
+        "email": email_norm,
+        "role": "trainer" if req.role == "trainer" else "client",
+        "passwordHash": hash_password(req.password),
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80"
     }
-    db.setdefault("users", []).append(new_user)
+    db["users"].append(new_user)
     write_db(db)
-    return {"user": new_user, "token": f"token_{new_user['id']}"}
+    token = sign_jwt({"id": new_user["id"], "email": new_user["email"], "role": new_user["role"]})
+    return {"user": sanitize_user(new_user), "token": token}
+
 
 @app.post("/api/auth/login")
 def login_user(req: UserAuthRequest):
     db = read_db()
-    user = next((u for u in db.get("users", []) if u.get("email", "").lower() == req.email.lower()), None)
+    email_norm = req.email.lower().strip()
+    user = next((u for u in db["users"] if u.get("email", "").lower() == email_norm), None)
     if not user:
-        role = "trainer" if "coach" in req.email.lower() else "client"
-        name = req.name if req.name else req.email.split("@")[0].title()
-        user = {
-            "id": f"user-{len(db.get('users', [])) + 1}",
-            "name": name,
-            "email": req.email.lower(),
-            "role": role,
-            "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80"
-        }
-        db.setdefault("users", []).append(user)
+        raise HTTPException(status_code=401, detail="No account found with this email. Please create an account.")
+
+    is_seeded_demo = email_norm in ("alex@example.com", "elena@coachpulse.com")
+    if req.isDemo and is_seeded_demo:
+        token = sign_jwt({"id": user["id"], "email": user["email"], "role": user["role"]})
+        return {"user": sanitize_user(user), "token": token}
+
+    if not user.get("passwordHash"):
+        if not req.password or len(req.password) < 4:
+            raise HTTPException(status_code=401, detail="Invalid email or password")
+        user["passwordHash"] = hash_password(req.password)
         write_db(db)
-    return {"user": user, "token": f"token_{user['id']}"}
+    elif not req.password or not verify_password(req.password, user["passwordHash"]):
+        raise HTTPException(status_code=401, detail="Invalid email or password")
+
+    token = sign_jwt({"id": user["id"], "email": user["email"], "role": user["role"]})
+    return {"user": sanitize_user(user), "token": token}
+
+
+@app.get("/api/auth/me")
+def get_me(request: Request):
+    auth = request.headers.get("authorization", "")
+    if not auth.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Unauthorized")
+    claims = verify_jwt(auth[7:].strip())
+    if not claims:
+        raise HTTPException(status_code=401, detail="Invalid token")
+    db = read_db()
+    user = next((u for u in db["users"] if u.get("id") == claims.get("id")), None)
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    return {"user": sanitize_user(user)}
+
 
 @app.get("/api/trainers")
 def get_trainers():
     db = read_db()
-    return {"trainers": db.get("trainers", [])}
+    return {"trainers": db["trainers"]}
+
 
 @app.post("/api/trainers", status_code=201)
 async def create_trainer(request: Request):
@@ -118,35 +237,119 @@ async def create_trainer(request: Request):
     if not trainer_data.get("name") or not trainer_data.get("rate"):
         raise HTTPException(status_code=400, detail="Name and hourly rate are required")
     db = read_db()
-    db.setdefault("trainers", []).insert(0, trainer_data)
+    db["trainers"].insert(0, trainer_data)
     write_db(db)
     return {"message": "Trainer added successfully", "trainer": trainer_data}
+
 
 @app.get("/api/bookings")
 def get_bookings():
     db = read_db()
-    return {"bookings": db.get("bookings", [])}
+    return {"bookings": db["bookings"]}
 
-@app.post("/api/bookings")
+
+@app.post("/api/bookings", status_code=201)
 def create_booking(booking: BookingRequest):
     db = read_db()
     item = booking.model_dump() if hasattr(booking, "model_dump") else booking.dict()
-    item["id"] = f"book-{len(db.get('bookings', [])) + 1}"
-    db.setdefault("bookings", []).insert(0, item)
-    write_db(db)
+    item["id"] = item.get("id") or f"book-{int(time.time() * 1000)}"
+    if not any(b.get("id") == item["id"] for b in db["bookings"]):
+        db["bookings"].insert(0, item)
+        write_db(db)
     return {"booking": item}
+
+
+@app.delete("/api/bookings/{booking_id}")
+def delete_booking(booking_id: str):
+    db = read_db()
+    before = len(db["bookings"])
+    db["bookings"] = [b for b in db["bookings"] if b.get("id") != booking_id]
+    if len(db["bookings"]) != before:
+        write_db(db)
+    return {"deleted": len(db["bookings"]) != before, "id": booking_id}
+
+
+@app.get("/api/receipts")
+def get_receipts():
+    db = read_db()
+    return {"receipts": db["receipts"]}
+
+
+@app.post("/api/receipts", status_code=201)
+async def create_receipt(request: Request):
+    receipt = await request.json()
+    if not receipt.get("transactionId"):
+        raise HTTPException(status_code=400, detail="Valid receipt with transactionId is required")
+    db = read_db()
+    if not any(r.get("id") == receipt.get("id") for r in db["receipts"]):
+        db["receipts"].insert(0, receipt)
+        write_db(db)
+    return {"receipt": receipt}
+
+
+@app.get("/api/community")
+def get_community():
+    db = read_db()
+    return {"posts": db["community"]}
+
+
+@app.post("/api/community", status_code=201)
+async def create_community_post(request: Request):
+    post = await request.json()
+    if not post.get("text"):
+        raise HTTPException(status_code=400, detail="Post text is required")
+    db = read_db()
+    if not any(p.get("id") == post.get("id") for p in db["community"]):
+        db["community"].insert(0, post)
+        write_db(db)
+    return {"post": post}
+
+
+@app.post("/api/community/{post_id}/cheer")
+async def cheer_community_post(post_id: str, request: Request):
+    body = await request.json()
+    db = read_db()
+    post = next((p for p in db["community"] if p.get("id") == post_id), None)
+    if post:
+        if isinstance(body.get("likes"), int):
+            post["likes"] = body["likes"]
+        if isinstance(body.get("likedByMe"), bool):
+            post["likedByMe"] = body["likedByMe"]
+        write_db(db)
+    return {"post": post}
+
+
+@app.get("/api/chats/{trainer_id}")
+def get_chats(trainer_id: str):
+    db = read_db()
+    return {"messages": db["chats"].get(trainer_id, [])}
+
+
+@app.post("/api/chats/{trainer_id}", status_code=201)
+async def post_chat(trainer_id: str, request: Request):
+    body = await request.json()
+    if not body.get("text"):
+        raise HTTPException(status_code=400, detail="Message text is required")
+    db = read_db()
+    msgs = db["chats"].setdefault(trainer_id, [])
+    msgs.append({"from": body.get("from", "client"), "text": body["text"]})
+    write_db(db)
+    return {"messages": msgs}
+
 
 @app.post("/api/checkout/create-payment-intent")
 def create_payment_intent(req: PaymentIntentRequest):
     if req.amount <= 0:
         raise HTTPException(status_code=400, detail="Valid amount in cents is required")
-    # Simulated Stripe clientSecret / PaymentIntent response
     return {
-        "clientSecret": f"pi_secret_{req.amount}",
+        "clientSecret": f"simulated_pi_secret_{req.amount}",
         "paymentIntentId": f"pi_{req.amount}",
+        "mode": "test_simulation",
+        "publishableKey": STRIPE_PUBLISHABLE_KEY,
         "amount": req.amount,
         "currency": req.currency
     }
+
 
 # Serve static frontend
 app.mount("/", StaticFiles(directory=os.path.dirname(__file__), html=True), name="static")

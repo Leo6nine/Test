@@ -318,10 +318,166 @@ const DEFAULT_COACH_AVAILABILITY = {
   blockedDates: ["2026-12-25", "2026-12-31"]
 };
 
+// Default Guided Multi-Week Programs (Home Dashboard)
+const DEFAULT_PROGRAMS = [
+  {
+    id: "prog-strong-curves",
+    eyebrow: "BACK TO YOU 2026 • WEEK 1 OF 6",
+    name: "Strong Curves Gym 3.0",
+    coachName: "Coach Elena",
+    coachId: "trainer-1",
+    totalWorkouts: 24,
+    completedWorkouts: 1,
+    daysLeft: 39,
+    durationLabel: "6 Weeks • 4x/wk",
+    level: "Intermediate",
+    image: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1200&q=80",
+    schedule: [
+      { type: "workout", title: "Lower Body Power", time: "08:30", duration: "50 min", image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80", completed: true },
+      { type: "workout", title: "Back Precision", time: "09:00", duration: "45 min", image: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1200&q=80", completed: false },
+      { type: "rest", title: "Active Recovery Stretch", time: "Anytime", duration: "15 min", image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80", completed: false },
+      { type: "workout", title: "Glute Max", time: "09:00", duration: "50 min", image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1200&q=80", completed: false },
+      { type: "workout", title: "Upper Sculpt & Core", time: "09:00", duration: "45 min", image: "https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=1200&q=80", completed: false },
+      { type: "rest", title: "Mobility & Walk", time: "Rest", duration: "20 min", image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1200&q=80", completed: false },
+      { type: "rest", title: "Full Rest Day", time: "Rest", duration: "0 min", image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80", completed: false }
+    ]
+  },
+  {
+    id: "prog-athletic-rebuild",
+    eyebrow: "STRENGTH BLOCK • WEEK 2 OF 8",
+    name: "Athletic Strength & Core Rebuild",
+    coachName: "Coach Elena",
+    coachId: "trainer-1",
+    totalWorkouts: 32,
+    completedWorkouts: 6,
+    daysLeft: 44,
+    durationLabel: "8 Weeks • 4x/wk",
+    level: "All Levels",
+    image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80",
+    schedule: [
+      { type: "workout", title: "Barbell Squat Foundation", time: "08:00", duration: "55 min", image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80", completed: true },
+      { type: "workout", title: "Posterior Chain & RDL", time: "08:00", duration: "50 min", image: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1200&q=80", completed: false },
+      { type: "rest", title: "Hip & Spine Flow", time: "Rest", duration: "20 min", image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80", completed: false },
+      { type: "workout", title: "Overhead Press & Pulls", time: "08:00", duration: "45 min", image: "https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=1200&q=80", completed: false },
+      { type: "workout", title: "Athletic Conditioning", time: "09:30", duration: "40 min", image: "https://images.unsplash.com/photo-1549476464-37392f717541?auto=format&fit=crop&w=1200&q=80", completed: false },
+      { type: "rest", title: "Zone 2 Recovery", time: "Rest", duration: "30 min", image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1200&q=80", completed: false },
+      { type: "rest", title: "Full Rest Day", time: "Rest", duration: "0 min", image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80", completed: false }
+    ]
+  },
+  {
+    id: "prog-hiit-burn",
+    eyebrow: "METABOLIC SPRINT • WEEK 1 OF 4",
+    name: "HIIT Fat Loss Accelerator",
+    coachName: "Coach Marcus",
+    coachId: "trainer-2",
+    totalWorkouts: 16,
+    completedWorkouts: 3,
+    daysLeft: 21,
+    durationLabel: "4 Weeks • 4x/wk",
+    level: "Intermediate",
+    image: "https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=1200&q=80",
+    schedule: [
+      { type: "workout", title: "Metabolic Torch 45", time: "07:30", duration: "45 min", image: "https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=1200&q=80", completed: true },
+      { type: "workout", title: "Boxing Conditioning", time: "18:00", duration: "45 min", image: "https://images.unsplash.com/photo-1549476464-37392f717541?auto=format&fit=crop&w=1200&q=80", completed: false },
+      { type: "rest", title: "10k Steps Recovery", time: "Rest", duration: "30 min", image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1200&q=80", completed: false },
+      { type: "workout", title: "Full Body Circuit", time: "18:00", duration: "40 min", image: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1200&q=80", completed: false },
+      { type: "workout", title: "Core & Sprint Intervals", time: "09:00", duration: "35 min", image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80", completed: false },
+      { type: "rest", title: "Active Mobility", time: "Rest", duration: "15 min", image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80", completed: false },
+      { type: "rest", title: "Full Rest Day", time: "Rest", duration: "0 min", image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80", completed: false }
+    ]
+  },
+  {
+    id: "prog-mobility-reset",
+    eyebrow: "POSTURE & FLOW • WEEK 1 OF 4",
+    name: "Desk Mobility & Posture Reset",
+    coachName: "Coach Maya",
+    coachId: "trainer-3",
+    totalWorkouts: 20,
+    completedWorkouts: 4,
+    daysLeft: 23,
+    durationLabel: "4 Weeks • 5x/wk",
+    level: "Beginner Friendly",
+    image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80",
+    schedule: [
+      { type: "workout", title: "Thoracic Spine Unwind", time: "08:00", duration: "25 min", image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80", completed: true },
+      { type: "workout", title: "Back & Core Release", time: "12:30", duration: "20 min", image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1200&q=80", completed: false },
+      { type: "workout", title: "Deep Hip Articular Flow", time: "18:00", duration: "30 min", image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80", completed: false },
+      { type: "rest", title: "Breathwork Reset", time: "Rest", duration: "10 min", image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1200&q=80", completed: false },
+      { type: "workout", title: "Full Body Vinyasa Strength", time: "08:30", duration: "35 min", image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80", completed: false },
+      { type: "workout", title: "Weekend Posture Refresh", time: "10:00", duration: "25 min", image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1200&q=80", completed: false },
+      { type: "rest", title: "Full Rest Day", time: "Rest", duration: "0 min", image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80", completed: false }
+    ]
+  }
+];
+
+const DEFAULT_COMMUNITY_POSTS = [
+  {
+    id: "post-1",
+    author: "Shelley M.",
+    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80",
+    tag: "Workout Completed",
+    timeAgo: "25m ago",
+    text: "Just wrapped Back Precision from Strong Curves Gym 3.0! Feeling way stronger on row control this week.",
+    likes: 18,
+    likedByMe: false
+  },
+  {
+    id: "post-2",
+    author: "Elena Rostova",
+    avatar: "https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=150&q=80",
+    tag: "Coach Tip",
+    timeAgo: "2h ago",
+    text: "Form reminder for everyone doing RDLs today: push your hips straight back toward the wall behind you and keep lats packed tight!",
+    likes: 34,
+    likedByMe: true
+  },
+  {
+    id: "post-3",
+    author: "Daniel T.",
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80",
+    tag: "New PR",
+    timeAgo: "5h ago",
+    text: "Hit 265 lbs on Barbell Squat after 6 weeks of progressive overload with Coach Marcus. Consistency pays off!",
+    likes: 27,
+    likedByMe: false
+  }
+];
+
+const DEFAULT_NOTIFICATIONS = [
+  {
+    id: "notif-1",
+    title: "Today's Workout Ready",
+    body: "Back Precision (45 min) is queued in Strong Curves Gym 3.0.",
+    time: "10m ago",
+    unread: true,
+    icon: "dumbbell"
+  },
+  {
+    id: "notif-2",
+    title: "Coach Elena shared a cue",
+    body: "\"Keep chest proud and drive out of the bottom of your squat!\"",
+    time: "1h ago",
+    unread: true,
+    icon: "message-square"
+  },
+  {
+    id: "notif-3",
+    title: "4-Week Streak Milestone 🔥",
+    body: "You've stayed 94% compliant with your training block this month.",
+    time: "Yesterday",
+    unread: false,
+    icon: "award"
+  }
+];
+
 class CoachPulseApp {
   constructor() {
-    this.apiBaseUrl = "http://localhost:5000/api";
+    this.apiBaseUrl = window.location.protocol.startsWith("http") && window.location.port === "5000"
+      ? `${window.location.origin}/api`
+      : "http://localhost:5000/api";
     this.isBackendOnline = false;
+    this.stripeConfigured = false;
+    this.authToken = this.loadData("coachpulse_auth_token", null);
 
     // Load persisted state
     this.trainers = this.loadData("coachpulse_trainers", DEFAULT_TRAINERS);
@@ -337,6 +493,14 @@ class CoachPulseApp {
     this.progressHistory = this.loadData("coachpulse_progress_history", DEFAULT_PROGRESS_HISTORY);
     this.personalRecords = this.loadData("coachpulse_prs", DEFAULT_PRS);
     this.coachAvailability = this.loadData("coachpulse_coach_availability", DEFAULT_COACH_AVAILABILITY);
+
+    // Home Today/Programs, Community & Notifications state
+    this.programs = this.loadData("coachpulse_programs", DEFAULT_PROGRAMS);
+    this.activeProgramId = this.loadData("coachpulse_active_program_id", DEFAULT_PROGRAMS[0].id);
+    this.communityPosts = this.loadData("coachpulse_community_posts", DEFAULT_COMMUNITY_POSTS);
+    this.notifications = this.loadData("coachpulse_notifications", DEFAULT_NOTIFICATIONS);
+    this.todayWeekIdx = ((new Date().getDay() + 6) % 7); // Mon=0 .. Sun=6
+    this.selectedCalendarDayIdx = this.todayWeekIdx;
 
     this.activeFilters = {
       search: "",
@@ -373,6 +537,9 @@ class CoachPulseApp {
 
     this.initElements();
     this.attachEventListeners();
+    this.renderHomeDashboard();
+    this.renderCommunityFeed();
+    this.renderNotifications();
     this.render();
     this.updateUserUI();
     this.updateCounters();
@@ -441,7 +608,21 @@ class CoachPulseApp {
     }
   }
 
-  // Check backend health
+  async apiFetch(endpoint, options = {}) {
+    const headers = {
+      "Content-Type": "application/json",
+      ...(options.headers || {})
+    };
+    if (this.authToken) {
+      headers.Authorization = `Bearer ${this.authToken}`;
+    }
+    return fetch(`${this.apiBaseUrl}${endpoint}`, {
+      ...options,
+      headers
+    });
+  }
+
+  // Check backend health & pull persisted server state
   async checkBackendHealth() {
     const pill = document.getElementById("backend-status-pill");
     const dot = document.getElementById("backend-status-dot");
@@ -455,20 +636,99 @@ class CoachPulseApp {
       clearTimeout(timeout);
 
       if (res.ok) {
+        const health = await res.json().catch(() => ({}));
         this.isBackendOnline = true;
-        dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+        this.stripeConfigured = Boolean(health.stripeConfigured);
+        dot.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse";
         text.textContent = "Server API: Online";
-        text.className = "text-emerald-400 font-semibold";
-        pill.title = "Connected to Node.js/Express Backend on :5000";
+        text.className = "text-emerald-600 font-semibold";
+        pill.title = "Connected to Backend API on :5000";
+        await this.syncFromBackend();
         return;
       }
     } catch (e) {}
 
     this.isBackendOnline = false;
-    dot.className = "w-2 h-2 rounded-full bg-amber-400";
+    dot.className = "w-2 h-2 rounded-full bg-[#5B5FEF]";
     text.textContent = "Client Mode";
-    text.className = "text-slate-400";
+    text.className = "text-slate-600 font-medium";
     pill.title = "Operating in offline local-first mode (localStorage enabled).";
+  }
+
+  async syncFromBackend() {
+    if (!this.isBackendOnline) return;
+    try {
+      const requests = [
+        this.apiFetch("/trainers"),
+        this.apiFetch("/bookings"),
+        this.apiFetch("/receipts"),
+        this.apiFetch("/community")
+      ];
+      if (this.authToken) requests.push(this.apiFetch("/auth/me"));
+
+      const responses = await Promise.all(requests.map(p => p.catch(() => null)));
+      const [trRes, bkRes, rcRes, cmRes, meRes] = responses;
+
+      if (trRes && trRes.ok) {
+        const { trainers } = await trRes.json();
+        if (Array.isArray(trainers) && trainers.length > 0) {
+          const existingIds = new Set(this.trainers.map(t => t.id));
+          const merged = [...trainers.filter(t => !existingIds.has(t.id)), ...this.trainers];
+          this.trainers = merged;
+          this.saveData("coachpulse_trainers", this.trainers);
+        }
+      }
+
+      if (bkRes && bkRes.ok) {
+        const { bookings } = await bkRes.json();
+        if (Array.isArray(bookings) && bookings.length > 0) {
+          const map = new Map();
+          [...bookings, ...this.bookings].forEach(b => { if (b && b.id) map.set(b.id, b); });
+          this.bookings = Array.from(map.values());
+          this.saveData("coachpulse_bookings", this.bookings);
+        }
+      }
+
+      if (rcRes && rcRes.ok) {
+        const { receipts } = await rcRes.json();
+        if (Array.isArray(receipts) && receipts.length > 0) {
+          const map = new Map();
+          [...receipts, ...this.receipts].forEach(r => { if (r && r.id) map.set(r.id, r); });
+          this.receipts = Array.from(map.values());
+          this.saveData("coachpulse_receipts", this.receipts);
+        }
+      }
+
+      if (cmRes && cmRes.ok) {
+        const { posts } = await cmRes.json();
+        if (Array.isArray(posts) && posts.length > 0) {
+          const map = new Map();
+          [...posts, ...this.communityPosts].forEach(p => { if (p && p.id) map.set(p.id, p); });
+          this.communityPosts = Array.from(map.values());
+          this.saveData("coachpulse_community_posts", this.communityPosts);
+        }
+      }
+
+      if (meRes) {
+        if (meRes.ok) {
+          const { user } = await meRes.json();
+          if (user) {
+            this.currentUser = user;
+            this.saveData("coachpulse_current_user", user);
+          }
+        } else if (meRes.status === 401) {
+          this.authToken = null;
+          this.saveData("coachpulse_auth_token", null);
+        }
+      }
+
+      this.render();
+      this.updateUserUI();
+      this.updateCounters();
+      this.renderCommunityFeed();
+    } catch (err) {
+      console.warn("Backend sync notice:", err);
+    }
   }
 
   // Element Cache
@@ -533,9 +793,12 @@ class CoachPulseApp {
     this.elCoachSessionsTbody = document.getElementById("coach-client-sessions-tbody");
     this.elCoachTabRoster = document.getElementById("coach-tab-roster");
     this.elCoachTabAvailability = document.getElementById("coach-tab-availability");
+    this.elCoachTabAssign = document.getElementById("coach-tab-assign");
     this.elCoachViewRoster = document.getElementById("coach-view-roster");
     this.elCoachViewAvailability = document.getElementById("coach-view-availability");
+    this.elCoachViewAssign = document.getElementById("coach-view-assign");
     this.elCoachDaysContainer = document.getElementById("coach-days-container");
+    this.elModalInfoSheet = document.getElementById("modal-info-sheet");
 
     // 10. Client Hub Modal
     this.elModalClientHub = document.getElementById("modal-client-hub");
@@ -594,6 +857,20 @@ class CoachPulseApp {
     this.elDrawerReceipts = document.getElementById("drawer-receipts");
     this.elReceiptsList = document.getElementById("receipts-list");
 
+    // 14. Home Today/Programs, Community & Notifications
+    this.elHomeGreetingText = document.getElementById("home-greeting-text");
+    this.elTabHomeToday = document.getElementById("tab-home-today");
+    this.elTabHomePrograms = document.getElementById("tab-home-programs");
+    this.elHomeViewToday = document.getElementById("home-view-today");
+    this.elHomeViewPrograms = document.getElementById("home-view-programs");
+    this.elWeeklyCalendarStrip = document.getElementById("weekly-calendar-strip");
+    this.elProgramsGrid = document.getElementById("programs-grid");
+    this.elCommunityFeedList = document.getElementById("community-feed-list");
+    this.elFormCommunityPost = document.getElementById("form-community-post");
+    this.elDrawerNotifications = document.getElementById("drawer-notifications");
+    this.elNotificationsList = document.getElementById("notifications-list");
+    this.elNotificationBadgeDot = document.getElementById("notification-badge-dot");
+
     this.elToastContainer = document.getElementById("toast-container");
   }
 
@@ -627,11 +904,11 @@ class CoachPulseApp {
     this.elSpecialtyPills.forEach((pill) => {
       pill.addEventListener("click", () => {
         this.elSpecialtyPills.forEach((p) => {
-          p.classList.remove("bg-emerald-500", "text-slate-950");
-          p.classList.add("bg-slate-800", "text-slate-300");
+          p.classList.remove("bg-[#5B5FEF]", "text-white", "shadow-sm", "hover:bg-[#4A4EE0]");
+          p.classList.add("bg-[#F1F3F8]", "text-slate-600", "hover:text-[#11131C]", "hover:bg-[#E6E8F2]");
         });
-        pill.classList.remove("bg-slate-800", "text-slate-300");
-        pill.classList.add("bg-emerald-500", "text-slate-950");
+        pill.classList.remove("bg-[#F1F3F8]", "text-slate-600", "hover:text-[#11131C]", "hover:bg-[#E6E8F2]");
+        pill.classList.add("bg-[#5B5FEF]", "text-white", "shadow-sm", "hover:bg-[#4A4EE0]");
 
         this.activeFilters.specialty = pill.dataset.specialty;
         this.render();
@@ -649,7 +926,36 @@ class CoachPulseApp {
       this.resetFilters();
     });
 
-    // Nav links
+    // Nav links & Home Dashboard
+    const setDesktopNavActive = (activeId) => {
+      ["nav-home", "nav-find-trainers", "nav-community"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (id === activeId) {
+          el.className = "px-4 py-1.5 rounded-full text-xs font-semibold bg-[#5B5FEF] text-white shadow-sm transition-all";
+        } else {
+          el.className = "px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-[#11131C] transition-all flex items-center gap-1.5";
+        }
+      });
+    };
+
+    const setBottomNavActive = (activeId) => {
+      document.querySelectorAll(".bottom-nav-item").forEach((btn) => {
+        if (btn.id === activeId) {
+          btn.className = "bottom-nav-item flex-1 flex flex-col items-center justify-center py-1.5 px-2 rounded-full bg-[#EEF0FF] text-[#5B5FEF] transition-all font-semibold";
+        } else {
+          btn.className = "bottom-nav-item flex-1 flex flex-col items-center justify-center py-1.5 px-2 rounded-full text-slate-600 hover:text-[#11131C] transition-all";
+        }
+      });
+    };
+
+    this.bindEvent("nav-home", "click", () => {
+      setDesktopNavActive("nav-home");
+      setBottomNavActive("bottom-nav-home");
+      const homeEl = document.getElementById("section-home-dashboard");
+      if (homeEl) homeEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
     this.bindEvent("nav-saved", "click", () => {
       this.activeFilters.favoritesOnly = true;
       if (this.elToggleFavoritesOnly) this.elToggleFavoritesOnly.checked = true;
@@ -658,8 +964,97 @@ class CoachPulseApp {
     });
 
     this.bindEvent("nav-find-trainers", "click", () => {
+      setDesktopNavActive("nav-find-trainers");
       this.resetFilters();
-      this.scrollToGrid();
+      const coachesSec = document.getElementById("section-find-coaches");
+      if (coachesSec) coachesSec.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    this.bindEvent("nav-community", "click", () => {
+      setDesktopNavActive("nav-community");
+      setBottomNavActive("bottom-nav-community");
+      const commSec = document.getElementById("section-community");
+      if (commSec) commSec.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    // Today | Programs Switcher
+    this.bindEvent(this.elTabHomeToday, "click", () => {
+      this.elTabHomeToday.className = "flex-1 py-2 px-4 rounded-full text-xs font-semibold bg-[#5B5FEF] text-white shadow-sm transition-all";
+      this.elTabHomePrograms.className = "flex-1 py-2 px-4 rounded-full text-xs font-semibold text-slate-600 hover:text-[#11131C] transition-all";
+      if (this.elHomeViewToday) this.elHomeViewToday.classList.remove("hidden");
+      if (this.elHomeViewPrograms) this.elHomeViewPrograms.classList.add("hidden");
+    });
+
+    this.bindEvent(this.elTabHomePrograms, "click", () => {
+      this.elTabHomePrograms.className = "flex-1 py-2 px-4 rounded-full text-xs font-semibold bg-[#5B5FEF] text-white shadow-sm transition-all";
+      this.elTabHomeToday.className = "flex-1 py-2 px-4 rounded-full text-xs font-semibold text-slate-600 hover:text-[#11131C] transition-all";
+      if (this.elHomeViewPrograms) this.elHomeViewPrograms.classList.remove("hidden");
+      if (this.elHomeViewToday) this.elHomeViewToday.classList.add("hidden");
+      this.renderProgramsGrid();
+    });
+
+    this.bindEvent("btn-home-view-progress", "click", () => {
+      this.openProgressTracker();
+    });
+
+    this.bindEvent("btn-home-start-workout", "click", () => {
+      this.openClientHub("routine");
+    });
+
+    this.bindEvent("btn-home-recovery-card", "click", () => {
+      this.launchVirtualRoom({
+        trainerName: "Maya Chen",
+        trainerTitle: "Mobility & Recovery Specialist",
+        trainerImage: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80"
+      });
+    });
+
+    this.bindEvent("btn-home-up-next", "click", () => {
+      const prog = this.getActiveProgram();
+      const nextIdx = prog.schedule.findIndex((item, idx) => idx > this.selectedCalendarDayIdx && item.type === "workout");
+      if (nextIdx !== -1) {
+        this.selectedCalendarDayIdx = nextIdx;
+        this.renderHomeDashboard();
+      } else {
+        this.openClientHub("routine");
+      }
+    });
+
+    // Floating Bottom Navigation (Mobile)
+    this.bindEvent("bottom-nav-home", "click", () => {
+      setBottomNavActive("bottom-nav-home");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    this.bindEvent("bottom-nav-nutrition", "click", () => {
+      setBottomNavActive("bottom-nav-nutrition");
+      this.openClientHub("nutrition");
+    });
+    this.bindEvent("bottom-nav-community", "click", () => {
+      setBottomNavActive("bottom-nav-community");
+      const commSec = document.getElementById("section-community");
+      if (commSec) commSec.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    this.bindEvent("bottom-nav-progress", "click", () => {
+      setBottomNavActive("bottom-nav-progress");
+      this.openProgressTracker();
+    });
+
+    // Notifications Drawer
+    this.bindEvent("btn-notifications", "click", () => {
+      this.renderNotifications();
+      if (this.elDrawerNotifications) this.elDrawerNotifications.classList.remove("translate-x-full");
+    });
+    this.bindEvent("btn-close-notifications-drawer", "click", () => {
+      if (this.elDrawerNotifications) this.elDrawerNotifications.classList.add("translate-x-full");
+    });
+    this.bindEvent("btn-mark-notifications-read", "click", () => {
+      this.markAllNotificationsRead();
+    });
+
+    // Community Check-In Form
+    this.bindEvent(this.elFormCommunityPost, "submit", (e) => {
+      e.preventDefault();
+      this.handleCreateCommunityPost();
     });
 
     // New Nav links: Workout Hub & Progress
@@ -730,19 +1125,139 @@ class CoachPulseApp {
       );
     });
 
-    this.bindEvent(this.elCoachTabRoster, "click", () => {
-      this.elCoachTabRoster.className = "pb-3 px-4 text-xs font-bold uppercase tracking-wider text-emerald-400 border-b-2 border-emerald-400 transition-colors";
-      this.elCoachTabAvailability.className = "pb-3 px-4 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white border-b-2 border-transparent transition-colors";
-      this.elCoachViewRoster.classList.remove("hidden");
-      this.elCoachViewAvailability.classList.add("hidden");
+    const switchCoachTab = (activeTabId) => {
+      const tabs = [
+        { tab: this.elCoachTabRoster, view: this.elCoachViewRoster, id: "coach-tab-roster" },
+        { tab: this.elCoachTabAvailability, view: this.elCoachViewAvailability, id: "coach-tab-availability" },
+        { tab: this.elCoachTabAssign, view: this.elCoachViewAssign, id: "coach-tab-assign" }
+      ];
+      tabs.forEach(item => {
+        if (!item.tab || !item.view) return;
+        if (item.id === activeTabId) {
+          item.tab.className = "flex-1 py-2 px-3 rounded-full text-xs font-semibold bg-[#5B5FEF] text-white shadow-sm transition-all";
+          item.view.classList.remove("hidden");
+        } else {
+          item.tab.className = "flex-1 py-2 px-3 rounded-full text-xs font-semibold text-slate-600 hover:text-[#11131C] transition-all";
+          item.view.classList.add("hidden");
+        }
+      });
+    };
+
+    this.bindEvent(this.elCoachTabRoster, "click", () => switchCoachTab("coach-tab-roster"));
+    this.bindEvent(this.elCoachTabAvailability, "click", () => {
+      switchCoachTab("coach-tab-availability");
+      this.renderAvailabilitySettings();
+    });
+    this.bindEvent(this.elCoachTabAssign, "click", () => switchCoachTab("coach-tab-assign"));
+
+    this.bindEvent("form-coach-assign-routine", "submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const name = String(fd.get("exerciseName") || "").trim();
+      const targetSets = Math.max(1, parseInt(fd.get("targetSets"), 10) || 3);
+      const targetReps = String(fd.get("targetReps") || "10 reps").trim();
+      const weightNum = Math.max(0, parseFloat(fd.get("targetWeight")) || 0);
+      const cues = String(fd.get("cues") || "Control tempo and brace core.").trim();
+      if (!name) return;
+
+      const numericReps = parseInt(targetReps, 10) || 10;
+      const newExercise = {
+        id: "ex-" + Date.now(),
+        name,
+        targetSets,
+        targetReps,
+        targetWeight: weightNum > 0 ? `${weightNum} lbs` : "Bodyweight",
+        restSeconds: 60,
+        cues,
+        sets: Array.from({ length: targetSets }, (_, i) => ({
+          setNumber: i + 1,
+          reps: numericReps,
+          weight: weightNum,
+          completed: false
+        }))
+      };
+
+      this.routines.push(newExercise);
+      this.saveData("coachpulse_routines", this.routines);
+      e.target.reset();
+      this.showToast(`Assigned "${name}" to client Workout Hub!`, "success");
     });
 
-    this.bindEvent(this.elCoachTabAvailability, "click", () => {
-      this.elCoachTabAvailability.className = "pb-3 px-4 text-xs font-bold uppercase tracking-wider text-emerald-400 border-b-2 border-emerald-400 transition-colors";
-      this.elCoachTabRoster.className = "pb-3 px-4 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white border-b-2 border-transparent transition-colors";
-      this.elCoachViewAvailability.classList.remove("hidden");
-      this.elCoachViewRoster.classList.add("hidden");
-      this.renderAvailabilitySettings();
+    this.bindEvent("form-coach-assign-macros", "submit", (e) => {
+      e.preventDefault();
+      this.nutrition.caloriesTarget = parseInt(document.getElementById("coach-macro-calories").value, 10) || 2300;
+      this.nutrition.proteinTarget = parseInt(document.getElementById("coach-macro-protein").value, 10) || 160;
+      this.nutrition.carbsTarget = parseInt(document.getElementById("coach-macro-carbs").value, 10) || 220;
+      this.nutrition.fatsTarget = parseInt(document.getElementById("coach-macro-fats").value, 10) || 65;
+      this.saveData("coachpulse_nutrition", this.nutrition);
+      this.renderNutrition();
+      this.showToast("Client daily macro targets updated!", "success");
+    });
+
+    // Client Hub Add Exercise
+    this.bindEvent("btn-toggle-add-exercise", "click", () => {
+      const form = document.getElementById("form-add-exercise");
+      if (form) form.classList.toggle("hidden");
+    });
+
+    this.bindEvent("form-add-exercise", "submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const name = String(fd.get("name") || "").trim();
+      const sets = Math.max(1, parseInt(fd.get("sets"), 10) || 3);
+      const reps = Math.max(1, parseInt(fd.get("reps"), 10) || 10);
+      const weight = Math.max(0, parseFloat(fd.get("weight")) || 0);
+      if (!name) return;
+
+      this.routines.push({
+        id: "ex-" + Date.now(),
+        name,
+        targetSets: sets,
+        targetReps: `${reps} reps`,
+        targetWeight: weight > 0 ? `${weight} lbs` : "Bodyweight",
+        restSeconds: 60,
+        cues: "Focus on smooth full range of motion.",
+        sets: Array.from({ length: sets }, (_, i) => ({
+          setNumber: i + 1,
+          reps,
+          weight,
+          completed: false
+        }))
+      });
+      this.saveData("coachpulse_routines", this.routines);
+      this.renderClientRoutines();
+      e.target.reset();
+      e.target.classList.add("hidden");
+      this.showToast(`Added "${name}" to today's workout!`, "success");
+    });
+
+    // Forgot Password handler
+    this.bindEvent("btn-forgot-password", "click", () => {
+      const emailInput = document.getElementById("signin-email");
+      const email = emailInput ? emailInput.value.trim() : "";
+      if (!email) {
+        this.showToast("Enter your email address above, then click Forgot password.", "info");
+        if (emailInput) emailInput.focus();
+        return;
+      }
+      this.notifications.unshift({
+        id: "notif-" + Date.now(),
+        title: "Password Reset Requested",
+        body: `A password reset link was prepared for ${email}.`,
+        time: "Just now",
+        unread: true,
+        icon: "key"
+      });
+      this.saveData("coachpulse_notifications", this.notifications);
+      this.renderNotifications();
+      this.showToast(`Password reset instructions sent to ${email}`, "success");
+    });
+
+    // Footer Trust & Policy Sheet Links
+    document.querySelectorAll(".footer-info-link").forEach(btn => {
+      btn.addEventListener("click", () => {
+        this.openInfoSheet(btn.dataset.topic);
+      });
     });
 
     this.bindEvent("btn-save-availability", "click", () => {
@@ -773,15 +1288,15 @@ class CoachPulseApp {
     });
 
     this.bindEvent(this.elAuthTabSignin, "click", () => {
-      this.elAuthTabSignin.className = "flex-1 pb-3 text-sm font-bold text-emerald-400 border-b-2 border-emerald-400 transition-colors";
-      this.elAuthTabSignup.className = "flex-1 pb-3 text-sm font-bold text-slate-400 hover:text-white border-b-2 border-transparent transition-colors";
+      this.elAuthTabSignin.className = "flex-1 py-2 rounded-full text-xs font-semibold bg-[#5B5FEF] text-white shadow-sm transition-all";
+      this.elAuthTabSignup.className = "flex-1 py-2 rounded-full text-xs font-semibold text-slate-600 hover:text-[#11131C] transition-all";
       this.elFormSignin.classList.remove("hidden");
       this.elFormSignup.classList.add("hidden");
     });
 
     this.bindEvent(this.elAuthTabSignup, "click", () => {
-      this.elAuthTabSignup.className = "flex-1 pb-3 text-sm font-bold text-emerald-400 border-b-2 border-emerald-400 transition-colors";
-      this.elAuthTabSignin.className = "flex-1 pb-3 text-sm font-bold text-slate-400 hover:text-white border-b-2 border-transparent transition-colors";
+      this.elAuthTabSignup.className = "flex-1 py-2 rounded-full text-xs font-semibold bg-[#5B5FEF] text-white shadow-sm transition-all";
+      this.elAuthTabSignin.className = "flex-1 py-2 rounded-full text-xs font-semibold text-slate-600 hover:text-[#11131C] transition-all";
       this.elFormSignup.classList.remove("hidden");
       this.elFormSignin.classList.add("hidden");
     });
@@ -789,9 +1304,9 @@ class CoachPulseApp {
     document.querySelectorAll(".role-radio-opt").forEach(card => {
       card.addEventListener("click", () => {
         document.querySelectorAll(".role-radio-opt").forEach(c => {
-          c.className = "border border-slate-700 bg-slate-950 text-center p-2.5 rounded-xl cursor-pointer role-radio-opt";
+          c.className = "border border-slate-200 bg-[#F6F7FB] text-center p-3 rounded-2xl cursor-pointer role-radio-opt transition-all";
         });
-        card.className = "border border-emerald-500 bg-emerald-950/20 text-center p-2.5 rounded-xl cursor-pointer role-radio-opt";
+        card.className = "border border-[#5B5FEF] bg-[#EEF0FF] text-center p-3 rounded-2xl cursor-pointer role-radio-opt transition-all";
         const radio = card.querySelector("input");
         if (radio) radio.checked = true;
       });
@@ -799,17 +1314,40 @@ class CoachPulseApp {
 
     // 1-Click Demo Logins
     this.bindEvent("demo-login-client", "click", () => {
-      this.loginUser(DEMO_USERS.client);
+      this.loginUser({ ...DEMO_USERS.client, isDemo: true });
     });
     this.bindEvent("demo-login-coach", "click", () => {
-      this.loginUser(DEMO_USERS.coach);
+      this.loginUser({ ...DEMO_USERS.coach, isDemo: true });
     });
 
-    this.bindEvent(this.elFormSignin, "submit", (e) => {
+    this.bindEvent(this.elFormSignin, "submit", async (e) => {
       e.preventDefault();
       const email = document.getElementById("signin-email").value.trim();
+      const password = document.getElementById("signin-password").value;
       const role = email.toLowerCase().includes("coach") ? "trainer" : "client";
       const name = email.split("@")[0].replace(/[._]/g, " ").replace(/\b\w/g, l => l.toUpperCase());
+
+      if (this.isBackendOnline) {
+        try {
+          const res = await this.apiFetch("/auth/login", {
+            method: "POST",
+            body: JSON.stringify({ email, password })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            this.showToast(data.error || data.detail || "Sign in failed", "info");
+            return;
+          }
+          if (data.token) {
+            this.authToken = data.token;
+            this.saveData("coachpulse_auth_token", data.token);
+          }
+          this.loginUser(data.user, true);
+          return;
+        } catch (err) {
+          console.log("Auth fallback to local mode:", err);
+        }
+      }
 
       this.loginUser({
         id: "user-" + Date.now(),
@@ -820,12 +1358,35 @@ class CoachPulseApp {
       });
     });
 
-    this.bindEvent(this.elFormSignup, "submit", (e) => {
+    this.bindEvent(this.elFormSignup, "submit", async (e) => {
       e.preventDefault();
       const name = document.getElementById("signup-name").value.trim();
       const email = document.getElementById("signup-email").value.trim();
+      const password = document.getElementById("signup-password").value;
       const roleRadio = document.querySelector("input[name='signup-role']:checked");
       const role = roleRadio ? roleRadio.value : "client";
+
+      if (this.isBackendOnline) {
+        try {
+          const res = await this.apiFetch("/auth/register", {
+            method: "POST",
+            body: JSON.stringify({ name, email, password, role })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            this.showToast(data.error || data.detail || "Registration failed", "info");
+            return;
+          }
+          if (data.token) {
+            this.authToken = data.token;
+            this.saveData("coachpulse_auth_token", data.token);
+          }
+          this.loginUser(data.user, true);
+          return;
+        } catch (err) {
+          console.log("Register fallback to local mode:", err);
+        }
+      }
 
       this.loginUser({
         id: "user-" + Date.now(),
@@ -850,7 +1411,9 @@ class CoachPulseApp {
 
     this.bindEvent(this.elBtnSignOut, "click", () => {
       this.currentUser = null;
+      this.authToken = null;
       this.saveData("coachpulse_current_user", null);
+      this.saveData("coachpulse_auth_token", null);
       this.updateUserUI();
       if (this.elUserDropdownMenu) this.elUserDropdownMenu.classList.add("hidden");
       this.showToast("Signed out successfully", "info");
@@ -880,15 +1443,15 @@ class CoachPulseApp {
 
     // 10. Client Hub Controls
     this.bindEvent(this.elHubTabRoutine, "click", () => {
-      this.elHubTabRoutine.className = "pb-3 px-4 text-xs font-bold uppercase tracking-wider text-emerald-400 border-b-2 border-emerald-400 transition-colors";
-      this.elHubTabNutrition.className = "pb-3 px-4 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white border-b-2 border-transparent transition-colors";
+      this.elHubTabRoutine.className = "flex-1 py-2 px-4 rounded-full text-xs font-semibold bg-[#5B5FEF] text-white shadow-sm transition-all";
+      this.elHubTabNutrition.className = "flex-1 py-2 px-4 rounded-full text-xs font-semibold text-slate-600 hover:text-[#11131C] transition-all";
       this.elHubViewRoutine.classList.remove("hidden");
       this.elHubViewNutrition.classList.add("hidden");
     });
 
     this.bindEvent(this.elHubTabNutrition, "click", () => {
-      this.elHubTabNutrition.className = "pb-3 px-4 text-xs font-bold uppercase tracking-wider text-emerald-400 border-b-2 border-emerald-400 transition-colors";
-      this.elHubTabRoutine.className = "pb-3 px-4 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white border-b-2 border-transparent transition-colors";
+      this.elHubTabNutrition.className = "flex-1 py-2 px-4 rounded-full text-xs font-semibold bg-[#5B5FEF] text-white shadow-sm transition-all";
+      this.elHubTabRoutine.className = "flex-1 py-2 px-4 rounded-full text-xs font-semibold text-slate-600 hover:text-[#11131C] transition-all";
       this.elHubViewNutrition.classList.remove("hidden");
       this.elHubViewRoutine.classList.add("hidden");
     });
@@ -946,15 +1509,15 @@ class CoachPulseApp {
     });
 
     this.bindEvent("room-tab-checklist", "click", () => {
-      document.getElementById("room-tab-checklist").className = "flex-1 py-1.5 text-xs font-bold rounded-lg bg-slate-800 text-emerald-400 transition-colors";
-      document.getElementById("room-tab-chat").className = "flex-1 py-1.5 text-xs font-bold rounded-lg text-slate-400 hover:text-white transition-colors";
+      document.getElementById("room-tab-checklist").className = "flex-1 py-1.5 text-xs font-semibold rounded-full bg-[#5B5FEF] text-white shadow-sm transition-all";
+      document.getElementById("room-tab-chat").className = "flex-1 py-1.5 text-xs font-semibold rounded-full text-slate-600 hover:text-[#11131C] transition-all";
       document.getElementById("room-panel-checklist").classList.remove("hidden");
       document.getElementById("room-panel-chat").classList.add("hidden");
     });
 
     this.bindEvent("room-tab-chat", "click", () => {
-      document.getElementById("room-tab-chat").className = "flex-1 py-1.5 text-xs font-bold rounded-lg bg-slate-800 text-emerald-400 transition-colors";
-      document.getElementById("room-tab-checklist").className = "flex-1 py-1.5 text-xs font-bold rounded-lg text-slate-400 hover:text-white transition-colors";
+      document.getElementById("room-tab-chat").className = "flex-1 py-1.5 text-xs font-semibold rounded-full bg-[#5B5FEF] text-white shadow-sm transition-all";
+      document.getElementById("room-tab-checklist").className = "flex-1 py-1.5 text-xs font-semibold rounded-full text-slate-600 hover:text-[#11131C] transition-all";
       document.getElementById("room-panel-chat").classList.remove("hidden");
       document.getElementById("room-panel-checklist").classList.add("hidden");
     });
@@ -978,12 +1541,12 @@ class CoachPulseApp {
 
     document.querySelectorAll(".review-tag-chip").forEach((chip) => {
       chip.addEventListener("click", () => {
-        chip.classList.toggle("border-emerald-500");
-        chip.classList.toggle("bg-emerald-950/40");
-        chip.classList.toggle("text-emerald-300");
-        chip.classList.toggle("border-slate-700");
-        chip.classList.toggle("bg-slate-950");
-        chip.classList.toggle("text-slate-300");
+        chip.classList.toggle("border-[#5B5FEF]");
+        chip.classList.toggle("bg-[#EEF0FF]");
+        chip.classList.toggle("text-[#4A4EE0]");
+        chip.classList.toggle("border-slate-200");
+        chip.classList.toggle("bg-[#F6F7FB]");
+        chip.classList.toggle("text-slate-600");
       });
     });
 
@@ -1026,7 +1589,8 @@ class CoachPulseApp {
     [
       this.elModalProfile, this.elModalBooking, this.elModalBecomeTrainer,
       this.elModalAuth, this.elModalStripe, this.elModalDashboard,
-      this.elModalClientHub, this.elModalPostReview, this.elModalProgressTracker
+      this.elModalClientHub, this.elModalPostReview, this.elModalProgressTracker,
+      this.elModalInfoSheet
     ].forEach((modal) => {
       if (modal) {
         modal.addEventListener("click", (e) => {
@@ -1039,6 +1603,336 @@ class CoachPulseApp {
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape") this.closeAllModalsAndDrawers();
     });
+  }
+
+  // ===================================================================
+  // HOME TODAY/PROGRAMS DASHBOARD, COMMUNITY & NOTIFICATIONS
+  // ===================================================================
+  getActiveProgram() {
+    return this.programs.find(p => p.id === this.activeProgramId) || this.programs[0];
+  }
+
+  updateGreeting() {
+    if (!this.elHomeGreetingText) return;
+    const hour = new Date().getHours();
+    const part = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+    const firstName = this.currentUser && this.currentUser.name
+      ? this.currentUser.name.split(" ")[0]
+      : "Alex";
+    this.elHomeGreetingText.textContent = `${part}, ${firstName}`;
+  }
+
+  renderHomeDashboard() {
+    this.updateGreeting();
+    const prog = this.getActiveProgram();
+    if (!prog) return;
+
+    // 1. Render 7-Day Weekly Calendar Strip (Mon-Sun of current week)
+    if (this.elWeeklyCalendarStrip) {
+      const now = new Date();
+      const dayOfWeekMon0 = (now.getDay() + 6) % 7;
+      const monday = new Date(now);
+      monday.setDate(now.getDate() - dayOfWeekMon0);
+
+      const dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+      this.elWeeklyCalendarStrip.innerHTML = dayNames.map((dayName, idx) => {
+        const d = new Date(monday);
+        d.setDate(monday.getDate() + idx);
+        const dateNum = d.getDate();
+        const sched = prog.schedule[idx] || { type: "rest", title: "Rest Day", completed: false };
+        const isSelected = idx === this.selectedCalendarDayIdx;
+        const isToday = idx === this.todayWeekIdx;
+        const isRest = sched.type === "rest";
+
+        let circleHtml = "";
+        if (sched.completed) {
+          circleHtml = `
+            <span class="w-9 h-9 rounded-full bg-[#11131C] text-white flex items-center justify-center shadow-sm ${isSelected ? 'ring-2 ring-[#5B5FEF] ring-offset-2 ring-offset-[#F7F8FC]' : ''}">
+              <i data-lucide="check" class="w-4 h-4 stroke-[2.75]"></i>
+            </span>
+          `;
+        } else if (isSelected || isToday) {
+          circleHtml = `
+            <span class="w-9 h-9 rounded-full ${isSelected ? 'bg-[#5B5FEF] text-white shadow-md shadow-[#5B5FEF]/25' : 'bg-[#EEF0FF] text-[#5B5FEF] border border-[#C7CCFE]'} flex items-center justify-center text-xs font-bold tabular-nums">
+              ${dateNum}
+            </span>
+          `;
+        } else {
+          circleHtml = `
+            <span class="w-9 h-9 rounded-full bg-white border border-slate-200/80 ${isRest ? 'text-slate-400' : 'text-[#11131C]'} flex items-center justify-center text-xs font-bold tabular-nums hover:border-[#5B5FEF]/50 transition-colors">
+              ${dateNum}
+            </span>
+          `;
+        }
+
+        let bottomLabel = "";
+        if (isRest) {
+          bottomLabel = `<span class="text-[10px] font-medium text-slate-400">Rest</span>`;
+        } else if (sched.completed) {
+          bottomLabel = `<span class="w-1.5 h-1.5 rounded-full bg-[#11131C]"></span>`;
+        } else {
+          bottomLabel = `<span class="w-1.5 h-1.5 rounded-full bg-[#5B5FEF]"></span>`;
+        }
+
+        return `
+          <button type="button" class="calendar-day-btn flex flex-col items-center gap-1.5 py-1 rounded-2xl transition-all cursor-pointer" data-day-idx="${idx}">
+            <span class="text-[11px] font-semibold ${isSelected || isToday ? 'text-[#5B5FEF]' : 'text-slate-500'}">${dayName}</span>
+            ${circleHtml}
+            <div class="h-3 flex items-center justify-center">${bottomLabel}</div>
+          </button>
+        `;
+      }).join("");
+
+      this.elWeeklyCalendarStrip.querySelectorAll(".calendar-day-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          this.selectedCalendarDayIdx = parseInt(btn.dataset.dayIdx, 10);
+          this.renderHomeDashboard();
+        });
+      });
+    }
+
+    // 2. Active Program Progress Card
+    const pct = Math.min(100, Math.max(4, Math.round((prog.completedWorkouts / prog.totalWorkouts) * 100)));
+    const eyebrowEl = document.getElementById("home-program-eyebrow");
+    const progCountEl = document.getElementById("home-program-workouts-progress");
+    const progNameEl = document.getElementById("home-program-name");
+    const progBarEl = document.getElementById("home-program-progress-bar");
+    const daysLeftEl = document.getElementById("home-program-days-left");
+    const coachNameEl = document.getElementById("home-program-coach-name");
+
+    if (eyebrowEl) eyebrowEl.textContent = prog.eyebrow;
+    if (progCountEl) progCountEl.textContent = `${prog.completedWorkouts} of ${prog.totalWorkouts} workouts`;
+    if (progNameEl) progNameEl.textContent = prog.name;
+    if (progBarEl) progBarEl.style.width = `${pct}%`;
+    if (daysLeftEl) daysLeftEl.textContent = `${prog.daysLeft} days left`;
+    if (coachNameEl) coachNameEl.textContent = `with ${prog.coachName}`;
+
+    // 3. Featured Workout Hero Card for Selected Day
+    const selectedSched = prog.schedule[this.selectedCalendarDayIdx] || prog.schedule[0];
+    const dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    const wEyebrow = document.getElementById("home-workout-eyebrow");
+    const wStatus = document.getElementById("home-workout-status-label");
+    const wTitle = document.getElementById("home-workout-title");
+    const wMeta = document.getElementById("home-workout-meta");
+    const wImg = document.getElementById("home-workout-bg-img");
+    const startLabel = document.getElementById("btn-home-start-label");
+    const upNextText = document.getElementById("home-up-next-text");
+
+    if (wEyebrow) wEyebrow.textContent = `${prog.eyebrow.split("•")[0].trim()} • DAY ${this.selectedCalendarDayIdx + 1}`;
+    if (wStatus) {
+      wStatus.textContent = selectedSched.completed
+        ? "COMPLETED ✓"
+        : selectedSched.type === "rest"
+          ? "REST & RECOVERY"
+          : this.selectedCalendarDayIdx < this.todayWeekIdx
+            ? "CATCH UP"
+            : "TODAY'S WORKOUT";
+    }
+    if (wTitle) wTitle.textContent = selectedSched.title;
+    if (wMeta) wMeta.textContent = `${prog.name} • ${selectedSched.time} • ${selectedSched.duration}`;
+    if (wImg && selectedSched.image) wImg.src = selectedSched.image;
+    if (startLabel) {
+      startLabel.textContent = selectedSched.completed
+        ? "Repeat workout"
+        : selectedSched.type === "rest"
+          ? "Start recovery flow"
+          : "Start workout";
+    }
+
+    // Find next upcoming workout after selected day
+    let nextIdx = prog.schedule.findIndex((item, idx) => idx > this.selectedCalendarDayIdx && item.type === "workout");
+    if (nextIdx === -1) nextIdx = prog.schedule.findIndex(item => item.type === "workout");
+    if (upNextText && nextIdx !== -1) {
+      upNextText.textContent = `${dayNames[nextIdx]} • ${prog.schedule[nextIdx].title}`;
+    }
+
+    // 4. Update Weekly Challenge Card in Community
+    const completedThisWeek = prog.schedule.filter(s => s.completed).length;
+    const challengePct = Math.min(100, Math.round((completedThisWeek / 4) * 100));
+    const chText = document.getElementById("challenge-progress-text");
+    const chPct = document.getElementById("challenge-progress-pct");
+    const chBar = document.getElementById("challenge-progress-bar");
+    if (chText) chText.textContent = `${completedThisWeek} of 4 sessions`;
+    if (chPct) chPct.textContent = `${challengePct}%`;
+    if (chBar) chBar.style.width = `${challengePct}%`;
+
+    if (window.lucide) lucide.createIcons();
+  }
+
+  renderProgramsGrid() {
+    if (!this.elProgramsGrid) return;
+    this.elProgramsGrid.innerHTML = this.programs.map(prog => {
+      const isActive = prog.id === this.activeProgramId;
+      const pct = Math.min(100, Math.round((prog.completedWorkouts / prog.totalWorkouts) * 100));
+      return `
+        <div class="bg-white border ${isActive ? 'border-[#5B5FEF] ring-2 ring-[#5B5FEF]/15' : 'border-slate-200/90'} rounded-3xl overflow-hidden shadow-sm flex flex-col justify-between card-hover-effect">
+          <div>
+            <div class="h-36 relative bg-[#11131C]">
+              <img src="${this.escapeHtml(prog.image)}" alt="${this.escapeHtml(prog.name)}" class="w-full h-full object-cover opacity-85">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#11131C]/85 via-transparent to-transparent"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/90 text-[#11131C]">
+                ${this.escapeHtml(prog.level)}
+              </span>
+              <span class="absolute bottom-3 left-3 text-xs font-bold text-white">${this.escapeHtml(prog.durationLabel)}</span>
+            </div>
+            <div class="p-4">
+              <span class="text-[10px] font-bold uppercase tracking-[0.08em] text-[#5B5FEF] block">${this.escapeHtml(prog.coachName)}</span>
+              <h4 class="text-base font-bold text-[#11131C] mt-0.5">${this.escapeHtml(prog.name)}</h4>
+              <div class="mt-3">
+                <div class="flex justify-between text-[11px] text-slate-500 mb-1 tabular-nums">
+                  <span>${prog.completedWorkouts}/${prog.totalWorkouts} workouts</span>
+                  <span class="font-semibold text-[#5B5FEF]">${pct}%</span>
+                </div>
+                <div class="w-full h-1.5 bg-[#F1F3F8] rounded-full overflow-hidden">
+                  <div class="h-full bg-[#5B5FEF] rounded-full" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-4 pt-0">
+            <button type="button" class="btn-activate-program w-full py-2 rounded-full text-xs font-semibold transition-all ${
+              isActive
+                ? 'bg-[#EEF0FF] text-[#5B5FEF] border border-[#C7CCFE]'
+                : 'bg-[#5B5FEF] hover:bg-[#4A4EE0] text-white shadow-sm'
+            }" data-program-id="${prog.id}">
+              ${isActive ? 'Active Program ✓' : 'Set Active Program'}
+            </button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    this.elProgramsGrid.querySelectorAll(".btn-activate-program").forEach(btn => {
+      btn.addEventListener("click", () => {
+        this.activeProgramId = btn.dataset.programId;
+        this.saveData("coachpulse_active_program_id", this.activeProgramId);
+        this.renderProgramsGrid();
+        this.renderHomeDashboard();
+        if (this.elTabHomeToday) this.elTabHomeToday.click();
+        const prog = this.getActiveProgram();
+        this.showToast(`Switched active program to ${prog.name}`, "success");
+      });
+    });
+  }
+
+  renderCommunityFeed() {
+    if (!this.elCommunityFeedList) return;
+    this.elCommunityFeedList.innerHTML = this.communityPosts.map(post => `
+      <article class="bg-white border border-slate-200/90 rounded-3xl p-5 shadow-[0_4px_20px_rgba(17,19,28,0.04)] space-y-3">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <img src="${this.escapeHtml(post.avatar)}" alt="${this.escapeHtml(post.author)}" class="w-10 h-10 rounded-full object-cover border border-slate-200">
+            <div>
+              <div class="flex items-center gap-2">
+                <h4 class="text-sm font-bold text-[#11131C]">${this.escapeHtml(post.author)}</h4>
+                <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#EEF0FF] text-[#5B5FEF]">${this.escapeHtml(post.tag)}</span>
+              </div>
+              <span class="text-[11px] text-slate-400">${this.escapeHtml(post.timeAgo)}</span>
+            </div>
+          </div>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${this.escapeHtml(post.text)}</p>
+        <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
+          <button type="button" class="btn-like-post inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-colors ${
+            post.likedByMe ? 'bg-[#EEF0FF] text-[#5B5FEF]' : 'bg-[#F7F8FC] text-slate-600 hover:bg-[#EEF0FF] hover:text-[#5B5FEF]'
+          }" data-post-id="${post.id}">
+            <i data-lucide="heart" class="w-3.5 h-3.5 ${post.likedByMe ? 'fill-[#5B5FEF] text-[#5B5FEF]' : ''}"></i>
+            <span class="tabular-nums">${post.likes}</span> Cheer
+          </button>
+        </div>
+      </article>
+    `).join("");
+
+    this.elCommunityFeedList.querySelectorAll(".btn-like-post").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const post = this.communityPosts.find(p => p.id === btn.dataset.postId);
+        if (!post) return;
+        post.likedByMe = !post.likedByMe;
+        post.likes += post.likedByMe ? 1 : -1;
+        this.saveData("coachpulse_community_posts", this.communityPosts);
+        this.renderCommunityFeed();
+        if (this.isBackendOnline) {
+          this.apiFetch(`/community/${encodeURIComponent(post.id)}/cheer`, {
+            method: "POST",
+            body: JSON.stringify({ likes: post.likes, likedByMe: post.likedByMe })
+          }).catch(() => {});
+        }
+      });
+    });
+
+    if (window.lucide) lucide.createIcons();
+  }
+
+  handleCreateCommunityPost() {
+    const input = document.getElementById("community-post-input");
+    const tagSel = document.getElementById("community-post-tag");
+    if (!input) return;
+    const text = input.value.trim();
+    if (!text) return;
+
+    const newPost = {
+      id: "post-" + Date.now(),
+      author: this.currentUser ? this.currentUser.name : "Alex Rivera",
+      avatar: this.currentUser && this.currentUser.avatar
+        ? this.currentUser.avatar
+        : "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80",
+      tag: tagSel ? tagSel.value : "Workout Completed",
+      timeAgo: "Just now",
+      text: text,
+      likes: 1,
+      likedByMe: true
+    };
+
+    this.communityPosts.unshift(newPost);
+    this.saveData("coachpulse_community_posts", this.communityPosts);
+    if (this.isBackendOnline) {
+      this.apiFetch("/community", { method: "POST", body: JSON.stringify(newPost) }).catch(() => {});
+    }
+    input.value = "";
+    this.renderCommunityFeed();
+    this.showToast("Check-in posted to the community!", "success");
+  }
+
+  renderNotifications() {
+    if (!this.elNotificationsList) return;
+    const unreadCount = this.notifications.filter(n => n.unread).length;
+    if (this.elNotificationBadgeDot) {
+      if (unreadCount > 0) this.elNotificationBadgeDot.classList.remove("hidden");
+      else this.elNotificationBadgeDot.classList.add("hidden");
+    }
+
+    if (this.notifications.length === 0) {
+      this.elNotificationsList.innerHTML = `
+        <div class="text-center py-16 text-slate-500">
+          <i data-lucide="bell-off" class="w-10 h-10 mx-auto mb-3 text-slate-300"></i>
+          <p class="text-sm font-semibold text-[#11131C]">All caught up</p>
+          <p class="text-xs text-slate-500 mt-1">New workout reminders and coach notes appear here.</p>
+        </div>
+      `;
+    } else {
+      this.elNotificationsList.innerHTML = this.notifications.map(n => `
+        <div class="p-4 rounded-2xl border ${n.unread ? 'bg-white border-[#5B5FEF]/40 shadow-sm' : 'bg-white/70 border-slate-200/80'} flex items-start gap-3">
+          <div class="w-9 h-9 rounded-full ${n.unread ? 'bg-[#5B5FEF] text-white' : 'bg-[#EEF0FF] text-[#5B5FEF]'} flex items-center justify-center flex-shrink-0">
+            <i data-lucide="${this.escapeHtml(n.icon || 'bell')}" class="w-4 h-4"></i>
+          </div>
+          <div class="flex-grow min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h5 class="text-xs font-bold text-[#11131C]">${this.escapeHtml(n.title)}</h5>
+              <span class="text-[10px] text-slate-400 whitespace-nowrap">${this.escapeHtml(n.time)}</span>
+            </div>
+            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">${this.escapeHtml(n.body)}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+    if (window.lucide) lucide.createIcons();
+  }
+
+  markAllNotificationsRead() {
+    this.notifications = this.notifications.map(n => ({ ...n, unread: false }));
+    this.saveData("coachpulse_notifications", this.notifications);
+    this.renderNotifications();
+    this.showToast("All notifications marked as read", "info");
   }
 
   // ===================================================================
@@ -1058,36 +1952,40 @@ class CoachPulseApp {
 
   renderClientRoutines() {
     this.elHubExercisesList.innerHTML = this.routines.map((ex, exIdx) => `
-      <div class="p-4 bg-slate-950 rounded-2xl border border-slate-800 space-y-3">
+      <div class="p-4 bg-[#F6F7FB] rounded-3xl border border-slate-200/80 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-lg bg-emerald-500/10 text-emerald-400 font-black text-xs flex items-center justify-center">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-[#EEF0FF] text-[#5B5FEF] font-bold text-xs flex items-center justify-center tabular-nums">
                 ${exIdx + 1}
               </span>
-              <h5 class="text-sm font-bold text-white">${ex.name}</h5>
+              <h5 class="text-sm font-bold text-[#11131C]">${ex.name}</h5>
             </div>
-            <p class="text-xs text-slate-400 italic mt-0.5 ml-8">"${ex.cues}"</p>
+            <p class="text-xs text-slate-500 italic mt-0.5 ml-8">"${ex.cues}"</p>
           </div>
           <div class="flex items-center gap-2 self-start sm:self-auto ml-8 sm:ml-0 text-xs">
-            <span class="bg-slate-900 border border-slate-700 px-2.5 py-1 rounded-lg text-slate-300 font-semibold">
+            <span class="bg-white border border-slate-200 px-3 py-1 rounded-full text-slate-700 font-semibold tabular-nums">
               ${ex.targetSets} sets × ${ex.targetReps}
             </span>
-            <span class="bg-emerald-950/80 border border-emerald-800/80 px-2.5 py-1 rounded-lg text-emerald-400 font-bold">
+            <span class="bg-[#EEF0FF] border border-[#D8DCFE] px-3 py-1 rounded-full text-[#5B5FEF] font-bold tabular-nums">
               ${ex.targetWeight}
             </span>
           </div>
         </div>
 
-        <!-- Sets logger table -->
-        <div class="ml-8 grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+        <!-- Sets logger table (editable weight & reps) -->
+        <div class="ml-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-1">
           ${ex.sets.map((s, sIdx) => `
-            <div class="p-2.5 rounded-xl border ${s.completed ? 'border-emerald-500/50 bg-emerald-950/20' : 'border-slate-800 bg-slate-900/60'} flex items-center justify-between">
-              <div>
-                <span class="text-[10px] uppercase font-bold text-slate-400">Set ${s.setNumber}</span>
-                <div class="text-xs font-bold text-white">${s.weight > 0 ? s.weight + ' lbs' : 'BW'} × ${s.reps}</div>
+            <div class="p-2.5 rounded-2xl border ${s.completed ? 'border-[#5B5FEF] bg-[#EEF0FF]' : 'border-slate-200 bg-white'} flex items-center justify-between gap-2 transition-colors">
+              <div class="min-w-0">
+                <span class="text-[10px] uppercase font-bold text-slate-400 block">Set ${s.setNumber}</span>
+                <div class="flex items-center gap-1 mt-0.5 text-[11px] font-bold text-[#11131C] tabular-nums">
+                  <input type="number" min="0" step="5" value="${s.weight}" class="set-weight-input w-12 bg-[#F4F5F9] border border-slate-200 rounded-lg px-1.5 py-0.5 text-center text-[11px] font-bold text-[#11131C] focus:outline-none focus:ring-1 focus:ring-[#5B5FEF]" data-ex-idx="${exIdx}" data-set-idx="${sIdx}" title="Weight (lbs)">
+                  <span class="text-slate-400 font-normal">×</span>
+                  <input type="number" min="1" value="${s.reps}" class="set-reps-input w-10 bg-[#F4F5F9] border border-slate-200 rounded-lg px-1 py-0.5 text-center text-[11px] font-bold text-[#11131C] focus:outline-none focus:ring-1 focus:ring-[#5B5FEF]" data-ex-idx="${exIdx}" data-set-idx="${sIdx}" title="Reps">
+                </div>
               </div>
-              <input type="checkbox" class="set-complete-checkbox rounded text-emerald-500 focus:ring-0 bg-slate-800 border-slate-700 cursor-pointer"
+              <input type="checkbox" class="set-complete-checkbox rounded text-[#5B5FEF] focus:ring-0 bg-white border-slate-300 cursor-pointer flex-shrink-0"
                      data-ex-idx="${exIdx}" data-set-idx="${sIdx}" ${s.completed ? 'checked' : ''}>
             </div>
           `).join('')}
@@ -1095,13 +1993,33 @@ class CoachPulseApp {
       </div>
     `).join("");
 
+    // Bind editable weight & reps inputs
+    this.elHubExercisesList.querySelectorAll(".set-weight-input").forEach(inp => {
+      inp.addEventListener("change", (e) => {
+        const exIdx = parseInt(e.target.dataset.exIdx, 10);
+        const setIdx = parseInt(e.target.dataset.setIdx, 10);
+        this.routines[exIdx].sets[setIdx].weight = Math.max(0, parseFloat(e.target.value) || 0);
+        this.saveData("coachpulse_routines", this.routines);
+      });
+    });
+
+    this.elHubExercisesList.querySelectorAll(".set-reps-input").forEach(inp => {
+      inp.addEventListener("change", (e) => {
+        const exIdx = parseInt(e.target.dataset.exIdx, 10);
+        const setIdx = parseInt(e.target.dataset.setIdx, 10);
+        this.routines[exIdx].sets[setIdx].reps = Math.max(1, parseInt(e.target.value, 10) || 1);
+        this.saveData("coachpulse_routines", this.routines);
+      });
+    });
+
     // Bind checkboxes to save completion and play audio feedback
     this.elHubExercisesList.querySelectorAll(".set-complete-checkbox").forEach(cb => {
       cb.addEventListener("change", (e) => {
-        const exIdx = parseInt(e.target.dataset.exIdx);
-        const setIdx = parseInt(e.target.dataset.setIdx);
+        const exIdx = parseInt(e.target.dataset.exIdx, 10);
+        const setIdx = parseInt(e.target.dataset.setIdx, 10);
         this.routines[exIdx].sets[setIdx].completed = e.target.checked;
         this.saveData("coachpulse_routines", this.routines);
+        this.renderClientRoutines();
 
         if (e.target.checked) {
           this.playBeep(800, 0.12, "sine");
@@ -1115,26 +2033,35 @@ class CoachPulseApp {
   renderNutrition() {
     const n = this.nutrition;
     document.getElementById("nutrition-calories-current").textContent = n.caloriesCurrent.toLocaleString();
+    const targetEl = document.getElementById("nutrition-calories-target");
+    if (targetEl) targetEl.textContent = n.caloriesTarget.toLocaleString();
+    const remEl = document.getElementById("nutrition-calories-remaining");
+    if (remEl) {
+      const rem = Math.max(0, n.caloriesTarget - n.caloriesCurrent);
+      remEl.textContent = rem > 0
+        ? `${rem.toLocaleString()} kcal remaining to hit your daily goal`
+        : "Daily calorie target reached!";
+    }
     const calPct = Math.min(100, Math.round((n.caloriesCurrent / n.caloriesTarget) * 100));
     document.getElementById("bar-calories").style.width = calPct + "%";
 
     const pPct = Math.min(100, Math.round((n.proteinCurrent / n.proteinTarget) * 100));
-    document.getElementById("text-protein-val").innerHTML = `${n.proteinCurrent}g <span class="text-xs font-normal text-slate-500">/ ${n.proteinTarget}g</span>`;
+    document.getElementById("text-protein-val").innerHTML = `${n.proteinCurrent}g <span class="text-xs font-normal text-slate-400">/ ${n.proteinTarget}g</span>`;
     document.getElementById("text-protein-pct").textContent = pPct + "%";
     document.getElementById("bar-protein").style.width = pPct + "%";
 
     const cPct = Math.min(100, Math.round((n.carbsCurrent / n.carbsTarget) * 100));
-    document.getElementById("text-carbs-val").innerHTML = `${n.carbsCurrent}g <span class="text-xs font-normal text-slate-500">/ ${n.carbsTarget}g</span>`;
+    document.getElementById("text-carbs-val").innerHTML = `${n.carbsCurrent}g <span class="text-xs font-normal text-slate-400">/ ${n.carbsTarget}g</span>`;
     document.getElementById("text-carbs-pct").textContent = cPct + "%";
     document.getElementById("bar-carbs").style.width = cPct + "%";
 
     const fPct = Math.min(100, Math.round((n.fatsCurrent / n.fatsTarget) * 100));
-    document.getElementById("text-fats-val").innerHTML = `${n.fatsCurrent}g <span class="text-xs font-normal text-slate-500">/ ${n.fatsTarget}g</span>`;
+    document.getElementById("text-fats-val").innerHTML = `${n.fatsCurrent}g <span class="text-xs font-normal text-slate-400">/ ${n.fatsTarget}g</span>`;
     document.getElementById("text-fats-pct").textContent = fPct + "%";
     document.getElementById("bar-fats").style.width = fPct + "%";
 
     const wPct = Math.min(100, Math.round((n.waterCurrent / n.waterTarget) * 100));
-    document.getElementById("text-water-val").innerHTML = `${n.waterCurrent.toFixed(1)}L <span class="text-xs font-normal text-slate-500">/ ${n.waterTarget}L</span>`;
+    document.getElementById("text-water-val").innerHTML = `${n.waterCurrent.toFixed(1)}L <span class="text-xs font-normal text-slate-400">/ ${n.waterTarget}L</span>`;
     document.getElementById("text-water-pct").textContent = wPct + "%";
     document.getElementById("bar-water").style.width = wPct + "%";
   }
@@ -1183,6 +2110,17 @@ class CoachPulseApp {
     const el = document.getElementById("stat-workouts-count");
     if (el) el.textContent = currentCount.toString();
 
+    // Sync active program & calendar day completion
+    const prog = this.getActiveProgram();
+    if (prog) {
+      prog.completedWorkouts = Math.min(prog.totalWorkouts, (prog.completedWorkouts || 0) + 1);
+      if (prog.schedule && prog.schedule[this.selectedCalendarDayIdx]) {
+        prog.schedule[this.selectedCalendarDayIdx].completed = true;
+      }
+      this.saveData("coachpulse_programs", this.programs);
+      this.renderHomeDashboard();
+    }
+
     this.showToast(`Workout logged! Total completed: ${currentCount} sessions. Great work! 🔥`, "success");
   }
 
@@ -1217,8 +2155,8 @@ class CoachPulseApp {
     // Reset room chat with active coach greeting
     if (this.elRoomChatMessages) {
       this.elRoomChatMessages.innerHTML = `
-        <div class="p-2.5 rounded-xl bg-slate-800 text-slate-200">
-          <span class="font-bold text-emerald-400 block text-[10px]">Coach ${this.escapeHtml(trainerFirstName)}:</span>
+        <div class="p-3 rounded-2xl bg-white border border-slate-200/80 text-[#11131C]">
+          <span class="font-bold text-[#5B5FEF] block text-[10px]">Coach ${this.escapeHtml(trainerFirstName)}:</span>
           Welcome! Let's get through dynamic warmups first. Let me know when you feel ready for working sets.
         </div>
       `;
@@ -1232,8 +2170,8 @@ class CoachPulseApp {
       { name: "Romanian Deadlift: 3x10 (Hip Hinge)", completed: false },
       { name: "Core & Mobility Cooldown", completed: false }
     ].map((item) => `
-      <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/70 border border-slate-800 text-xs text-slate-200 cursor-pointer hover:border-slate-700 transition-colors">
-        <input type="checkbox" ${item.completed ? 'checked' : ''} class="rounded text-emerald-500 focus:ring-0 bg-slate-800 border-slate-700">
+      <label class="flex items-center gap-2.5 p-3 rounded-2xl bg-white border border-slate-200/80 text-xs text-[#11131C] font-medium cursor-pointer hover:border-[#5B5FEF]/40 transition-colors">
+        <input type="checkbox" ${item.completed ? 'checked' : ''} class="rounded text-[#5B5FEF] focus:ring-0 bg-white border-slate-300">
         <span>${item.name}</span>
       </label>
     `).join("");
@@ -1264,7 +2202,7 @@ class CoachPulseApp {
     this.virtualRound = 3;
     this.virtualTotalRounds = 5;
     if (this.elHudTimerModeLabel) this.elHudTimerModeLabel.textContent = "WORK INTERVAL";
-    if (this.elHudTimerDigits) this.elHudTimerDigits.className = "text-4xl font-black font-mono text-emerald-400";
+    if (this.elHudTimerDigits) this.elHudTimerDigits.className = "text-4xl font-bold font-mono text-white tabular-nums";
     if (this.elHudRoundLabel) this.elHudRoundLabel.textContent = `${this.virtualRound} / ${this.virtualTotalRounds}`;
     this.updateVirtualTimerHUD();
     this.startVirtualTimer();
@@ -1318,7 +2256,7 @@ class CoachPulseApp {
   setVirtualTimerButtonIcon(iconName) {
     const toggleBtn = document.getElementById("btn-timer-toggle-play");
     if (toggleBtn) {
-      toggleBtn.innerHTML = `<i data-lucide="${iconName}" id="icon-timer-toggle" class="w-4 h-4 fill-slate-950"></i>`;
+      toggleBtn.innerHTML = `<i data-lucide="${iconName}" id="icon-timer-toggle" class="w-4 h-4 fill-white"></i>`;
       if (window.lucide) lucide.createIcons();
     }
   }
@@ -1341,7 +2279,7 @@ class CoachPulseApp {
           this.virtualTimerSeconds = 15;
           this.playBeep(750, 0.3);
           this.elHudTimerModeLabel.textContent = "REST INTERVAL";
-          this.elHudTimerDigits.className = "text-4xl font-black font-mono text-cyan-400";
+          this.elHudTimerDigits.className = "text-4xl font-bold font-mono text-[#C7CCFE] tabular-nums";
           this.elRoomLiveFormCue.textContent = '"Shake out the legs and take deep belly breaths. Next round begins in 15 seconds."';
           this.updateVirtualTimerHUD();
         } else {
@@ -1350,7 +2288,7 @@ class CoachPulseApp {
           this.virtualRound = Math.min(this.virtualTotalRounds, this.virtualRound + 1);
           this.playBeep(920, 0.35);
           this.elHudTimerModeLabel.textContent = "WORK INTERVAL";
-          this.elHudTimerDigits.className = "text-4xl font-black font-mono text-emerald-400";
+          this.elHudTimerDigits.className = "text-4xl font-bold font-mono text-white tabular-nums";
           this.elHudRoundLabel.textContent = `${this.virtualRound} / ${this.virtualTotalRounds}`;
           this.elRoomLiveFormCue.textContent = '"Round start! Keep hips back, explosive drive upward through your heels!"';
           this.updateVirtualTimerHUD();
@@ -1370,7 +2308,7 @@ class CoachPulseApp {
     this.virtualTimerSeconds = 45;
     this.virtualTimerMode = "WORK";
     this.elHudTimerModeLabel.textContent = "WORK INTERVAL";
-    this.elHudTimerDigits.className = "text-4xl font-black font-mono text-emerald-400";
+    this.elHudTimerDigits.className = "text-4xl font-bold font-mono text-white tabular-nums";
     this.updateVirtualTimerHUD();
   }
 
@@ -1383,8 +2321,8 @@ class CoachPulseApp {
 
   sendRoomChatMessage(text) {
     const msgDiv = document.createElement("div");
-    msgDiv.className = "p-2.5 rounded-xl bg-emerald-950/80 border border-emerald-800 text-emerald-200 text-xs ml-4";
-    msgDiv.innerHTML = `<span class="font-bold text-emerald-400 block text-[10px]">You:</span> ${this.escapeHtml(text)}`;
+    msgDiv.className = "p-3 rounded-2xl bg-[#5B5FEF] text-white text-xs ml-4 shadow-sm";
+    msgDiv.innerHTML = `<span class="font-bold text-white/80 block text-[10px]">You:</span> ${this.escapeHtml(text)}`;
     this.elRoomChatMessages.appendChild(msgDiv);
     this.elRoomChatMessages.scrollTop = this.elRoomChatMessages.scrollHeight;
 
@@ -1394,8 +2332,8 @@ class CoachPulseApp {
 
     setTimeout(() => {
       const coachReply = document.createElement("div");
-      coachReply.className = "p-2.5 rounded-xl bg-slate-800 text-slate-200 text-xs mr-4";
-      coachReply.innerHTML = `<span class="font-bold text-emerald-400 block text-[10px]">Coach ${this.escapeHtml(coachFirstName)}:</span> Roger that! Form looked super crisp on that last set. Let's finish strong!`;
+      coachReply.className = "p-3 rounded-2xl bg-white border border-slate-200/80 text-[#11131C] text-xs mr-4";
+      coachReply.innerHTML = `<span class="font-bold text-[#5B5FEF] block text-[10px]">Coach ${this.escapeHtml(coachFirstName)}:</span> Roger that! Form looked super crisp on that last set. Let's finish strong!`;
       this.elRoomChatMessages.appendChild(coachReply);
       this.elRoomChatMessages.scrollTop = this.elRoomChatMessages.scrollHeight;
     }, 1200);
@@ -1437,21 +2375,21 @@ class CoachPulseApp {
     document.getElementById("coach-buffer-time").value = avail.bufferTime || "15";
 
     this.elCoachDaysContainer.innerHTML = avail.days.map((d, idx) => `
-      <div class="flex items-center justify-between p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs">
+      <div class="flex items-center justify-between p-3 bg-white border border-slate-200 rounded-2xl text-xs">
         <label class="flex items-center gap-2.5 cursor-pointer">
-          <input type="checkbox" class="day-toggle-cb rounded text-emerald-500 bg-slate-800 border-slate-700" 
+          <input type="checkbox" class="day-toggle-cb rounded text-[#5B5FEF] bg-white border-slate-300" 
                  data-idx="${idx}" ${d.active ? 'checked' : ''}>
-          <span class="font-bold ${d.active ? 'text-white' : 'text-slate-500'}">${d.day}</span>
+          <span class="font-bold ${d.active ? 'text-[#11131C]' : 'text-slate-400'}">${d.day}</span>
         </label>
         <div class="flex items-center gap-2">
-          <select class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-slate-300 day-start-select" 
+          <select class="bg-[#F4F5F9] border border-slate-200 rounded-xl px-2.5 py-1 text-[#11131C] day-start-select" 
                   data-idx="${idx}" ${!d.active ? 'disabled' : ''}>
             <option value="07:00 AM" ${d.start === '07:00 AM' ? 'selected' : ''}>07:00 AM</option>
             <option value="08:00 AM" ${d.start === '08:00 AM' ? 'selected' : ''}>08:00 AM</option>
             <option value="09:00 AM" ${d.start === '09:00 AM' ? 'selected' : ''}>09:00 AM</option>
           </select>
-          <span class="text-slate-500">to</span>
-          <select class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-slate-300 day-end-select" 
+          <span class="text-slate-400">to</span>
+          <select class="bg-[#F4F5F9] border border-slate-200 rounded-xl px-2.5 py-1 text-[#11131C] day-end-select" 
                   data-idx="${idx}" ${!d.active ? 'disabled' : ''}>
             <option value="04:00 PM" ${d.end === '04:00 PM' ? 'selected' : ''}>04:00 PM</option>
             <option value="05:00 PM" ${d.end === '05:00 PM' ? 'selected' : ''}>05:00 PM</option>
@@ -1496,9 +2434,9 @@ class CoachPulseApp {
     }
 
     list.innerHTML = this.coachAvailability.blockedDates.map(dateStr => `
-      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-900 border border-rose-500/30 text-rose-300 rounded-lg text-xs font-semibold">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-rose-50 border border-rose-200 text-rose-700 rounded-full text-xs font-semibold">
         <i data-lucide="calendar-x" class="w-3.5 h-3.5"></i> ${dateStr}
-        <button class="remove-block-date-btn text-slate-400 hover:text-white ml-1" data-date="${dateStr}">&times;</button>
+        <button class="remove-block-date-btn text-rose-400 hover:text-rose-700 ml-1" data-date="${dateStr}">&times;</button>
       </span>
     `).join("");
 
@@ -1553,8 +2491,8 @@ class CoachPulseApp {
         btn.className = "star-rating-btn text-amber-400 p-1 scale-110";
         if (icon) icon.setAttribute("class", "w-7 h-7 fill-amber-400 text-amber-400 pointer-events-none");
       } else {
-        btn.className = "star-rating-btn text-slate-600 p-1";
-        if (icon) icon.setAttribute("class", "w-7 h-7 fill-transparent text-slate-600 pointer-events-none");
+        btn.className = "star-rating-btn text-slate-300 p-1";
+        if (icon) icon.setAttribute("class", "w-7 h-7 fill-transparent text-slate-300 pointer-events-none");
       }
     });
 
@@ -1572,7 +2510,8 @@ class CoachPulseApp {
     if (!this.activeReviewTrainer) return;
 
     const comment = document.getElementById("review-comment-input").value.trim();
-    const activeTags = Array.from(document.querySelectorAll(".review-tag-chip.border-emerald-500"))
+    const activeTags = Array.from(document.querySelectorAll(".review-tag-chip"))
+      .filter(chip => chip.classList.contains("border-[#5B5FEF]"))
       .map(chip => chip.textContent.replace("✓", "").trim());
 
     const authorName = this.currentUser ? this.currentUser.name : "Verified Client";
@@ -1625,7 +2564,7 @@ class CoachPulseApp {
       const diffEl = document.getElementById("stat-weight-diff");
       if (diffEl) {
         diffEl.textContent = diffText;
-        diffEl.className = diff <= 0 ? "text-[10px] text-emerald-400 font-bold" : "text-[10px] text-cyan-400 font-bold";
+        diffEl.className = diff <= 0 ? "text-[10px] text-[#5B5FEF] font-bold tabular-nums" : "text-[10px] text-slate-600 font-bold tabular-nums";
       }
     }
 
@@ -1639,10 +2578,10 @@ class CoachPulseApp {
 
     // Render PRs
     this.elPrCardsGrid.innerHTML = this.personalRecords.map(pr => `
-      <div class="p-3 bg-slate-900 border border-slate-800 rounded-xl">
-        <span class="text-[10px] uppercase font-bold text-slate-400 block truncate">${this.escapeHtml(pr.exercise)}</span>
-        <h5 class="text-base font-black text-white mt-0.5">${this.escapeHtml(pr.record)}</h5>
-        <span class="text-[10px] text-emerald-400 font-medium">Logged: ${this.escapeHtml(pr.date)}</span>
+      <div class="p-3.5 bg-white border border-slate-200/80 rounded-2xl shadow-sm">
+        <span class="text-[10px] uppercase font-bold text-slate-500 block truncate">${this.escapeHtml(pr.exercise)}</span>
+        <h5 class="text-base font-bold text-[#11131C] mt-0.5 tabular-nums">${this.escapeHtml(pr.record)}</h5>
+        <span class="text-[10px] text-[#5B5FEF] font-semibold">Logged: ${this.escapeHtml(pr.date)}</span>
       </div>
     `).join("");
   }
@@ -1676,28 +2615,28 @@ class CoachPulseApp {
       <svg viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible">
         <defs>
           <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#10b981" stop-opacity="0.35"/>
-            <stop offset="100%" stop-color="#10b981" stop-opacity="0.0"/>
+            <stop offset="0%" stop-color="#5B5FEF" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#5B5FEF" stop-opacity="0.0"/>
           </linearGradient>
         </defs>
 
         <!-- Baseline Gridlines -->
-        <line x1="${padding}" y1="${height - padding}" x2="${width - padding}" y2="${height - padding}" stroke="#334155" stroke-dasharray="4"/>
-        <line x1="${padding}" y1="${padding}" x2="${width - padding}" y2="${padding}" stroke="#334155" stroke-dasharray="4"/>
+        <line x1="${padding}" y1="${height - padding}" x2="${width - padding}" y2="${height - padding}" stroke="#E2E8F0" stroke-dasharray="4"/>
+        <line x1="${padding}" y1="${padding}" x2="${width - padding}" y2="${padding}" stroke="#E2E8F0" stroke-dasharray="4"/>
 
         <!-- Filled Gradient Area -->
         <path d="${areaD}" fill="url(#chartGradient)"/>
 
         <!-- Stroke Line -->
-        <path d="${pathD}" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+        <path d="${pathD}" fill="none" stroke="#5B5FEF" stroke-width="3" stroke-linecap="round"/>
 
         <!-- Data Point Nodes -->
         ${points.map(p => `
-          <circle cx="${p.x}" cy="${p.y}" r="5" fill="#0f172a" stroke="#10b981" stroke-width="3"/>
-          <text x="${p.x}" y="${p.y - 10}" fill="#f1f5f9" font-size="11" font-weight="bold" text-anchor="middle">
+          <circle cx="${p.x}" cy="${p.y}" r="5" fill="#FFFFFF" stroke="#5B5FEF" stroke-width="3"/>
+          <text x="${p.x}" y="${p.y - 11}" fill="#11131C" font-size="11" font-weight="bold" text-anchor="middle">
             ${p.weight}
           </text>
-          <text x="${p.x}" y="${height - 8}" fill="#94a3b8" font-size="10" text-anchor="middle">
+          <text x="${p.x}" y="${height - 8}" fill="#64748B" font-size="10" text-anchor="middle">
             ${p.date}
           </text>
         `).join('')}
@@ -1732,19 +2671,40 @@ class CoachPulseApp {
   // ===================================================================
   // AUTHENTICATION & STRIPE
   // ===================================================================
-  loginUser(user) {
-    this.currentUser = user;
-    this.saveData("coachpulse_current_user", user);
+  async loginUser(user, alreadySynced = false) {
+    const { isDemo, ...cleanUser } = user;
+    this.currentUser = cleanUser;
+    this.saveData("coachpulse_current_user", cleanUser);
     this.updateUserUI();
     this.closeModal(this.elModalAuth);
-    this.showToast(`Signed in as ${user.name} (${user.role === 'trainer' ? 'Coach' : 'Client'})`, "success");
+    this.showToast(`Signed in as ${cleanUser.name} (${cleanUser.role === 'trainer' ? 'Coach' : 'Client'})`, "success");
 
-    if (this.isBackendOnline) {
-      fetch(`${this.apiBaseUrl}/auth/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: user.email, name: user.name, role: user.role })
-      }).catch(err => console.log("Backend notice:", err));
+    if (this.isBackendOnline && !alreadySynced) {
+      try {
+        const res = await this.apiFetch("/auth/login", {
+          method: "POST",
+          body: JSON.stringify({
+            email: cleanUser.email,
+            name: cleanUser.name,
+            role: cleanUser.role,
+            isDemo: Boolean(isDemo)
+          })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.token) {
+            this.authToken = data.token;
+            this.saveData("coachpulse_auth_token", data.token);
+          }
+          if (data.user) {
+            this.currentUser = data.user;
+            this.saveData("coachpulse_current_user", data.user);
+            this.updateUserUI();
+          }
+        }
+      } catch (err) {
+        console.log("Backend notice:", err);
+      }
     }
   }
 
@@ -1755,8 +2715,8 @@ class CoachPulseApp {
       this.elUserDisplayName.textContent = this.currentUser.name.split(" ")[0];
       this.elUserRoleBadge.textContent = this.currentUser.role === "trainer" ? "Coach" : "Client";
       this.elUserRoleBadge.className = this.currentUser.role === "trainer"
-        ? "text-[10px] uppercase font-extrabold px-1.5 py-0.5 rounded bg-amber-950 text-amber-400 border border-amber-800"
-        : "text-[10px] uppercase font-extrabold px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800";
+        ? "text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-[#11131C] text-white"
+        : "text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-[#EEF0FF] text-[#5B5FEF]";
       
       this.elUserAvatar.src = this.currentUser.avatar || "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&q=80";
       this.elDropdownFullName.textContent = this.currentUser.name;
@@ -1772,6 +2732,7 @@ class CoachPulseApp {
       this.elUserMenuContainer.classList.add("hidden");
       this.elDropdownLinkDashboard.classList.add("hidden");
     }
+    this.updateGreeting();
     if (window.lucide) lucide.createIcons();
   }
 
@@ -1783,16 +2744,16 @@ class CoachPulseApp {
 
       if (val.startsWith("4")) {
         this.elCardBrandIcon.textContent = "VISA";
-        this.elCardBrandIcon.className = "absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-xs font-bold text-blue-400";
+        this.elCardBrandIcon.className = "absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-xs font-bold text-[#5B5FEF]";
       } else if (val.startsWith("5")) {
         this.elCardBrandIcon.textContent = "MASTERCARD";
-        this.elCardBrandIcon.className = "absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-xs font-bold text-amber-400";
+        this.elCardBrandIcon.className = "absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-xs font-bold text-amber-600";
       } else if (val.startsWith("3")) {
         this.elCardBrandIcon.textContent = "AMEX";
-        this.elCardBrandIcon.className = "absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-xs font-bold text-cyan-400";
+        this.elCardBrandIcon.className = "absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-xs font-bold text-sky-600";
       } else {
         this.elCardBrandIcon.textContent = "CARD";
-        this.elCardBrandIcon.className = "absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-xs font-bold text-slate-400";
+        this.elCardBrandIcon.className = "absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-xs font-bold text-slate-500";
       }
     });
 
@@ -1810,7 +2771,7 @@ class CoachPulseApp {
       this.elStripeCardCvc.value = "982";
       this.elStripeCardName.value = this.currentUser ? this.currentUser.name : "Alex Rivera";
       this.elCardBrandIcon.textContent = "VISA";
-      this.elCardBrandIcon.className = "absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-xs font-bold text-blue-400";
+      this.elCardBrandIcon.className = "absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-xs font-bold text-[#5B5FEF]";
       this.showToast("Stripe Test Card 4242 inserted", "info");
     });
 
@@ -1819,12 +2780,12 @@ class CoachPulseApp {
       if (code === "FIT2026" || code === "COACH15") {
         this.appliedDiscount = 15;
         this.elPromoStatusMsg.textContent = "✓ Promo Applied: $15.00 discount!";
-        this.elPromoStatusMsg.className = "text-[11px] text-emerald-400 mt-1";
+        this.elPromoStatusMsg.className = "text-[11px] text-[#5B5FEF] font-semibold mt-1";
         this.updateStripeCheckoutSummary();
         this.showToast("Promo code activated: -$15.00", "success");
       } else if (code) {
         this.elPromoStatusMsg.textContent = "Invalid code. Try FIT2026";
-        this.elPromoStatusMsg.className = "text-[11px] text-rose-400 mt-1";
+        this.elPromoStatusMsg.className = "text-[11px] text-rose-600 font-semibold mt-1";
       }
     });
 
@@ -1853,27 +2814,27 @@ class CoachPulseApp {
     const total = Math.max(0, baseAmount - discount);
 
     this.elStripeDetails.innerHTML = `
-      <div class="flex justify-between items-center text-slate-300">
-        <span>Session with <strong>${this.pendingCheckout.trainerName}</strong></span>
-        <span class="font-bold text-white">$${baseAmount.toFixed(2)}</span>
+      <div class="flex justify-between items-center text-[#11131C]">
+        <span>Session with <strong>${this.escapeHtml(this.pendingCheckout.trainerName)}</strong></span>
+        <span class="font-bold text-[#11131C] tabular-nums">$${baseAmount.toFixed(2)}</span>
       </div>
-      <div class="flex justify-between items-center text-slate-400 text-[11px]">
-        <span>Format: ${this.pendingCheckout.sessionType}</span>
-        <span>Scheduled: ${this.pendingCheckout.date}</span>
+      <div class="flex justify-between items-center text-slate-500 text-[11px]">
+        <span>Format: ${this.escapeHtml(this.pendingCheckout.sessionType)}</span>
+        <span>Scheduled: ${this.escapeHtml(this.pendingCheckout.date)}</span>
       </div>
-      <div class="flex justify-between items-center text-slate-400 text-[11px]">
+      <div class="flex justify-between items-center text-slate-500 text-[11px]">
         <span>CoachPulse Platform Fee</span>
-        <span class="text-emerald-400 font-semibold">$0.00 (Waived)</span>
+        <span class="text-[#5B5FEF] font-semibold">$0.00 (Waived)</span>
       </div>
       ${discount > 0 ? `
-        <div class="flex justify-between items-center text-emerald-400 font-bold text-xs pt-1">
+        <div class="flex justify-between items-center text-[#5B5FEF] font-bold text-xs pt-1">
           <span>Promo Discount</span>
-          <span>-$${discount.toFixed(2)}</span>
+          <span class="tabular-nums">-$${discount.toFixed(2)}</span>
         </div>
       ` : ''}
-      <div class="border-t border-slate-800 pt-2 flex justify-between items-center text-sm font-extrabold text-white">
+      <div class="border-t border-slate-200 pt-2.5 flex justify-between items-center text-sm font-bold text-[#11131C]">
         <span>Total Due Now</span>
-        <span class="text-indigo-400 text-base">$${total.toFixed(2)} USD</span>
+        <span class="text-[#5B5FEF] text-base tabular-nums">$${total.toFixed(2)} USD</span>
       </div>
     `;
 
@@ -1888,15 +2849,14 @@ class CoachPulseApp {
     btn.disabled = true;
     this.elStripePayLabel.innerHTML = `<span class="inline-block animate-spin mr-2">◌</span> Processing with Stripe...`;
 
-    const txId = "pi_3M" + Math.random().toString(36).substring(2, 10).toUpperCase();
+    let txId = "pi_3M" + Math.random().toString(36).substring(2, 10).toUpperCase();
     const chargeId = "ch_" + Math.random().toString(36).substring(2, 10).toUpperCase();
     const last4 = this.elStripeCardNumber.value.replace(/\s+/g, "").slice(-4) || "4242";
 
     if (this.isBackendOnline) {
       try {
-        await fetch(`${this.apiBaseUrl}/checkout/create-payment-intent`, {
+        const res = await this.apiFetch("/checkout/create-payment-intent", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             amount: Math.round(this.pendingCheckout.finalAmount * 100),
             trainerId: this.pendingCheckout.trainerId,
@@ -1904,6 +2864,10 @@ class CoachPulseApp {
             clientEmail: this.pendingCheckout.clientEmail
           })
         });
+        if (res.ok) {
+          const intentData = await res.json();
+          if (intentData.paymentIntentId) txId = intentData.paymentIntentId;
+        }
       } catch (err) {}
     }
 
@@ -1945,11 +2909,10 @@ class CoachPulseApp {
       this.updateCounters();
 
       if (this.isBackendOnline) {
-        fetch(`${this.apiBaseUrl}/bookings`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(bookingData)
-        }).catch(err => console.log("Backend booking sync notice:", err));
+        this.apiFetch("/receipts", { method: "POST", body: JSON.stringify(receipt) })
+          .catch(err => console.log("Backend receipt sync notice:", err));
+        this.apiFetch("/bookings", { method: "POST", body: JSON.stringify(bookingData) })
+          .catch(err => console.log("Backend booking sync notice:", err));
       }
 
       this.closeModal(this.elModalStripe);
@@ -1959,109 +2922,184 @@ class CoachPulseApp {
     }, 1400);
   }
 
-  // Booking Flow with Price Detection & Coach Availability
-  openBookingModal(trainer) {
+  // Booking Flow with Dynamic Coach Availability & Package Selection
+  parseTimeToMinutes(timeStr) {
+    const match = String(timeStr).trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+    if (!match) return 8 * 60;
+    let hours = parseInt(match[1], 10);
+    const mins = parseInt(match[2], 10);
+    const period = match[3].toUpperCase();
+    if (period === "PM" && hours !== 12) hours += 12;
+    if (period === "AM" && hours === 12) hours = 0;
+    return hours * 60 + mins;
+  }
+
+  formatMinutesToTime(totalMins) {
+    const h24 = Math.floor(totalMins / 60) % 24;
+    const m = totalMins % 60;
+    const period = h24 >= 12 ? "PM" : "AM";
+    const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+    return `${h12.toString().padStart(2, "0")}:${m.toString().padStart(2, "0")} ${period}`;
+  }
+
+  generateSlotsForDay(trainer, weekdayName, dateLabel) {
+    const avail = this.coachAvailability || DEFAULT_COACH_AVAILABILITY;
+    const dayCfg = (avail.days || []).find(d => d.day === weekdayName) || { active: true, start: "08:00 AM", end: "06:00 PM" };
+    if (!dayCfg.active) return [];
+
+    const step = (parseInt(avail.slotDuration, 10) || 60) + (parseInt(avail.bufferTime, 10) || 15);
+    const startMins = this.parseTimeToMinutes(dayCfg.start || "08:00 AM");
+    const endMins = this.parseTimeToMinutes(dayCfg.end || "06:00 PM");
+
+    const bookedSlots = new Set(
+      this.bookings
+        .filter(b => b.trainerId === trainer.id && b.date === dateLabel)
+        .map(b => b.slot)
+    );
+
+    const slots = [];
+    for (let t = startMins; t + (parseInt(avail.slotDuration, 10) || 60) <= endMins && slots.length < 9; t += step) {
+      const label = this.formatMinutesToTime(t);
+      slots.push({ label, isBooked: bookedSlots.has(label) });
+    }
+    return slots;
+  }
+
+  openBookingModal(trainer, preselectedPackage = null) {
     this.selectedBookingTrainer = trainer;
 
-    const blockedSet = new Set(this.coachAvailability?.blockedDates || []);
+    const avail = this.coachAvailability || DEFAULT_COACH_AVAILABILITY;
+    const blockedSet = new Set(avail.blockedDates || []);
+    const activeWeekdays = new Set((avail.days || []).filter(d => d.active).map(d => d.day));
     const dates = [];
     const now = new Date();
     let offset = 1;
-    while (dates.length < 5 && offset <= 21) {
+    while (dates.length < 5 && offset <= 28) {
       const d = new Date(now);
       d.setDate(d.getDate() + offset);
       const iso = d.toISOString().split("T")[0];
-      if (!blockedSet.has(iso)) {
+      const weekdayName = d.toLocaleDateString("en-US", { weekday: "long" });
+      if (!blockedSet.has(iso) && (activeWeekdays.size === 0 || activeWeekdays.has(weekdayName))) {
         dates.push({
           label: d.toLocaleDateString("en-US", { weekday: 'short', month: 'short', day: 'numeric' }),
+          weekdayName,
           val: iso
         });
       }
       offset++;
     }
 
-    const timeSlots = ["08:00 AM", "09:30 AM", "11:00 AM", "02:00 PM", "04:30 PM", "06:00 PM"];
+    const sessionOptions = [
+      { name: "Free 15-min Discovery Call", subtitle: "15 mins • $0 (Introductory)", price: 0 },
+      ...(trainer.packages && trainer.packages.length > 0
+        ? trainer.packages.map(pkg => ({
+            name: pkg.name,
+            subtitle: `${pkg.desc} • $${pkg.price} via Stripe`,
+            price: pkg.price
+          }))
+        : [{ name: "60-min 1-on-1 Workout", subtitle: `60 mins • $${trainer.rate} via Stripe`, price: trainer.rate }])
+    ];
+
+    const initialOption = sessionOptions.find(opt => opt.name === preselectedPackage) || sessionOptions[0];
+    const initialSlots = dates.length > 0 ? this.generateSlotsForDay(trainer, dates[0].weekdayName, dates[0].label) : [];
     const defaultClientName = this.escapeHtml(this.currentUser ? this.currentUser.name : "");
     const defaultClientEmail = this.escapeHtml(this.currentUser ? this.currentUser.email : "");
 
+    const renderSlotsHtml = (slotsList) => {
+      if (!slotsList || slotsList.length === 0) {
+        return `<p class="col-span-3 text-xs text-slate-500 text-center py-3">No open slots on this date.</p>`;
+      }
+      const firstOpenIdx = slotsList.findIndex(s => !s.isBooked);
+      return slotsList.map((slotObj, idx) => {
+        const isChecked = idx === (firstOpenIdx >= 0 ? firstOpenIdx : 0) && !slotObj.isBooked;
+        if (slotObj.isBooked) {
+          return `
+            <label class="border border-slate-200 bg-slate-100 text-slate-400 text-center py-2 px-2 rounded-full text-xs font-medium line-through cursor-not-allowed tabular-nums" title="Already booked">
+              ${slotObj.label}
+            </label>
+          `;
+        }
+        return `
+          <label class="border ${isChecked ? 'border-[#5B5FEF] bg-[#5B5FEF] text-white shadow-sm' : 'border-slate-200 bg-[#F6F7FB] text-slate-700'} hover:border-[#5B5FEF]/50 text-center py-2 px-2 rounded-full cursor-pointer text-xs font-semibold transition-all slot-chip tabular-nums">
+            <input type="radio" name="bookingSlot" value="${slotObj.label}" ${isChecked ? 'checked' : ''} class="hidden">
+            ${slotObj.label}
+          </label>
+        `;
+      }).join('');
+    };
+
     this.elBookingBody.innerHTML = `
       <div class="text-center mb-6">
-        <img src="${this.escapeHtml(trainer.image)}" alt="${this.escapeHtml(trainer.name)}" class="w-16 h-16 rounded-2xl object-cover mx-auto mb-3 border-2 border-emerald-500/50">
-        <h3 class="text-xl font-bold text-white">Schedule with ${this.escapeHtml(trainer.name)}</h3>
-        <p class="text-xs text-slate-400">${this.escapeHtml(trainer.title)} • $${trainer.rate}/hr</p>
+        <img src="${this.escapeHtml(trainer.image)}" alt="${this.escapeHtml(trainer.name)}" class="w-16 h-16 rounded-2xl object-cover mx-auto mb-3 ring-2 ring-[#5B5FEF]/30 shadow-sm">
+        <h3 class="text-xl font-bold text-[#11131C] tracking-tight">Schedule with ${this.escapeHtml(trainer.name)}</h3>
+        <p class="text-xs text-slate-500 mt-0.5">${this.escapeHtml(trainer.title)} • <span class="font-semibold text-[#5B5FEF] tabular-nums">$${trainer.rate}/hr</span></p>
       </div>
 
       <form id="form-booking-flow" class="space-y-5">
         <div>
-          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">1. Choose Session Format</label>
+          <label class="block text-[11px] font-bold text-[#5B5FEF] uppercase tracking-[0.08em] mb-2">1. Choose Session or Package</label>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <label class="session-type-option border border-emerald-500 bg-emerald-950/20 p-3 rounded-xl cursor-pointer flex items-center justify-between transition-all">
-              <div>
-                <div class="text-sm font-bold text-white">Free Discovery Call</div>
-                <div class="text-[11px] text-emerald-400">15 mins • $0 (Introductory)</div>
-              </div>
-              <input type="radio" name="sessionType" value="Free 15-min Discovery Call" data-price="0" checked class="text-emerald-500 focus:ring-0">
-            </label>
-
-            <label class="session-type-option border border-slate-700 bg-slate-950 p-3 rounded-xl cursor-pointer flex items-center justify-between transition-all">
-              <div>
-                <div class="text-sm font-bold text-white">1-on-1 Workout</div>
-                <div class="text-[11px] text-slate-400">60 mins • $${trainer.rate} via Stripe</div>
-              </div>
-              <input type="radio" name="sessionType" value="60-min 1-on-1 Workout" data-price="${trainer.rate}" class="text-emerald-500 focus:ring-0">
-            </label>
+            ${sessionOptions.map(opt => {
+              const isSelected = opt.name === initialOption.name;
+              return `
+                <label class="session-type-option border ${isSelected ? 'border-[#5B5FEF] bg-[#EEF0FF]' : 'border-slate-200 bg-[#F6F7FB]'} p-3 rounded-2xl cursor-pointer flex items-center justify-between gap-2 transition-all">
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold text-[#11131C] truncate">${this.escapeHtml(opt.name)}</div>
+                    <div class="text-[11px] ${opt.price === 0 ? 'text-[#5B5FEF] font-semibold' : 'text-slate-500 font-medium'} line-clamp-1">${this.escapeHtml(opt.subtitle)}</div>
+                  </div>
+                  <input type="radio" name="sessionType" value="${this.escapeHtml(opt.name)}" data-price="${opt.price}" ${isSelected ? 'checked' : ''} class="text-[#5B5FEF] focus:ring-0 flex-shrink-0">
+                </label>
+              `;
+            }).join('')}
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">2. Pick a Date</label>
+          <label class="block text-[11px] font-bold text-[#5B5FEF] uppercase tracking-[0.08em] mb-2">2. Pick an Available Date</label>
           <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
             ${dates.map((d, idx) => `
-              <label class="border ${idx === 0 ? 'border-emerald-500 bg-emerald-950/30' : 'border-slate-800 bg-slate-950'} hover:border-slate-700 text-center p-2 rounded-xl cursor-pointer transition-all date-chip">
-                <input type="radio" name="bookingDate" value="${d.label}" ${idx === 0 ? 'checked' : ''} class="hidden">
-                <span class="block text-xs font-bold text-white">${d.label.split(',')[0]}</span>
-                <span class="block text-[11px] text-slate-400">${d.label.split(',')[1] || ''}</span>
+              <label class="border ${idx === 0 ? 'border-[#5B5FEF] bg-[#EEF0FF]' : 'border-slate-200 bg-[#F6F7FB]'} hover:border-[#5B5FEF]/50 text-center p-2.5 rounded-2xl cursor-pointer transition-all date-chip">
+                <input type="radio" name="bookingDate" value="${d.label}" data-weekday="${d.weekdayName}" ${idx === 0 ? 'checked' : ''} class="hidden">
+                <span class="block text-xs font-bold text-[#11131C]">${d.label.split(',')[0]}</span>
+                <span class="block text-[11px] text-slate-500 tabular-nums">${d.label.split(',')[1] || ''}</span>
               </label>
             `).join('')}
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">3. Available Time Slots</label>
-          <div class="grid grid-cols-3 gap-2">
-            ${timeSlots.map((slot, idx) => `
-              <label class="border ${idx === 1 ? 'border-emerald-500 bg-emerald-950/30 text-emerald-300' : 'border-slate-800 bg-slate-950 text-slate-300'} hover:border-slate-700 text-center py-2 px-1 rounded-xl cursor-pointer text-xs font-semibold transition-all slot-chip">
-                <input type="radio" name="bookingSlot" value="${slot}" ${idx === 1 ? 'checked' : ''} class="hidden">
-                ${slot}
-              </label>
-            `).join('')}
+          <label class="block text-[11px] font-bold text-[#5B5FEF] uppercase tracking-[0.08em] mb-2">3. Available Time Slots <span class="font-normal normal-case text-slate-400">(${avail.slotDuration || 60}m + ${avail.bufferTime || 15}m buffer)</span></label>
+          <div id="booking-slots-grid" class="grid grid-cols-3 gap-2">
+            ${renderSlotsHtml(initialSlots)}
           </div>
         </div>
 
-        <div class="space-y-3 pt-2 border-t border-slate-800">
+        <div class="space-y-3 pt-3 border-t border-slate-100">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs text-slate-400 mb-1">Your Full Name *</label>
-              <input type="text" name="clientName" required value="${defaultClientName}" placeholder="Alex Rivera" class="w-full bg-slate-950 border border-slate-700 text-sm text-white rounded-xl px-3 py-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Your Full Name *</label>
+              <input type="text" name="clientName" required value="${defaultClientName}" placeholder="Alex Rivera" class="w-full bg-[#F4F5F9] border border-slate-200 text-sm text-[#11131C] rounded-2xl px-3.5 py-2 focus:ring-2 focus:ring-[#5B5FEF] focus:bg-white focus:outline-none">
             </div>
             <div>
-              <label class="block text-xs text-slate-400 mb-1">Email Address *</label>
-              <input type="email" name="clientEmail" required value="${defaultClientEmail}" placeholder="alex@example.com" class="w-full bg-slate-950 border border-slate-700 text-sm text-white rounded-xl px-3 py-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Email Address *</label>
+              <input type="email" name="clientEmail" required value="${defaultClientEmail}" placeholder="alex@example.com" class="w-full bg-[#F4F5F9] border border-slate-200 text-sm text-[#11131C] rounded-2xl px-3.5 py-2 focus:ring-2 focus:ring-[#5B5FEF] focus:bg-white focus:outline-none">
             </div>
           </div>
 
           <div>
-            <label class="block text-xs text-slate-400 mb-1">Your Primary Goal or Any Injuries (optional)</label>
-            <input type="text" name="clientGoal" placeholder="e.g. Fat loss, fix shoulder impingement, strength program" class="w-full bg-slate-950 border border-slate-700 text-sm text-white rounded-xl px-3 py-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Your Primary Goal or Any Injuries (optional)</label>
+            <input type="text" name="clientGoal" placeholder="e.g. Fat loss, fix shoulder impingement, strength program" class="w-full bg-[#F4F5F9] border border-slate-200 text-sm text-[#11131C] rounded-2xl px-3.5 py-2 focus:ring-2 focus:ring-[#5B5FEF] focus:bg-white focus:outline-none">
           </div>
         </div>
 
         <div class="flex items-center gap-3 pt-2">
-          <button type="button" class="btn-cancel-modal flex-1 py-3 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-sm rounded-xl transition-all">
+          <button type="button" class="btn-cancel-modal flex-1 py-3 bg-[#F1F3F8] hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-full transition-all">
             Cancel
           </button>
-          <button type="submit" id="btn-booking-next" class="flex-1 py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm rounded-xl shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center gap-2">
-            <span>Book Free Discovery Call</span>
+          <button type="submit" id="btn-booking-next" class="flex-1 py-3 bg-[#5B5FEF] hover:bg-[#4A4EE0] text-white font-semibold text-sm rounded-full shadow-md shadow-[#5B5FEF]/20 transition-all flex items-center justify-center gap-2">
+            ${initialOption.price > 0
+              ? `<span>Proceed to Checkout ($${initialOption.price})</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>`
+              : `<span>Book Free Discovery Call</span>`}
           </button>
         </div>
       </form>
@@ -2069,28 +3107,47 @@ class CoachPulseApp {
 
     const form = document.getElementById("form-booking-flow");
     const nextBtn = document.getElementById("btn-booking-next");
+    const slotsGrid = document.getElementById("booking-slots-grid");
     const typeRadios = form.querySelectorAll("input[name='sessionType']");
+
+    const bindSlotListeners = () => {
+      if (!slotsGrid) return;
+      slotsGrid.querySelectorAll("input[name='bookingSlot']").forEach(r => {
+        r.addEventListener("change", () => {
+          slotsGrid.querySelectorAll(".slot-chip").forEach(c => {
+            c.classList.remove("border-[#5B5FEF]", "bg-[#5B5FEF]", "text-white", "shadow-sm");
+            c.classList.add("border-slate-200", "bg-[#F6F7FB]", "text-slate-700");
+          });
+          const chip = r.closest(".slot-chip");
+          if (chip) {
+            chip.classList.remove("border-slate-200", "bg-[#F6F7FB]", "text-slate-700");
+            chip.classList.add("border-[#5B5FEF]", "bg-[#5B5FEF]", "text-white", "shadow-sm");
+          }
+        });
+      });
+    };
+
+    bindSlotListeners();
 
     typeRadios.forEach(r => {
       r.addEventListener("change", () => {
         form.querySelectorAll(".session-type-option").forEach(opt => {
-          opt.classList.remove("border-emerald-500", "bg-emerald-950/20");
-          opt.classList.add("border-slate-700", "bg-slate-950");
+          opt.classList.remove("border-[#5B5FEF]", "bg-[#EEF0FF]");
+          opt.classList.add("border-slate-200", "bg-[#F6F7FB]");
         });
         const parentOpt = r.closest(".session-type-option");
         if (parentOpt) {
-          parentOpt.classList.remove("border-slate-700", "bg-slate-950");
-          parentOpt.classList.add("border-emerald-500", "bg-emerald-950/20");
+          parentOpt.classList.remove("border-slate-200", "bg-[#F6F7FB]");
+          parentOpt.classList.add("border-[#5B5FEF]", "bg-[#EEF0FF]");
         }
 
         const price = parseFloat(r.dataset.price);
         if (price > 0) {
-          nextBtn.innerHTML = `<span>Proceed to Stripe Checkout ($${price})</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>`;
-          nextBtn.className = "flex-1 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-sm rounded-xl shadow-lg shadow-indigo-600/20 transition-all flex items-center justify-center gap-2";
+          nextBtn.innerHTML = `<span>Proceed to Checkout ($${price})</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>`;
         } else {
           nextBtn.innerHTML = `<span>Book Free Discovery Call</span>`;
-          nextBtn.className = "flex-1 py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm rounded-xl shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center gap-2";
         }
+        nextBtn.className = "flex-1 py-3 bg-[#5B5FEF] hover:bg-[#4A4EE0] text-white font-semibold text-sm rounded-full shadow-md shadow-[#5B5FEF]/20 transition-all flex items-center justify-center gap-2";
         if (window.lucide) lucide.createIcons();
       });
     });
@@ -2098,27 +3155,18 @@ class CoachPulseApp {
     form.querySelectorAll("input[name='bookingDate']").forEach(r => {
       r.addEventListener("change", () => {
         form.querySelectorAll(".date-chip").forEach(c => {
-          c.classList.remove("border-emerald-500", "bg-emerald-950/30");
-          c.classList.add("border-slate-800", "bg-slate-950");
+          c.classList.remove("border-[#5B5FEF]", "bg-[#EEF0FF]");
+          c.classList.add("border-slate-200", "bg-[#F6F7FB]");
         });
         const chip = r.closest(".date-chip");
         if (chip) {
-          chip.classList.remove("border-slate-800", "bg-slate-950");
-          chip.classList.add("border-emerald-500", "bg-emerald-950/30");
+          chip.classList.remove("border-slate-200", "bg-[#F6F7FB]");
+          chip.classList.add("border-[#5B5FEF]", "bg-[#EEF0FF]");
         }
-      });
-    });
-
-    form.querySelectorAll("input[name='bookingSlot']").forEach(r => {
-      r.addEventListener("change", () => {
-        form.querySelectorAll(".slot-chip").forEach(c => {
-          c.classList.remove("border-emerald-500", "bg-emerald-950/30", "text-emerald-300");
-          c.classList.add("border-slate-800", "bg-slate-950", "text-slate-300");
-        });
-        const chip = r.closest(".slot-chip");
-        if (chip) {
-          chip.classList.remove("border-slate-800", "bg-slate-950", "text-slate-300");
-          chip.classList.add("border-emerald-500", "bg-emerald-950/30", "text-emerald-300");
+        if (slotsGrid) {
+          const daySlots = this.generateSlotsForDay(trainer, r.dataset.weekday, r.value);
+          slotsGrid.innerHTML = renderSlotsHtml(daySlots);
+          bindSlotListeners();
         }
       });
     });
@@ -2128,6 +3176,11 @@ class CoachPulseApp {
       const formData = new FormData(form);
       const selectedTypeRadio = form.querySelector("input[name='sessionType']:checked");
       const price = parseFloat(selectedTypeRadio.dataset.price);
+      const chosenSlot = formData.get("bookingSlot");
+      if (!chosenSlot) {
+        this.showToast("Please pick an available time slot.", "info");
+        return;
+      }
 
       const bookingContext = {
         trainerId: trainer.id,
@@ -2175,42 +3228,42 @@ class CoachPulseApp {
   renderBookingSuccess(booking, receipt) {
     this.elBookingBody.innerHTML = `
       <div class="text-center py-6">
-        <div class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center mx-auto mb-4 animate-bounce">
+        <div class="w-16 h-16 rounded-full bg-[#EEF0FF] text-[#5B5FEF] border border-[#C7CCFE] flex items-center justify-center mx-auto mb-4 animate-bounce">
           <i data-lucide="check" class="w-8 h-8 stroke-[3]"></i>
         </div>
-        <h3 class="text-2xl font-black text-white mb-1">Session Confirmed!</h3>
-        <p class="text-sm text-slate-300">Your session with <span class="text-emerald-400 font-bold">${this.escapeHtml(booking.trainerName)}</span> is locked in.</p>
+        <h3 class="text-2xl font-bold text-[#11131C] mb-1 tracking-tight">Session Confirmed!</h3>
+        <p class="text-sm text-slate-600">Your session with <span class="text-[#5B5FEF] font-semibold">${this.escapeHtml(booking.trainerName)}</span> is locked in.</p>
 
-        <div class="mt-6 p-4 rounded-2xl bg-slate-950 border border-slate-800 text-left space-y-2.5 max-w-sm mx-auto text-xs">
+        <div class="mt-6 p-4 rounded-2xl bg-[#F6F7FB] border border-slate-200/80 text-left space-y-2.5 max-w-sm mx-auto text-xs">
           <div class="flex justify-between gap-2">
             <span class="text-slate-500">Session:</span>
-            <span class="font-bold text-white text-right">${this.escapeHtml(booking.sessionType)}</span>
+            <span class="font-semibold text-[#11131C] text-right">${this.escapeHtml(booking.sessionType)}</span>
           </div>
           <div class="flex justify-between gap-2">
             <span class="text-slate-500">Scheduled Date:</span>
-            <span class="font-bold text-white text-right">${this.escapeHtml(booking.date)} at ${this.escapeHtml(booking.slot)}</span>
+            <span class="font-semibold text-[#11131C] text-right tabular-nums">${this.escapeHtml(booking.date)} at ${this.escapeHtml(booking.slot)}</span>
           </div>
           <div class="flex justify-between gap-2">
             <span class="text-slate-500">Payment:</span>
-            <span class="font-bold ${receipt ? 'text-indigo-400' : 'text-emerald-400'} text-right">${this.escapeHtml(booking.paymentStatus)}</span>
+            <span class="font-bold text-[#5B5FEF] text-right">${this.escapeHtml(booking.paymentStatus)}</span>
           </div>
           ${receipt ? `
             <div class="flex justify-between gap-2">
               <span class="text-slate-500">Stripe Ref:</span>
-              <span class="font-mono text-slate-300">${this.escapeHtml(receipt.transactionId)}</span>
+              <span class="font-mono text-slate-700">${this.escapeHtml(receipt.transactionId)}</span>
             </div>
           ` : ''}
           <div class="flex justify-between gap-2">
             <span class="text-slate-500">Client:</span>
-            <span class="text-slate-300 text-right">${this.escapeHtml(booking.clientName)} (${this.escapeHtml(booking.clientEmail)})</span>
+            <span class="text-slate-700 text-right">${this.escapeHtml(booking.clientName)} (${this.escapeHtml(booking.clientEmail)})</span>
           </div>
         </div>
 
         <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
-          <button id="btn-view-bookings-after" type="button" class="w-full sm:w-auto px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-semibold transition-colors">
+          <button id="btn-view-bookings-after" type="button" class="w-full sm:w-auto px-5 py-2.5 bg-white border border-[#5B5FEF]/40 hover:bg-[#EEF0FF] text-[#5B5FEF] rounded-full text-xs font-semibold transition-colors">
             View All Bookings
           </button>
-          <button id="btn-download-ics" type="button" class="w-full sm:w-auto px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5">
+          <button id="btn-download-ics" type="button" class="w-full sm:w-auto px-5 py-2.5 bg-[#5B5FEF] hover:bg-[#4A4EE0] text-white rounded-full text-xs font-semibold transition-all flex items-center justify-center gap-1.5 shadow-sm">
             <i data-lucide="calendar-plus" class="w-4 h-4"></i> Add to Calendar (.ics)
           </button>
         </div>
@@ -2233,27 +3286,27 @@ class CoachPulseApp {
   renderReceiptsList() {
     if (this.receipts.length === 0) {
       this.elReceiptsList.innerHTML = `
-        <div class="text-center py-16 text-slate-400">
-          <i data-lucide="receipt" class="w-12 h-12 mx-auto mb-3 text-slate-600"></i>
-          <p class="text-sm font-semibold text-white">No payment receipts yet</p>
+        <div class="text-center py-16 text-slate-500">
+          <i data-lucide="receipt" class="w-12 h-12 mx-auto mb-3 text-slate-300"></i>
+          <p class="text-sm font-semibold text-[#11131C]">No payment receipts yet</p>
           <p class="text-xs text-slate-500 mt-1">Paid workouts via Stripe will generate transaction invoices here.</p>
         </div>
       `;
     } else {
       this.elReceiptsList.innerHTML = this.receipts.map((r) => `
-        <div class="p-4 bg-slate-950 border border-slate-800 rounded-2xl relative space-y-2">
+        <div class="p-4 bg-white border border-slate-200/80 rounded-2xl relative space-y-2 shadow-sm">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-white">${r.trainerName}</span>
-            <span class="text-xs font-black text-indigo-400">$${r.amount.toFixed(2)} USD</span>
+            <span class="text-xs font-bold text-[#11131C]">${this.escapeHtml(r.trainerName)}</span>
+            <span class="text-xs font-bold text-[#5B5FEF] tabular-nums">$${r.amount.toFixed(2)} USD</span>
           </div>
-          <p class="text-[11px] text-slate-400">${r.sessionType}</p>
-          <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[10px] text-slate-500 font-mono">
-            <span>${r.cardBrand} •••• ${r.last4}</span>
-            <span>${r.transactionId}</span>
+          <p class="text-[11px] text-slate-500">${this.escapeHtml(r.sessionType)}</p>
+          <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400 font-mono">
+            <span>${this.escapeHtml(r.cardBrand)} •••• ${this.escapeHtml(r.last4)}</span>
+            <span>${this.escapeHtml(r.transactionId)}</span>
           </div>
           <div class="flex items-center justify-between text-[11px] pt-1">
-            <span class="text-slate-400">${r.date}</span>
-            <span class="text-emerald-400 font-bold flex items-center gap-1">
+            <span class="text-slate-500">${this.escapeHtml(r.date)}</span>
+            <span class="text-emerald-600 font-semibold flex items-center gap-1">
               <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Paid
             </span>
           </div>
@@ -2290,18 +3343,18 @@ class CoachPulseApp {
       `;
     } else {
       this.elCoachSessionsTbody.innerHTML = coachBookings.map(b => `
-        <tr class="hover:bg-slate-800/40 transition-colors">
-          <td class="p-3.5 font-bold text-white">${b.clientName}</td>
-          <td class="p-3.5 text-slate-300">${b.sessionType}</td>
-          <td class="p-3.5 text-slate-300">${b.date} • ${b.slot}</td>
-          <td class="p-3.5 text-slate-400 max-w-[180px] truncate">${b.clientGoal}</td>
+        <tr class="hover:bg-[#F7F8FC] transition-colors">
+          <td class="p-3.5 font-semibold text-[#11131C]">${this.escapeHtml(b.clientName)}</td>
+          <td class="p-3.5 text-slate-600">${this.escapeHtml(b.sessionType)}</td>
+          <td class="p-3.5 text-slate-600 tabular-nums">${this.escapeHtml(b.date)} • ${this.escapeHtml(b.slot)}</td>
+          <td class="p-3.5 text-slate-500 max-w-[180px] truncate">${this.escapeHtml(b.clientGoal)}</td>
           <td class="p-3.5">
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${b.paymentStatus.includes('Paid') ? 'bg-indigo-950 text-indigo-400 border border-indigo-800' : 'bg-emerald-950 text-emerald-400 border border-emerald-800'}">
-              ${b.paymentStatus}
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${b.paymentStatus.includes('Paid') ? 'bg-[#EEF0FF] text-[#5B5FEF]' : 'bg-emerald-50 text-emerald-700'}">
+              ${this.escapeHtml(b.paymentStatus)}
             </span>
           </td>
           <td class="p-3.5 text-right">
-            <button class="px-2.5 py-1 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[10px] font-bold rounded-lg btn-start-coach-session" data-booking-id="${b.id}">
+            <button class="px-3 py-1 bg-[#5B5FEF] hover:bg-[#4A4EE0] text-white text-[10px] font-semibold rounded-full btn-start-coach-session transition-colors" data-booking-id="${b.id}">
               Start Video
             </button>
           </td>
@@ -2321,7 +3374,50 @@ class CoachPulseApp {
     }
 
     this.renderAvailabilitySettings();
+    const calInput = document.getElementById("coach-macro-calories");
+    const proInput = document.getElementById("coach-macro-protein");
+    const carbInput = document.getElementById("coach-macro-carbs");
+    const fatInput = document.getElementById("coach-macro-fats");
+    if (calInput) calInput.value = this.nutrition.caloriesTarget;
+    if (proInput) proInput.value = this.nutrition.proteinTarget;
+    if (carbInput) carbInput.value = this.nutrition.carbsTarget;
+    if (fatInput) fatInput.value = this.nutrition.fatsTarget;
+
     this.openModal(this.elModalDashboard);
+    if (window.lucide) lucide.createIcons();
+  }
+
+  openInfoSheet(topic) {
+    const contentMap = {
+      verification: {
+        eyebrow: "CoachPulse Standards",
+        title: "Trainer Verification",
+        body: "<p>Every coach listed on CoachPulse undergoes credential verification for nationally accredited fitness certifications (NSCA-CSCS, NASM-CPT, ACE, ISSA, USAW, or E-RYT).</p><p>Identity, coaching history, and active CPR/AED certifications are reviewed before a coach profile goes live in the marketplace.</p>"
+      },
+      safety: {
+        eyebrow: "Health & Safety",
+        title: "Safety Standards",
+        body: "<p>All training blocks include movement screening and discovery consultations so coaches adapt exercises around existing injuries or mobility restrictions.</p><p>In-person sessions take place at vetted partner gyms or approved public training spaces, and Live Virtual Rooms run over encrypted streams.</p>"
+      },
+      privacy: {
+        eyebrow: "Data Protection",
+        title: "Privacy Policy",
+        body: "<p>Your workout logs, body metrics, messages, and bookings are stored locally in your browser in Client Mode, or transmitted over HTTPS when connected to your backend server.</p><p>Payment card data is tokenized directly through Stripe and is never stored on CoachPulse servers.</p>"
+      },
+      terms: {
+        eyebrow: "Platform Guidelines",
+        title: "Terms of Service",
+        body: "<p>Discovery calls are complimentary. Paid 1-on-1 sessions and multi-session packages are held in escrow and may be rescheduled or cancelled up to 12 hours prior at no charge.</p><p>Fitness coaching is educational and does not replace licensed medical advice.</p>"
+      }
+    };
+    const info = contentMap[topic] || contentMap.verification;
+    const eyebrowEl = document.getElementById("info-sheet-eyebrow");
+    const titleEl = document.getElementById("info-sheet-title");
+    const bodyEl = document.getElementById("info-sheet-body");
+    if (eyebrowEl) eyebrowEl.textContent = info.eyebrow;
+    if (titleEl) titleEl.textContent = info.title;
+    if (bodyEl) bodyEl.innerHTML = info.body;
+    this.openModal(this.elModalInfoSheet);
     if (window.lucide) lucide.createIcons();
   }
 
@@ -2356,41 +3452,41 @@ class CoachPulseApp {
   renderBookingsList() {
     if (this.bookings.length === 0) {
       this.elBookingsList.innerHTML = `
-        <div class="text-center py-16 text-slate-400">
-          <i data-lucide="calendar-x" class="w-12 h-12 mx-auto mb-3 text-slate-600"></i>
-          <p class="text-sm font-semibold text-white">No active appointments yet</p>
+        <div class="text-center py-16 text-slate-500">
+          <i data-lucide="calendar-x" class="w-12 h-12 mx-auto mb-3 text-slate-300"></i>
+          <p class="text-sm font-semibold text-[#11131C]">No active appointments yet</p>
           <p class="text-xs text-slate-500 mt-1">Select a trainer from the catalog to book a session.</p>
         </div>
       `;
     } else {
       this.elBookingsList.innerHTML = this.bookings.map((b) => `
-        <div class="p-4 bg-slate-950 border border-slate-800 rounded-2xl relative group space-y-3">
+        <div class="p-4 bg-white border border-slate-200/80 rounded-3xl relative group space-y-3 shadow-sm">
           <div class="flex items-start gap-3">
-            <img src="${b.trainerImage}" alt="${b.trainerName}" class="w-12 h-12 rounded-xl object-cover border border-slate-700">
+            <img src="${this.escapeHtml(b.trainerImage)}" alt="${this.escapeHtml(b.trainerName)}" class="w-12 h-12 rounded-2xl object-cover border border-slate-200">
             <div class="flex-grow">
-              <div class="flex items-center justify-between">
-                <h4 class="text-sm font-bold text-white">${b.trainerName}</h4>
-                <span class="text-[10px] font-bold ${b.paymentStatus && b.paymentStatus.includes('Paid') ? 'text-indigo-400 bg-indigo-950/80 px-2 py-0.5 rounded border border-indigo-900' : 'text-emerald-400'}">
-                  ${b.paymentStatus || 'Confirmed'}
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-sm font-bold text-[#11131C]">${this.escapeHtml(b.trainerName)}</h4>
+                <span class="text-[10px] font-semibold ${b.paymentStatus && b.paymentStatus.includes('Paid') ? 'text-[#5B5FEF] bg-[#EEF0FF] px-2.5 py-0.5 rounded-full' : 'text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full'}">
+                  ${this.escapeHtml(b.paymentStatus || 'Confirmed')}
                 </span>
               </div>
-              <p class="text-xs text-slate-300 font-semibold mt-0.5">${b.sessionType}</p>
-              <div class="mt-2 text-xs text-slate-400 flex items-center gap-1.5">
-                <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i>
-                <span>${b.date} • ${b.slot}</span>
+              <p class="text-xs text-slate-600 font-medium mt-0.5">${this.escapeHtml(b.sessionType)}</p>
+              <div class="mt-2 text-xs text-slate-500 flex items-center gap-1.5 tabular-nums">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-[#5B5FEF]"></i>
+                <span>${this.escapeHtml(b.date)} • ${this.escapeHtml(b.slot)}</span>
               </div>
             </div>
-            <button class="p-1 text-slate-500 hover:text-rose-400 transition-colors" data-action="cancel-booking" data-id="${b.id}" title="Cancel booking">
+            <button class="p-1 text-slate-400 hover:text-rose-500 transition-colors" data-action="cancel-booking" data-id="${b.id}" title="Cancel booking">
               <i data-lucide="trash-2" class="w-4 h-4"></i>
             </button>
           </div>
 
           <!-- Session Action Buttons -->
-          <div class="pt-2 border-t border-slate-800/80 flex items-center gap-2">
-            <button class="flex-1 py-1.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 btn-join-virtual-room" data-booking-id="${b.id}">
+          <div class="pt-2.5 border-t border-slate-100 flex items-center gap-2">
+            <button class="flex-1 py-2 bg-[#5B5FEF] hover:bg-[#4A4EE0] text-white text-xs font-semibold rounded-full transition-all flex items-center justify-center gap-1.5 btn-join-virtual-room shadow-sm" data-booking-id="${b.id}">
               <i data-lucide="video" class="w-3.5 h-3.5"></i> Launch Live Room
             </button>
-            <button class="py-1.5 px-3 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl transition-colors btn-open-review" data-trainer-name="${b.trainerName}">
+            <button class="py-2 px-4 bg-white border border-[#5B5FEF]/40 hover:bg-[#EEF0FF] text-[#5B5FEF] text-xs font-semibold rounded-full transition-colors btn-open-review" data-trainer-name="${this.escapeHtml(b.trainerName)}">
               Review
             </button>
           </div>
@@ -2402,6 +3498,10 @@ class CoachPulseApp {
           const id = btn.dataset.id;
           this.bookings = this.bookings.filter(item => item.id !== id);
           this.saveData("coachpulse_bookings", this.bookings);
+          if (this.isBackendOnline) {
+            this.apiFetch(`/bookings/${encodeURIComponent(id)}`, { method: "DELETE" })
+              .catch(err => console.log("Backend booking delete notice:", err));
+          }
           this.updateCounters();
           this.renderBookingsList();
           this.showToast("Booking cancelled", "info");
@@ -2435,38 +3535,38 @@ class CoachPulseApp {
   openProfileModal(trainer) {
     this.elProfileContent.innerHTML = `
       <div class="relative">
-        <div class="h-44 sm:h-52 w-full bg-gradient-to-r from-slate-800 via-emerald-950/40 to-slate-900 relative overflow-hidden">
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+        <div class="h-44 sm:h-52 w-full bg-gradient-to-br from-[#5B5FEF] via-[#4A4EE0] to-[#11131C] relative overflow-hidden">
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(255,255,255,0.18),transparent_55%)]"></div>
         </div>
 
         <div class="px-6 pb-8 pt-0 relative -mt-16 sm:-mt-20">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div class="flex items-end gap-4">
-              <img src="${trainer.image}" alt="${trainer.name}" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover border-4 border-slate-900 shadow-xl">
+              <img src="${this.escapeHtml(trainer.image)}" alt="${this.escapeHtml(trainer.name)}" class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl object-cover border-4 border-white shadow-xl bg-white">
               <div class="pb-1">
-                <div class="flex items-center gap-2">
-                  <h2 class="text-2xl font-black text-white">${trainer.name}</h2>
-                  <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-xs px-2.5 py-0.5 rounded-full font-bold flex items-center gap-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 class="text-2xl font-bold text-[#11131C] tracking-tight">${this.escapeHtml(trainer.name)}</h2>
+                  <span class="bg-[#EEF0FF] text-[#5B5FEF] border border-[#D8DCFE] text-[11px] px-2.5 py-0.5 rounded-full font-semibold flex items-center gap-1">
                     <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Vetted Coach
                   </span>
                 </div>
-                <p class="text-sm text-slate-300 font-medium">${trainer.title}</p>
-                <div class="flex items-center gap-3 mt-1.5 text-xs text-slate-400">
-                  <span class="flex items-center gap-1 text-amber-400 font-bold">
+                <p class="text-sm text-slate-600 font-medium">${this.escapeHtml(trainer.title)}</p>
+                <div class="flex items-center gap-3 mt-1.5 text-xs text-slate-500">
+                  <span class="flex items-center gap-1 text-[#11131C] font-bold tabular-nums">
                     <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i> ${trainer.rating} (${trainer.reviewCount} reviews)
                   </span>
                   <span>•</span>
-                  <span><i data-lucide="map-pin" class="w-3.5 h-3.5 inline mr-1 text-slate-500"></i>${trainer.location}</span>
+                  <span><i data-lucide="map-pin" class="w-3.5 h-3.5 inline mr-1 text-[#5B5FEF]"></i>${this.escapeHtml(trainer.location)}</span>
                 </div>
               </div>
             </div>
 
-            <div class="flex items-center gap-3 sm:self-end">
-              <button id="modal-profile-chat" class="p-3 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl transition-colors">
+            <div class="flex items-center gap-2.5 sm:self-end">
+              <button id="modal-profile-chat" class="p-3 bg-[#F1F3F8] hover:bg-slate-200 text-[#11131C] rounded-full transition-colors">
                 <i data-lucide="message-square" class="w-5 h-5"></i>
               </button>
-              <button id="modal-profile-book" class="px-5 py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm rounded-xl shadow-lg shadow-emerald-500/20 transition-all flex items-center gap-2">
-                <i data-lucide="calendar" class="w-4 h-4 stroke-[2.5]"></i> Book Session ($${trainer.rate}/hr)
+              <button id="modal-profile-book" class="px-5 py-3 bg-[#5B5FEF] hover:bg-[#4A4EE0] text-white font-semibold text-sm rounded-full shadow-md shadow-[#5B5FEF]/25 transition-all flex items-center gap-2 tabular-nums">
+                <i data-lucide="calendar" class="w-4 h-4 stroke-[2.25]"></i> Book Session ($${trainer.rate}/hr)
               </button>
             </div>
           </div>
@@ -2474,23 +3574,23 @@ class CoachPulseApp {
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
             <div class="md:col-span-2 space-y-6">
               <div>
-                <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">About & Background</h4>
-                <p class="text-sm text-slate-300 leading-relaxed">${trainer.bio}</p>
+                <h4 class="text-[11px] font-bold uppercase tracking-[0.08em] text-[#5B5FEF] mb-2">About &amp; Background</h4>
+                <p class="text-sm text-slate-600 leading-relaxed">${this.escapeHtml(trainer.bio)}</p>
               </div>
 
               <div>
-                <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">Training Philosophy</h4>
-                <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800 text-sm text-slate-300 italic border-l-4 border-l-emerald-500">
-                  "${trainer.philosophy}"
+                <h4 class="text-[11px] font-bold uppercase tracking-[0.08em] text-[#5B5FEF] mb-2">Training Philosophy</h4>
+                <div class="p-4 rounded-2xl bg-[#F6F7FB] border border-slate-200/80 text-sm text-slate-700 italic border-l-4 border-l-[#5B5FEF]">
+                  "${this.escapeHtml(trainer.philosophy)}"
                 </div>
               </div>
 
               <div>
-                <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2.5">Accreditations & Certifications</h4>
+                <h4 class="text-[11px] font-bold uppercase tracking-[0.08em] text-[#5B5FEF] mb-2.5">Accreditations &amp; Certifications</h4>
                 <div class="flex flex-wrap gap-2">
                   ${trainer.certifications.map(c => `
-                    <div class="flex items-center gap-1.5 px-3 py-1.5 bg-slate-950 border border-slate-800 rounded-lg text-xs font-semibold text-slate-200">
-                      <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i> ${c}
+                    <div class="flex items-center gap-1.5 px-3 py-1.5 bg-[#F6F7FB] border border-slate-200 rounded-full text-xs font-semibold text-[#11131C]">
+                      <i data-lucide="shield-check" class="w-4 h-4 text-[#5B5FEF]"></i> ${this.escapeHtml(c)}
                     </div>
                   `).join('')}
                 </div>
@@ -2498,25 +3598,25 @@ class CoachPulseApp {
 
               <div>
                 <div class="flex items-center justify-between mb-3">
-                  <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-400">Client Reviews (${trainer.reviews ? trainer.reviews.length : 0})</h4>
-                  <button id="btn-write-review-profile" class="text-xs text-emerald-400 hover:text-emerald-300 font-bold">
+                  <h4 class="text-[11px] font-bold uppercase tracking-[0.08em] text-[#5B5FEF]">Client Reviews (${trainer.reviews ? trainer.reviews.length : 0})</h4>
+                  <button id="btn-write-review-profile" class="text-xs text-[#5B5FEF] hover:text-[#4A4EE0] font-semibold">
                     + Write Review
                   </button>
                 </div>
                 <div class="space-y-3">
                   ${trainer.reviews ? trainer.reviews.map(rev => `
-                    <div class="p-4 bg-slate-950/70 border border-slate-800/80 rounded-xl">
+                    <div class="p-4 bg-[#F6F7FB] border border-slate-200/80 rounded-2xl">
                       <div class="flex items-center justify-between mb-1.5">
                         <div class="flex items-center gap-2">
-                          <span class="font-bold text-sm text-white">${rev.author}</span>
-                          <span class="text-[11px] text-emerald-400 font-medium bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-900/50">Verified Client</span>
+                          <span class="font-bold text-sm text-[#11131C]">${this.escapeHtml(rev.author)}</span>
+                          <span class="text-[11px] text-[#5B5FEF] font-semibold bg-[#EEF0FF] px-2.5 py-0.5 rounded-full">Verified Client</span>
                         </div>
-                        <span class="text-xs text-slate-500">${rev.date}</span>
+                        <span class="text-xs text-slate-400">${this.escapeHtml(rev.date)}</span>
                       </div>
                       <div class="flex items-center gap-1 mb-2">
                         ${Array(rev.rating).fill('<i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>').join('')}
                       </div>
-                      <p class="text-xs text-slate-300 leading-relaxed">${rev.comment}</p>
+                      <p class="text-xs text-slate-600 leading-relaxed">${this.escapeHtml(rev.comment)}</p>
                     </div>
                   `).join('') : '<p class="text-xs text-slate-500">No client reviews yet.</p>'}
                 </div>
@@ -2524,35 +3624,38 @@ class CoachPulseApp {
             </div>
 
             <div class="space-y-4">
-              <div class="p-5 bg-slate-950 border border-slate-800 rounded-2xl">
-                <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4 flex items-center justify-between">
+              <div class="p-5 bg-[#F6F7FB] border border-slate-200/80 rounded-3xl">
+                <h4 class="text-xs font-bold uppercase tracking-[0.06em] text-[#11131C] mb-4 flex items-center justify-between">
                   <span>Coaching Packages</span>
-                  <span class="text-emerald-400 font-bold">$${trainer.rate}/hr</span>
+                  <span class="text-[#5B5FEF] font-bold tabular-nums">$${trainer.rate}/hr</span>
                 </h4>
 
                 <div class="space-y-3">
                   ${trainer.packages ? trainer.packages.map(pkg => `
-                    <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 transition-colors">
-                      <div class="flex items-center justify-between font-bold text-sm text-white mb-1">
-                        <span>${pkg.name}</span>
-                        <span class="text-indigo-400">$${pkg.price}</span>
+                    <div class="p-3.5 rounded-2xl bg-white border border-slate-200 hover:border-[#5B5FEF]/50 transition-colors shadow-sm">
+                      <div class="flex items-center justify-between font-bold text-sm text-[#11131C] mb-1">
+                        <span>${this.escapeHtml(pkg.name)}</span>
+                        <span class="text-[#5B5FEF] tabular-nums">$${pkg.price}</span>
                       </div>
-                      <p class="text-xs text-slate-400">${pkg.desc}</p>
+                      <p class="text-xs text-slate-500 mb-2.5">${this.escapeHtml(pkg.desc)}</p>
+                      <button type="button" class="btn-book-package w-full py-1.5 rounded-full bg-[#EEF0FF] hover:bg-[#5B5FEF] text-[#5B5FEF] hover:text-white text-[11px] font-semibold transition-colors" data-package-name="${this.escapeHtml(pkg.name)}">
+                        Select Package ($${pkg.price})
+                      </button>
                     </div>
                   `).join('') : ''}
                 </div>
 
-                <div class="mt-5 pt-4 border-t border-slate-800 text-center">
-                  <p class="text-xs text-slate-400 mb-3">All new clients are eligible for a free 15-minute consultation</p>
-                  <button id="modal-package-book-btn" class="w-full py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-xl transition-all">
+                <div class="mt-5 pt-4 border-t border-slate-200 text-center">
+                  <p class="text-xs text-slate-500 mb-3">All new clients are eligible for a free 15-minute consultation</p>
+                  <button id="modal-package-book-btn" class="w-full py-2.5 bg-[#5B5FEF] hover:bg-[#4A4EE0] text-white font-semibold text-xs rounded-full transition-all shadow-sm">
                     Book Discovery Session
                   </button>
                 </div>
               </div>
 
-              <div class="p-4 bg-slate-950/40 border border-slate-800/80 rounded-xl space-y-2 text-xs text-slate-400">
-                <div class="flex items-center gap-2 text-slate-300 font-semibold">
-                  <i data-lucide="lock" class="w-4 h-4 text-emerald-400"></i> CoachPulse Protection
+              <div class="p-4 bg-[#F6F7FB] border border-slate-200/80 rounded-2xl space-y-2 text-xs text-slate-500">
+                <div class="flex items-center gap-2 text-[#11131C] font-semibold">
+                  <i data-lucide="lock" class="w-4 h-4 text-[#5B5FEF]"></i> CoachPulse Protection
                 </div>
                 <p>Sessions can be rescheduled or cancelled up to 12 hours prior at no charge.</p>
               </div>
@@ -2572,6 +3675,14 @@ class CoachPulseApp {
     document.getElementById("modal-package-book-btn").addEventListener("click", () => {
       this.closeModal(this.elModalProfile);
       this.openBookingModal(trainer);
+    });
+
+    this.elProfileContent.querySelectorAll(".btn-book-package").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const pkgName = btn.dataset.packageName;
+        this.closeModal(this.elModalProfile);
+        this.openBookingModal(trainer, pkgName);
+      });
     });
 
     document.getElementById("modal-profile-chat").addEventListener("click", () => {
@@ -2617,8 +3728,8 @@ class CoachPulseApp {
         <div class="flex ${isClient ? 'justify-end' : 'justify-start'}">
           <div class="max-w-[80%] rounded-2xl px-4 py-2.5 text-xs leading-relaxed ${
             isClient 
-              ? 'bg-emerald-500 text-slate-950 font-medium rounded-br-sm' 
-              : 'bg-slate-800 text-slate-200 border border-slate-700/60 rounded-bl-sm'
+              ? 'bg-[#5B5FEF] text-white font-medium rounded-br-sm shadow-sm' 
+              : 'bg-white text-[#11131C] border border-slate-200 rounded-bl-sm shadow-sm'
           }">
             ${this.escapeHtml(msg.text)}
           </div>
@@ -2637,6 +3748,13 @@ class CoachPulseApp {
     this.saveData("coachpulse_chats", this.chatHistories);
     this.renderChatMessages();
 
+    if (this.isBackendOnline) {
+      this.apiFetch(`/chats/${encodeURIComponent(trainer.id)}`, {
+        method: "POST",
+        body: JSON.stringify({ from: "client", text })
+      }).catch(() => {});
+    }
+
     setTimeout(() => {
       let reply = `Thanks for reaching out! I'd love to help you with that. We can definitely cover that during our first consultation or customize a weekly routine around your schedule.`;
 
@@ -2652,6 +3770,13 @@ class CoachPulseApp {
       this.chatHistories[trainer.id].push({ from: "coach", text: reply });
       this.saveData("coachpulse_chats", this.chatHistories);
       this.renderChatMessages();
+
+      if (this.isBackendOnline) {
+        this.apiFetch(`/chats/${encodeURIComponent(trainer.id)}`, {
+          method: "POST",
+          body: JSON.stringify({ from: "coach", text: reply })
+        }).catch(() => {});
+      }
     }, 1200);
   }
 
@@ -2755,74 +3880,74 @@ class CoachPulseApp {
       const isSaved = this.savedTrainerIds.includes(trainer.id);
       
       const modeBadge = {
-        "in-person": '<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-400 bg-emerald-950/80 border border-emerald-800/80 px-2 py-0.5 rounded-full"><i data-lucide="map-pin" class="w-3 h-3"></i> In-Person</span>',
-        "online": '<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-cyan-400 bg-cyan-950/80 border border-cyan-800/80 px-2 py-0.5 rounded-full"><i data-lucide="video" class="w-3 h-3"></i> Live Online</span>',
-        "hybrid": '<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-300 bg-teal-950/80 border border-teal-800/80 px-2 py-0.5 rounded-full"><i data-lucide="repeat" class="w-3 h-3"></i> In-Person & Online</span>'
+        "in-person": '<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5B5FEF] bg-[#EEF0FF] border border-[#D8DCFE] px-2.5 py-0.5 rounded-full"><i data-lucide="map-pin" class="w-3 h-3"></i> In-Person</span>',
+        "online": '<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#11131C] bg-[#F1F3F8] border border-slate-200 px-2.5 py-0.5 rounded-full"><i data-lucide="video" class="w-3 h-3 text-[#5B5FEF]"></i> Live Online</span>',
+        "hybrid": '<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#4A4EE0] bg-[#EEF0FF] border border-[#D8DCFE] px-2.5 py-0.5 rounded-full"><i data-lucide="repeat" class="w-3 h-3"></i> In-Person &amp; Online</span>'
       }[trainer.mode] || '';
 
       return `
-        <article class="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden card-hover-effect flex flex-col justify-between relative group">
+        <article class="bg-white border border-slate-200/90 rounded-3xl overflow-hidden card-hover-effect flex flex-col justify-between relative group shadow-[0_4px_20px_rgba(17,19,28,0.04)]">
           <div class="p-5">
             <div class="flex items-start gap-4">
               <div class="relative flex-shrink-0">
-                <img src="${this.escapeHtml(trainer.image)}" alt="${this.escapeHtml(trainer.name)}" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-slate-700/80 group-hover:border-emerald-500/60 transition-colors">
-                <span class="absolute -bottom-1 -right-1 bg-emerald-500 text-slate-950 p-1 rounded-full shadow-md" title="Verified Credential">
-                  <i data-lucide="badge-check" class="w-3.5 h-3.5 stroke-[3]"></i>
+                <img src="${this.escapeHtml(trainer.image)}" alt="${this.escapeHtml(trainer.name)}" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-slate-200 group-hover:border-[#5B5FEF]/50 transition-colors">
+                <span class="absolute -bottom-1 -right-1 bg-[#11131C] text-white p-1 rounded-full shadow-md ring-2 ring-white" title="Verified Credential">
+                  <i data-lucide="badge-check" class="w-3.5 h-3.5 stroke-[2.5]"></i>
                 </span>
               </div>
 
               <div class="flex-grow min-w-0">
                 <div class="flex items-center justify-between gap-1">
-                  <h3 class="font-bold text-lg text-white truncate cursor-pointer hover:text-emerald-400 transition-colors" data-action="view-profile" data-id="${trainer.id}">
-                    ${trainer.name}
+                  <h3 class="font-bold text-lg text-[#11131C] tracking-tight truncate cursor-pointer hover:text-[#5B5FEF] transition-colors" data-action="view-profile" data-id="${trainer.id}">
+                    ${this.escapeHtml(trainer.name)}
                   </h3>
-                  <button class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800/80 transition-colors" data-action="toggle-save" data-id="${trainer.id}" title="${isSaved ? 'Remove from saved' : 'Save coach'}">
+                  <button class="p-1.5 rounded-full text-slate-400 hover:text-rose-500 hover:bg-rose-50 transition-colors" data-action="toggle-save" data-id="${trainer.id}" title="${isSaved ? 'Remove from saved' : 'Save coach'}">
                     <i data-lucide="heart" class="w-5 h-5 ${isSaved ? 'fill-rose-500 text-rose-500' : ''}"></i>
                   </button>
                 </div>
 
-                <p class="text-xs text-slate-400 mt-0.5 line-clamp-1">${trainer.title}</p>
+                <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">${this.escapeHtml(trainer.title)}</p>
 
                 <div class="flex items-center gap-3 mt-2 text-xs">
-                  <span class="inline-flex items-center gap-1 font-bold text-amber-400">
+                  <span class="inline-flex items-center gap-1 font-bold text-[#11131C] tabular-nums">
                     <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i> ${trainer.rating}
                     <span class="font-normal text-slate-400">(${trainer.reviewCount})</span>
                   </span>
-                  <span class="text-slate-600">•</span>
-                  <span class="text-white font-extrabold text-sm">$${trainer.rate}<span class="text-xs font-normal text-slate-400">/hr</span></span>
+                  <span class="text-slate-300">•</span>
+                  <span class="text-[#11131C] font-bold text-sm tabular-nums">$${trainer.rate}<span class="text-xs font-normal text-slate-400">/hr</span></span>
                 </div>
               </div>
             </div>
 
             <div class="mt-4 flex flex-wrap items-center gap-2">
               ${modeBadge}
-              <span class="text-[11px] text-slate-400 flex items-center gap-1 truncate max-w-[200px]">
-                <i data-lucide="navigation" class="w-3 h-3 text-slate-500"></i> ${trainer.location}
+              <span class="text-[11px] text-slate-500 flex items-center gap-1 truncate max-w-[200px]">
+                <i data-lucide="navigation" class="w-3 h-3 text-slate-400"></i> ${this.escapeHtml(trainer.location)}
               </span>
             </div>
 
             <div class="mt-3 flex flex-wrap gap-1.5">
               ${trainer.certifications.slice(0, 2).map(c => `
-                <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 bg-slate-800 text-slate-300 rounded-md border border-slate-700/60">
-                  ${c}
+                <span class="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 bg-[#F6F7FB] text-slate-600 rounded-full border border-slate-200/80">
+                  ${this.escapeHtml(c)}
                 </span>
               `).join('')}
               ${trainer.certifications.length > 2 ? `<span class="text-[10px] text-slate-400 self-center">+${trainer.certifications.length - 2} more</span>` : ''}
             </div>
 
-            <p class="mt-3 text-xs text-slate-300/90 leading-relaxed line-clamp-2">
-              ${trainer.bio}
+            <p class="mt-3 text-xs text-slate-600 leading-relaxed line-clamp-2">
+              ${this.escapeHtml(trainer.bio)}
             </p>
           </div>
 
-          <div class="p-4 bg-slate-950/60 border-t border-slate-800/80 flex items-center gap-2">
-            <button class="flex-1 py-2.5 px-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-xl shadow-md shadow-emerald-500/10 transition-all flex items-center justify-center gap-1.5" data-action="book" data-id="${trainer.id}">
-              <i data-lucide="calendar" class="w-3.5 h-3.5 stroke-[2.5]"></i> Book Session
+          <div class="p-4 bg-[#F9FAFD] border-t border-slate-100 flex items-center gap-2">
+            <button class="flex-1 py-2.5 px-4 bg-[#5B5FEF] hover:bg-[#4A4EE0] text-white font-semibold text-xs rounded-full shadow-sm shadow-[#5B5FEF]/20 transition-all flex items-center justify-center gap-1.5" data-action="book" data-id="${trainer.id}">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 stroke-[2.25]"></i> Book Session
             </button>
-            <button class="p-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-xl transition-colors" data-action="chat" data-id="${trainer.id}" title="Send message">
+            <button class="p-2.5 bg-white border border-slate-200 hover:border-[#5B5FEF]/40 text-slate-600 hover:text-[#5B5FEF] rounded-full transition-colors" data-action="chat" data-id="${trainer.id}" title="Send message">
               <i data-lucide="message-square" class="w-4 h-4"></i>
             </button>
-            <button class="p-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-xl transition-colors" data-action="view-profile" data-id="${trainer.id}" title="View profile">
+            <button class="p-2.5 bg-white border border-slate-200 hover:border-[#5B5FEF]/40 text-slate-600 hover:text-[#5B5FEF] rounded-full transition-colors" data-action="view-profile" data-id="${trainer.id}" title="View profile">
               <i data-lucide="external-link" class="w-4 h-4"></i>
             </button>
           </div>
@@ -2898,11 +4023,11 @@ class CoachPulseApp {
 
     this.elSpecialtyPills.forEach((p, idx) => {
       if (idx === 0) {
-        p.classList.remove("bg-slate-800", "text-slate-300");
-        p.classList.add("bg-emerald-500", "text-slate-950");
+        p.classList.remove("bg-[#F1F3F8]", "text-slate-600", "hover:text-[#11131C]", "hover:bg-[#E6E8F2]");
+        p.classList.add("bg-[#5B5FEF]", "text-white", "shadow-sm", "hover:bg-[#4A4EE0]");
       } else {
-        p.classList.remove("bg-emerald-500", "text-slate-950");
-        p.classList.add("bg-slate-800", "text-slate-300");
+        p.classList.remove("bg-[#5B5FEF]", "text-white", "shadow-sm", "hover:bg-[#4A4EE0]");
+        p.classList.add("bg-[#F1F3F8]", "text-slate-600", "hover:text-[#11131C]", "hover:bg-[#E6E8F2]");
       }
     });
 
@@ -2941,24 +4066,25 @@ class CoachPulseApp {
     if (this.elDrawerChat) this.elDrawerChat.classList.add("translate-x-full");
     if (this.elDrawerBookings) this.elDrawerBookings.classList.add("translate-x-full");
     if (this.elDrawerReceipts) this.elDrawerReceipts.classList.add("translate-x-full");
+    if (this.elDrawerNotifications) this.elDrawerNotifications.classList.add("translate-x-full");
     if (this.elUserDropdownMenu) this.elUserDropdownMenu.classList.add("hidden");
     document.body.classList.remove("overflow-hidden");
   }
 
   showToast(message, type = "info") {
     const toast = document.createElement("div");
-    toast.className = `toast-slide p-3.5 rounded-xl border text-xs font-semibold shadow-2xl flex items-center justify-between gap-3 pointer-events-auto ${
+    toast.className = `toast-slide p-3.5 rounded-2xl border text-xs font-semibold shadow-xl flex items-center justify-between gap-3 pointer-events-auto ${
       type === "success" 
-        ? 'bg-slate-900 border-emerald-500 text-emerald-400' 
-        : 'bg-slate-900 border-slate-700 text-slate-200'
+        ? 'bg-white border-[#5B5FEF]/40 text-[#11131C]' 
+        : 'bg-white border-slate-200 text-[#11131C]'
     }`;
 
     toast.innerHTML = `
       <div class="flex items-center gap-2">
-        <i data-lucide="${type === 'success' ? 'check-circle' : 'info'}" class="w-4 h-4 text-emerald-400"></i>
-        <span>${message}</span>
+        <i data-lucide="${type === 'success' ? 'check-circle' : 'info'}" class="w-4 h-4 text-[#5B5FEF]"></i>
+        <span>${this.escapeHtml(message)}</span>
       </div>
-      <button class="text-slate-400 hover:text-white p-1" onclick="this.parentElement.remove()">
+      <button class="text-slate-400 hover:text-[#11131C] p-1 rounded-full" onclick="this.parentElement.remove()">
         <i data-lucide="x" class="w-3.5 h-3.5"></i>
       </button>
     `;

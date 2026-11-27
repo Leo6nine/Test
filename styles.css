@@ -1,13 +1,29 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --primary-accent: #10b981;
-  --primary-gradient: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+  --primary-accent: #5B5FEF;
+  --primary-accent-hover: #4A4EE0;
+  --primary-tint: #EEF0FF;
+  --surface-canvas: #F7F8FC;
+  --surface-card: #FFFFFF;
+  --surface-muted: #F1F3F8;
+  --text-primary: #11131C;
+  --text-secondary: #5A6070;
+  --border-subtle: #E5E7EB;
+  --primary-gradient: linear-gradient(135deg, #5B5FEF 0%, #7478F5 100%);
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Custom Scrollbar */
@@ -17,21 +33,21 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: #F1F3F8;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #CBD5E1;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #94A3B8;
 }
 
-/* Glow effects */
+/* Elevation & Glow effects */
 .accent-glow {
-  box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.3);
+  box-shadow: 0 10px 30px -5px rgba(91, 95, 239, 0.25);
 }
 
 .card-hover-effect {
@@ -39,14 +55,14 @@ body {
 }
 
 .card-hover-effect:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(16, 185, 129, 0.15);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 32px -8px rgba(17, 19, 28, 0.08), 0 4px 12px -2px rgba(91, 95, 239, 0.12);
 }
 
 /* Modal animations */
 .modal-backdrop {
   backdrop-filter: blur(8px);
-  background-color: rgba(15, 23, 42, 0.82);
+  background-color: rgba(17, 19, 28, 0.45);
 }
 
 @keyframes modalPop {
@@ -86,12 +102,12 @@ body {
 }
 
 .tag-pill:hover {
-  filter: brightness(1.1);
+  filter: brightness(0.97);
 }
 
 /* Stripe and Payment Styling */
 .stripe-badge {
-  background: linear-gradient(135deg, #635bff 0%, #00d4aa 100%);
+  background: linear-gradient(135deg, #5B5FEF 0%, #4A4EE0 100%);
 }
 
 .stripe-card-input {
@@ -117,27 +133,27 @@ body {
 
 /* Active tab indicators */
 .auth-tab-active {
-  border-bottom: 2px solid #10b981;
-  color: #10b981;
+  background-color: #5B5FEF;
+  color: #FFFFFF;
 }
 
 /* ==================== VIRTUAL WORKOUT ROOM STYLES ==================== */
 .video-stream-container {
-  background: radial-gradient(circle at center, #1e293b 0%, #090d16 100%);
+  background: radial-gradient(circle at center, #1F2333 0%, #0D0F17 100%);
 }
 
 .pip-camera {
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(16, 185, 129, 0.4);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(91, 95, 239, 0.65);
 }
 
 @keyframes pulseBorder {
   0%, 100% {
-    border-color: rgba(16, 185, 129, 0.8);
-    box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+    border-color: rgba(91, 95, 239, 0.85);
+    box-shadow: 0 0 18px rgba(91, 95, 239, 0.35);
   }
   50% {
-    border-color: rgba(6, 182, 212, 0.8);
-    box-shadow: 0 0 25px rgba(6, 182, 212, 0.5);
+    border-color: rgba(116, 120, 245, 0.95);
+    box-shadow: 0 0 28px rgba(91, 95, 239, 0.55);
   }
 }
 
