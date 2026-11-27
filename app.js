@@ -974,7 +974,7 @@ class CoachPulseApp {
 
     // Nav links & Home Dashboard
     const setDesktopNavActive = (activeId) => {
-      ["nav-home", "nav-find-trainers", "nav-community"].forEach((id) => {
+      ["nav-home", "nav-find-trainers", "nav-community", "nav-saved"].forEach((id) => {
         const el = document.getElementById(id);
         if (!el) return;
         const icon = el.querySelector("svg, i");
@@ -988,7 +988,7 @@ class CoachPulseApp {
           el.className = "px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-[#11131C] transition-all inline-flex items-center gap-1.5 whitespace-nowrap flex-shrink-0";
           if (icon) {
             icon.classList.remove("text-white");
-            icon.classList.add("text-[#5B5FEF]");
+            if (id === "nav-community") icon.classList.add("text-[#5B5FEF]");
           }
         }
       });
@@ -1012,6 +1012,7 @@ class CoachPulseApp {
     });
 
     this.bindEvent("nav-saved", "click", () => {
+      setDesktopNavActive("nav-saved");
       this.activeFilters.favoritesOnly = true;
       if (this.elToggleFavoritesOnly) this.elToggleFavoritesOnly.checked = true;
       this.render();
@@ -1471,6 +1472,11 @@ class CoachPulseApp {
       const roleRadio = document.querySelector("input[name='signup-role']:checked");
       const role = roleRadio ? roleRadio.value : "client";
 
+      if (!name || !email || password.length < 6) {
+        this.showToast("Please enter your name, email, and a password (at least 6 characters).", "info");
+        return;
+      }
+
       if (this.isBackendOnline) {
         try {
           const res = await this.apiFetch("/auth/register", {
@@ -1519,6 +1525,9 @@ class CoachPulseApp {
       this.authToken = null;
       this.saveData("coachpulse_current_user", null);
       this.saveData("coachpulse_auth_token", null);
+      if (window.google && window.google.accounts && window.google.accounts.id) {
+        window.google.accounts.id.disableAutoSelect();
+      }
       this.updateUserUI();
       if (this.elUserDropdownMenu) this.elUserDropdownMenu.classList.add("hidden");
       this.showToast("Signed out successfully", "info");
@@ -2660,6 +2669,9 @@ class CoachPulseApp {
         exIdx -= 1;
         const prevEx = this.routines[exIdx];
         setIdx = prevEx && prevEx.sets ? Math.max(0, prevEx.sets.length - 1) : 0;
+      } else {
+        this.showToast("Already at Exercise 1, Set 1.", "info");
+        return;
       }
     }
 
@@ -2787,7 +2799,7 @@ class CoachPulseApp {
     ].map((item) => `
       <label class="flex items-center gap-2.5 p-3 rounded-2xl bg-white border border-slate-200/80 text-xs text-[#11131C] font-medium cursor-pointer hover:border-[#5B5FEF]/40 transition-colors">
         <input type="checkbox" ${item.completed ? 'checked' : ''} class="rounded text-[#5B5FEF] focus:ring-0 bg-white border-slate-300">
-        <span>${item.name}</span>
+        <span>${this.escapeHtml(item.name)}</span>
       </label>
     `).join("");
 
@@ -3022,6 +3034,7 @@ class CoachPulseApp {
       cb.addEventListener("change", (e) => {
         const idx = parseInt(e.target.dataset.idx, 10);
         this.coachAvailability.days[idx].active = e.target.checked;
+        this.saveData("coachpulse_coach_availability", this.coachAvailability);
         this.renderAvailabilitySettings();
       });
     });
@@ -3030,6 +3043,7 @@ class CoachPulseApp {
       sel.addEventListener("change", (e) => {
         const idx = parseInt(e.target.dataset.idx, 10);
         this.coachAvailability.days[idx].start = e.target.value;
+        this.saveData("coachpulse_coach_availability", this.coachAvailability);
       });
     });
 
@@ -3037,6 +3051,7 @@ class CoachPulseApp {
       sel.addEventListener("change", (e) => {
         const idx = parseInt(e.target.dataset.idx, 10);
         this.coachAvailability.days[idx].end = e.target.value;
+        this.saveData("coachpulse_coach_availability", this.coachAvailability);
       });
     });
   }
@@ -3050,8 +3065,8 @@ class CoachPulseApp {
 
     list.innerHTML = this.coachAvailability.blockedDates.map(dateStr => `
       <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-rose-50 border border-rose-200 text-rose-700 rounded-full text-xs font-semibold">
-        <i data-lucide="calendar-x" class="w-3.5 h-3.5"></i> ${dateStr}
-        <button class="remove-block-date-btn text-rose-400 hover:text-rose-700 ml-1" data-date="${dateStr}">&times;</button>
+        <i data-lucide="calendar-x" class="w-3.5 h-3.5"></i> ${this.escapeHtml(dateStr)}
+        <button class="remove-block-date-btn text-rose-400 hover:text-rose-700 ml-1" data-date="${this.escapeHtml(dateStr)}">&times;</button>
       </span>
     `).join("");
 
@@ -3252,7 +3267,7 @@ class CoachPulseApp {
             ${p.weight}
           </text>
           <text x="${p.x}" y="${height - 8}" fill="#64748B" font-size="10" text-anchor="middle">
-            ${p.date}
+            ${this.escapeHtml(p.date)}
           </text>
         `).join('')}
       </svg>
@@ -4015,9 +4030,8 @@ class CoachPulseApp {
         this.updateCounters();
 
         if (this.isBackendOnline) {
-          fetch(`${this.apiBaseUrl}/bookings`, {
+          this.apiFetch("/bookings", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
             body: JSON.stringify(bookingData)
           }).catch(err => console.log("Backend booking sync notice:", err));
         }
@@ -4102,7 +4116,7 @@ class CoachPulseApp {
         <div class="p-4 bg-white border border-slate-200/80 rounded-2xl relative space-y-2 shadow-sm">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-[#11131C]">${this.escapeHtml(r.trainerName)}</span>
-            <span class="text-xs font-bold text-[#5B5FEF] tabular-nums">$${r.amount.toFixed(2)} USD</span>
+            <span class="text-xs font-bold text-[#5B5FEF] tabular-nums">$${(Number(r.amount) || 0).toFixed(2)} USD</span>
           </div>
           <p class="text-[11px] text-slate-500">${this.escapeHtml(r.sessionType)}</p>
           <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400 font-mono">
@@ -4129,12 +4143,12 @@ class CoachPulseApp {
 
     document.getElementById("coach-dashboard-welcome").textContent = `Logged in as Coach ${this.currentUser.name} • Certified Professional`;
 
-    const coachBookings = this.bookings.filter(b => b.trainerName.toLowerCase().includes(this.currentUser.name.toLowerCase().split(" ")[0]));
-    const totalEarnings = this.receipts.reduce((acc, r) => acc + r.amount, 0) + 1280;
+    const coachBookings = this.bookings.filter(b => (b.trainerName || "").toLowerCase().includes(this.currentUser.name.toLowerCase().split(" ")[0]));
+    const totalEarnings = this.receipts.reduce((acc, r) => acc + (Number(r.amount) || 0), 0) + 1280;
 
     document.getElementById("coach-stat-earnings").textContent = `$${totalEarnings.toFixed(2)}`;
     document.getElementById("coach-stat-bookings").textContent = coachBookings.length || 3;
-    const matchedTrainer = this.trainers.find(t => t.name.toLowerCase() === this.currentUser.name.toLowerCase());
+    const matchedTrainer = this.trainers.find(t => (t.name || "").toLowerCase() === this.currentUser.name.toLowerCase());
     const rateEl = document.getElementById("coach-stat-rate");
     if (rateEl && matchedTrainer) rateEl.textContent = `$${matchedTrainer.rate}/hr`;
 
@@ -4154,8 +4168,8 @@ class CoachPulseApp {
           <td class="p-3.5 text-slate-600 tabular-nums">${this.escapeHtml(b.date)} • ${this.escapeHtml(b.slot)}</td>
           <td class="p-3.5 text-slate-500 max-w-[180px] truncate">${this.escapeHtml(b.clientGoal)}</td>
           <td class="p-3.5">
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${b.paymentStatus.includes('Paid') ? 'bg-[#EEF0FF] text-[#5B5FEF]' : 'bg-emerald-50 text-emerald-700'}">
-              ${this.escapeHtml(b.paymentStatus)}
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${(b.paymentStatus || '').includes('Paid') ? 'bg-[#EEF0FF] text-[#5B5FEF]' : 'bg-emerald-50 text-emerald-700'}">
+              ${this.escapeHtml(b.paymentStatus || 'Confirmed')}
             </span>
           </td>
           <td class="p-3.5 text-right">
@@ -4619,9 +4633,8 @@ class CoachPulseApp {
     this.elFormBecomeTrainer.reset();
 
     if (this.isBackendOnline) {
-      fetch(`${this.apiBaseUrl}/trainers`, {
+      this.apiFetch("/trainers", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newTrainer)
       }).catch(e => console.log(e));
     }
